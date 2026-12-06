@@ -5,15 +5,15 @@ title: "ほかのハードウェアモニターとの比較"
 metaTitle: "HWiNFO・HWMonitor・HardwareVisualizerの違い｜ハードウェアモニター比較"
 metaDescription: "HWiNFOとHWMonitorの違いを、HardwareVisualizer、LibreHardwareMonitor、MSI Afterburner、Windowsのタスクマネージャーとあわせて出典付きで比較しました。対応OS、ライセンス、センサー、履歴、ログ出力、オーバーレイ、ファン制御を扱います。"
 lead: "それぞれのツールが自分について公表している内容を並べました。ほかのツールについての記述は、そのツールの公式サイト・文書・リポジトリから取っています。HardwareVisualizerにない機能を持つツールも多くあります。"
-basedOn: "1.12.0"
-updated: 2026-11-22
+basedOn: "1.13.0"
+updated: 2026-12-06
 ---
 
 ## 表の見方
 
 - ほかのツールについての記述は、2026年11月11日と12日に各ツールの公式ページで確認したものです。出典は[ページの下](#sources)にまとめています。
 - 「—」は、確認した公式情報に記載がなかったことを示します。その機能がないという意味ではありません。
-- HardwareVisualizerの列は、v1.12.0の内容です。
+- HardwareVisualizerの列は、v1.13.0の内容です。
 
 ## 比較表
 
@@ -26,9 +26,9 @@ updated: 2026-11-22
 | ソースコード | 公開 | — | — | — | 公開 | — |
 | CPU温度 | Windowsのみ | — | 対応 | 対応 | 対応（一部のセンサーは管理者権限が必要） | CPUの値を表示できると記載（温度の明記なし） |
 | GPU温度 | WindowsとLinux（NVIDIA、AMD） | 対応（専用GPUカードがある場合） | 対応 | 対応 | 対応 | 対応 |
-| マザーボードのファン回転数 | Windowsの対応するSuper I/Oチップと、Linuxの一部のMSI製基板 | — | 対応 | 対応 | 対応 | — |
-| 電圧 | 非対応 | — | 対応 | 対応 | 対応 | — |
-| 過去の日・月単位のグラフをアプリ内で表示 | 対応。インサイト（プロセスは最長30日）とCooling Insightで最長1年 | — | — | — | — | — |
+| マザーボードのファン回転数 | Windowsの対応するSuper I/Oチップと、Linuxの一部の基板 | — | 対応 | 対応 | 対応 | — |
+| 電圧 | マザーボードは非対応。LinuxではCorsair HXi・RMiシリーズの電源ユニットの値を表示 | — | 対応 | 対応 | 対応 | — |
+| 過去の日・月単位のグラフをアプリ内で表示 | 対応。インサイト（プロセスは最長30日）とCooling Insightで最長1年。ドライブの状態とボリューム容量の履歴も表示 | — | — | — | — | — |
 | ファイルへのログ出力 | 非対応 | — | CSV。HWiNFO 64/ARM64ではJSONとYAMLも | CSV | CSV | — |
 | ゲーム中のオーバーレイ | 非対応 | — | 独自のオンスクリーン表示。ゲーム内ではRTSS経由 | — | — | 対応（RivaTuner Statistics Server経由） |
 | ファン制御・オーバークロック | 非対応 | — | 変更履歴にファン制御機能の記載あり | — | 特定のマザーボードでファン制御 | GPUのオーバークロックとファンカーブの設定 |
@@ -39,7 +39,7 @@ updated: 2026-11-22
 
 ## ほかのツールのほうが得意なこと
 
-- **電圧とマザーボードの対応範囲。** HWiNFO、HWMonitor、LibreHardwareMonitorは電圧を読み取れますが、HardwareVisualizerは読み取れません。マザーボードの温度とファンも、[対応するチップと基板](https://github.com/shm11C3/HardwareVisualizer/blob/develop/docs/user/hardware-compatibility.md#compatibility-table)（英語）に限られます。
+- **電圧とマザーボードの対応範囲。** HWiNFO、HWMonitor、LibreHardwareMonitorはマザーボードの電圧を読み取れますが、HardwareVisualizerは読み取れません。マザーボードの温度とファンも、[対応するチップと基板](https://github.com/shm11C3/HardwareVisualizer/blob/develop/docs/user/hardware-compatibility.md#compatibility-table)（英語）に限られます。
 - **ゲーム中のオーバーレイ。** MSI Afterburner（RivaTuner Statistics Serverと併用）とHWiNFOは、ゲームの画面上に値を表示できます。HardwareVisualizerにオーバーレイはありません。
 - **ファン制御とオーバークロック。** MSI Afterburnerは、GPUのクロック、電圧、ファンカーブを調整できます。HardwareVisualizerはセンサーを読み取るだけで、ハードウェアの設定は変更しません。
 - **ログファイル。** HWiNFO、HWMonitor、LibreHardwareMonitorは、ほかのソフトで開けるCSVファイルに値を書き出せます。HardwareVisualizerは履歴を独自のデータベースに保存し、履歴の書き出し機能はありません。

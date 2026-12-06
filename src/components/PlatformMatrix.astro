@@ -18,7 +18,7 @@ type Key = Parameters<typeof t>[0];
  * Platform support as published in the README of the release this site
  * describes. A dash means the reading is not available on that OS.
  */
-const rowCount = 12;
+const rowCount = 13;
 const rows = Array.from({ length: rowCount }, (_, i) => i + 1).map((n) => ({
   feature: tf(`matrix.row${n}.feature` as Key),
   windows: tf(`matrix.row${n}.windows` as Key),

@@ -1,0 +1,90 @@
+---
+lang: en
+version: 1.13.0
+date: 2026-12-06
+title: "v1.13.0"
+summary: "Adds a Storage tab to Insights with drive health and volume capacity history, lets you mark hardware changes on the Cooling Insight timeline, and introduces opt-in product analytics that stays off unless you choose to share."
+highlights:
+  - "A Storage tab in Insights: drive health history and how full each volume has become"
+  - "Hardware changes can be recorded and are marked on the Cooling Insight timeline"
+  - "Opt-in product analytics: off by default, asked once, and changeable in Settings"
+  - "More CPU and motherboard sensors on Windows, and USB coolers and PSUs on Linux"
+tags:
+  - Release
+  - Insights
+  - Storage
+  - Sensors
+  - Privacy
+---
+
+## What's New
+
+v1.13.0 adds a **Storage tab** to Insights. It shows how each drive's health changed from day to day and how the used space of each volume grew. Cooling Insight can now mark the days you changed hardware, so you can compare the time before and after by eye.
+
+This is also the first version that offers **opt-in product analytics**. It is off by default, and nothing is sent unless you choose to share.
+
+## Before you update
+
+- **A dialog asks once about product analytics.** On the first start, HardwareVisualizer asks whether to share aggregate usage counts. "Share" and "Don't share" have the same weight, and closing the dialog counts as "Don't share". You can change the choice at any time under Settings → Advanced. See [Security and data](/security/#product-analytics) for what is sent.
+- **Back up before you may go back to v1.12.x.** v1.13.0 upgrades a DuckDB database the first time it starts, and v1.12.x cannot open that database afterwards. If you might return to v1.12.x, quit the app and copy the app's [data folder](/guide/#history) before updating.
+- **Volume capacity history and hardware changes need the DuckDB database.** If your history is still in SQLite, convert it under Settings → Insights first. Drive health history works on both.
+
+## Storage in Insights
+
+- Added a Storage tab that lists every storage device with records in the period. Each device shows its daily status, Storage Wear, and the error and sector counters with the days they rose, as far as the device reports them. Periods are 30 days, 90 days, 1 year, and all records.
+- Added daily writes for NVMe drives, from the drive's own written-data counter. Values exist from the day v1.13.0 started recording them. SATA drives are left out because their counters use vendor-specific units.
+- Added volume capacity history: the used space of each fixed volume, sampled every 10 minutes while the app runs. Samples are kept for 30 days and one record per day after that. Removable and network volumes are not recorded, and turning off Storage Health also stops this recording.
+- The capacity and Storage Wear charts draw a projected line that continues the trend of the last 30 days, and mark where it reaches the volume's size or 100%. The line appears only with at least 14 daily records and a rising trend. It is a projection of the recent trend, not a prediction of when a drive fills up or fails.
+- Opening a device on the tab also selects it for Storage Health on the dashboard.
+
+## Cooling Insight
+
+- Added Hardware Changes. Record the date, the parts you changed (CPU, motherboard, CPU cooler, thermal paste, fans, case, or other), and an optional note. Each change is marked on every lane of the timeline, and you can edit or delete it later. Your recorded history is kept as it is.
+- A day holds one record. Recording a second change on the same day adds its parts to the existing record.
+- Fixed the same day sitting at slightly different positions in different lanes on the 90-day and 1-year views ([#2987](https://github.com/shm11C3/HardwareVisualizer/pull/2987)).
+
+## Performance
+
+- Added a **Cooling and power devices** panel for USB coolers and power supplies. It shows live readings that are not recorded.
+- On Linux it reads NZXT Kraken X42, X52, X62, and X72 coolers (coolant temperature, fan, and pump speed) and Corsair HXi and RMi power supplies (temperatures, fan speed, input voltage, total output power, and the +12 V, +5 V, and +3.3 V rails), through drivers the kernel has already bound. Windows and macOS are not supported yet.
+- New layouts on Linux show the panel. Saved layouts keep it hidden until you show it from **Hidden panels** while editing the layout.
+- The Hardware Compatibility Report now lists these devices.
+
+## Sensors
+
+The new sensor paths are experimental and cover specific models only. See the [compatibility table](https://github.com/shm11C3/HardwareVisualizer/blob/develop/docs/user/hardware-compatibility.md#compatibility-table).
+
+On Windows, through PawnIO and the sensor service:
+
+- Added CPU temperature (Tctl) on AMD Family 10h to 16h processors, with a new PawnIO module.
+- Added per-CCD temperatures on AMD Fire Range and Ryzen Threadripper 7000, and per-core temperatures on Intel Alder Lake-S H0 (6+0).
+- Added ITE IT8686E, IT8688E, and IT8689E temperatures and fans, and IT8718F fans.
+- Fan readings on IT8728F DX and EX are no longer limited to one motherboard model.
+- Added temperatures on Nuvoton NCT6776F/D and NCT6775F.
+- Added Fintek F71882 and F71889, and Winbond W83627DHG, W83627DHG-P, and W83527HG, temperatures and fans.
+
+On Linux, through hwmon drivers that are already bound:
+
+- Added motherboard readings on the ASRock B650 Steel Legend WiFi and ASRock AMD BC-250.
+- Added temperatures on the Gigabyte B850M AORUS ELITE WIFI6E ICE.
+- Added temperatures and fan speeds from the embedded controller on the ASUS ROG CROSSHAIR VIII HERO, HERO (WI-FI), and FORMULA.
+- Added DDR5 temperature on systems with a single DDR5 module.
+
+## Product analytics and feedback
+
+- Added the consent dialog and the **Product analytics** switch under Settings → Advanced. Turning it off stops sending and discards anything queued.
+- What is sent: daily counts of which screens and capabilities are used, which features are switched on, the CPU and GPU vendor class and whether a sensor provider works, and the app version, OS family, and CPU architecture.
+- Never sent: hardware readings, device model names, serial numbers, persistent device or user identifiers, or error text.
+- The [data contract](https://github.com/shm11C3/HardwareVisualizer/blob/develop/docs/user/product-analytics.md) and the [service source](https://github.com/shm11C3/hardviz-product-analytics) are public.
+- Added a link to the anonymous survey under Settings → About.
+
+## Reliability and performance
+
+- The Windows sensor service keeps running after a temporary connection error and stops promptly at shutdown. Windows now restarts it after a crash, for the first two crashes ([#2986](https://github.com/shm11C3/HardwareVisualizer/pull/2986)).
+- Reduced the work done on every monitoring tick when writing history, and moved network information off the main thread.
+- GPU counters on Windows retry after a failed start instead of staying unavailable until the app restarts.
+- Fixed reading Intel GPU usage on Linux waiting forever on its helper tool, and IPv6 addresses missing from the network information.
+- Fixed crashes at startup and shutdown, for example when the log folder cannot be created.
+- PawnIO setup now resolves system folders through Windows itself, downloads over HTTPS only, and checks the size of each download.
+
+**Full Changelog**: [v1.12.0...v1.13.0](https://github.com/shm11C3/HardwareVisualizer/compare/v1.12.0...v1.13.0)

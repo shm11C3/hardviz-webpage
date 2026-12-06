@@ -339,35 +339,39 @@ export const ui = {
     "matrix.row6.feature": "Motherboard temperatures and fans",
     "matrix.row6.windows": "Supported Super I/O chips ²",
     "matrix.row6.macos": "—",
-    "matrix.row6.linux": "Selected MSI boards ⁵",
+    "matrix.row6.linux": "Selected boards ⁵",
     "matrix.row7.feature": "DIMM temperature",
     "matrix.row7.windows": "—",
     "matrix.row7.macos": "—",
     "matrix.row7.linux": "Selected configurations ⁵",
-    "matrix.row8.feature": "Storage Health (SMART)",
-    "matrix.row8.windows": "Available",
-    "matrix.row8.macos": "With smartctl ³",
-    "matrix.row8.linux": "With smartctl ³",
-    "matrix.row9.feature": "Network interface details",
+    "matrix.row8.feature": "USB coolers and power supplies",
+    "matrix.row8.windows": "—",
+    "matrix.row8.macos": "—",
+    "matrix.row8.linux": "NZXT Kraken X42–X72, Corsair HXi/RMi ⁵",
+    "matrix.row9.feature": "Storage Health (SMART)",
     "matrix.row9.windows": "Available",
-    "matrix.row9.macos": "Available",
-    "matrix.row9.linux": "Available",
-    "matrix.row10.feature": "Room temperature (SwitchBot)",
+    "matrix.row9.macos": "With smartctl ³",
+    "matrix.row9.linux": "With smartctl ³",
+    "matrix.row10.feature": "Network interface details",
     "matrix.row10.windows": "Available",
-    "matrix.row10.macos": "—",
-    "matrix.row10.linux": "—",
-    "matrix.row11.feature": "Cooling Insight",
-    "matrix.row11.windows": "Available ⁴",
+    "matrix.row10.macos": "Available",
+    "matrix.row10.linux": "Available",
+    "matrix.row11.feature": "Room temperature (SwitchBot)",
+    "matrix.row11.windows": "Available",
     "matrix.row11.macos": "—",
     "matrix.row11.linux": "—",
-    "matrix.row12.feature": "Tray widget",
-    "matrix.row12.windows": "Flyout",
-    "matrix.row12.macos": "Menu bar",
-    "matrix.row12.linux": "Tray title",
+    "matrix.row12.feature": "Cooling Insight",
+    "matrix.row12.windows": "Available ⁴",
+    "matrix.row12.macos": "—",
+    "matrix.row12.linux": "—",
+    "matrix.row13.feature": "Tray widget",
+    "matrix.row13.windows": "Flyout",
+    "matrix.row13.macos": "Menu bar",
+    "matrix.row13.linux": "Tray title",
     "matrix.note1":
       "NVIDIA readings on Linux require the NVIDIA driver and its NVML library, and depend on the GPU. Intel GPU usage requires intel_gpu_top.",
     "matrix.note2":
-      "Requires PawnIO and the Windows sensor service, which the MSI installs under Program Files. Nuvoton NCT6799D is verified on one configuration. Other Nuvoton NCT67xx and selected ITE chips are experimental.",
+      "Requires PawnIO and the Windows sensor service, which the MSI installs under Program Files. Nuvoton NCT6799D is verified on one configuration. Other Nuvoton chips and selected ITE, Fintek, and Winbond chips are experimental.",
     "matrix.note3": "Requires smartmontools.",
     "matrix.note4":
       "Requires CPU temperature. Power, fan, and room-temperature lanes appear when those sensors are available.",
@@ -563,7 +567,7 @@ export const ui = {
     "specs.matrix.cpuTemperature.windows":
       "ACPI thermal zones are best effort. With PawnIO and the Windows sensor service, supported CPUs report package temperature, and selected models also report live per-core or per-CCD temperatures (experimental).",
     "specs.matrix.storage.windows":
-      "Native and fallback paths can expose SMART or NVMe health fields when available.",
+      "Native and fallback paths can expose SMART or NVMe health fields when available. The Storage tab in Insights charts each drive's daily records, and each volume's used space on DuckDB databases.",
     "specs.matrix.process.windows":
       "The live process table shows CPU, memory, and GPU usage where available. Process history in Insights covers up to 30 days of CPU and memory usage, and of GPU usage on DuckDB databases.",
     "specs.matrix.process.macos":
@@ -623,7 +627,7 @@ export const ui = {
       "A cheap native read path refreshes focused storage information without running smartctl on the live polling cadence.",
     "specs.storage.record.title": "Storage Health Record",
     "specs.storage.record.body":
-      "Daily health records can include SMART overall health, temperature, NVMe percentage used, available spare, reallocated sectors, pending sectors, offline uncorrectable sectors, and NVMe media errors when available.",
+      "Daily health records can include SMART overall health, temperature, NVMe percentage used, available spare, data written, reallocated sectors, pending sectors, offline uncorrectable sectors, and NVMe media errors when available. The Storage tab in Insights charts them over time.",
     "specs.storage.pawnio.title": "PawnIO for CPU package temperature",
     "specs.storage.pawnio.body":
       "On Windows, Settings → Advanced → Optional component setup can download and install PawnIO with administrator approval. With the sensor service from the MSI, supported CPUs and motherboards may then expose temperature, power, and fan readings.",
@@ -685,12 +689,12 @@ export const ui = {
       "Intel macOS builds are experimental. Sensor coverage depends on the machine and OS API availability.",
     "specs.compat.cpu.coverage": "CPU and RAM usage, memory details, history",
     "specs.compat.storage.coverage":
-      "Storage summary, Storage Health records, Live Storage Health",
+      "Storage summary, Storage Health records and their history, Live Storage Health, volume capacity history",
     "specs.compat.network.coverage":
       "Interface, IP, subnet, gateway, and link speed",
     "specs.compat.process.coverage": "Live processes and process history",
     "specs.compat.fan.coverage":
-      "Supported Super I/O sensors on Windows, and selected MSI boards on Linux",
+      "Supported Super I/O sensors on Windows, and selected boards, USB coolers, and power supplies on Linux",
     "specs.compat.language.coverage": "English, Japanese, Russian",
     "specs.cta.download": "Go to downloads",
     "specs.cta.verify": "Open verification guide",
@@ -736,7 +740,7 @@ export const ui = {
     "footer.description":
       "A free, open-source hardware monitor that shows CPU, GPU, and memory readings and records them on your PC every minute.",
     "specs.overview.history.value":
-      "Hardware history is kept for 365 days by default on new installs. Insights and Cooling Insight chart up to 1 year, and process history up to 30 days.",
+      "Hardware history is kept for 365 days by default on new installs. Insights and Cooling Insight chart up to 1 year, and process history up to 30 days. Storage Health records are kept for 3 years by default and charted on the Storage tab.",
     "specs.signals.description":
       "The matrix separates the readings available everywhere from best-effort sensor paths, and marks what is not available on each operating system.",
     "specs.matrix.gpu.windows":
@@ -749,9 +753,9 @@ export const ui = {
     "specs.matrix.cpuTemperature.linux":
       "CPU temperature is not available on Linux yet.",
     "specs.matrix.storage.macos":
-      "Storage Health is collected through smartctl, which requires smartmontools.",
+      "Storage Health is collected through smartctl, which requires smartmontools. The Storage tab in Insights charts each drive's daily records, and each volume's used space on DuckDB databases.",
     "specs.matrix.storage.linux":
-      "Storage Health is collected through smartctl, which requires smartmontools and usually root access.",
+      "Storage Health is collected through smartctl, which requires smartmontools and usually root access. The Storage tab in Insights charts each drive's daily records, and each volume's used space on DuckDB databases.",
     "specs.matrix.network.windows":
       "Interface, IP, subnet, and gateway details are available, and link speed where the OS reports it. Network traffic is not measured.",
     "specs.matrix.network.macos":
@@ -760,7 +764,7 @@ export const ui = {
       "Interface, IP, subnet, and gateway details are available, and link speed where the OS reports it. Network traffic is not measured.",
     "specs.matrix.fan.macos": "Fan speeds are not available on macOS.",
     "specs.matrix.fan.linux":
-      "Experimental on selected MSI B850 and X870E boards, with the hwmon driver already bound.",
+      "Experimental on selected MSI, ASRock, and ASUS boards, with the hwmon driver already bound. NZXT Kraken X42–X72 coolers and Corsair HXi and RMi power supplies appear in the Cooling and power devices panel.",
     "specs.compat.gpu.coverage":
       "Usage on all three; temperature for NVIDIA and AMD on Windows and Linux",
     "specs.compat.status.unavailable": "Not available",
@@ -1115,35 +1119,39 @@ export const ui = {
     "matrix.row6.feature": "マザーボードの温度とファン",
     "matrix.row6.windows": "対応するSuper I/Oチップ ²",
     "matrix.row6.macos": "—",
-    "matrix.row6.linux": "一部のMSI製基板 ⁵",
+    "matrix.row6.linux": "一部の基板 ⁵",
     "matrix.row7.feature": "DIMM温度",
     "matrix.row7.windows": "—",
     "matrix.row7.macos": "—",
     "matrix.row7.linux": "一部の構成 ⁵",
-    "matrix.row8.feature": "ストレージヘルス（SMART）",
-    "matrix.row8.windows": "対応",
-    "matrix.row8.macos": "smartctlが必要 ³",
-    "matrix.row8.linux": "smartctlが必要 ³",
-    "matrix.row9.feature": "ネットワークインターフェースの情報",
+    "matrix.row8.feature": "USB接続のクーラーと電源ユニット",
+    "matrix.row8.windows": "—",
+    "matrix.row8.macos": "—",
+    "matrix.row8.linux": "NZXT Kraken X42〜X72、Corsair HXi・RMi ⁵",
+    "matrix.row9.feature": "ストレージヘルス（SMART）",
     "matrix.row9.windows": "対応",
-    "matrix.row9.macos": "対応",
-    "matrix.row9.linux": "対応",
-    "matrix.row10.feature": "室温（SwitchBot）",
+    "matrix.row9.macos": "smartctlが必要 ³",
+    "matrix.row9.linux": "smartctlが必要 ³",
+    "matrix.row10.feature": "ネットワークインターフェースの情報",
     "matrix.row10.windows": "対応",
-    "matrix.row10.macos": "—",
-    "matrix.row10.linux": "—",
-    "matrix.row11.feature": "Cooling Insight",
-    "matrix.row11.windows": "対応 ⁴",
+    "matrix.row10.macos": "対応",
+    "matrix.row10.linux": "対応",
+    "matrix.row11.feature": "室温（SwitchBot）",
+    "matrix.row11.windows": "対応",
     "matrix.row11.macos": "—",
     "matrix.row11.linux": "—",
-    "matrix.row12.feature": "トレイウィジェット",
-    "matrix.row12.windows": "フライアウト",
-    "matrix.row12.macos": "メニューバー",
-    "matrix.row12.linux": "トレイのタイトル表示",
+    "matrix.row12.feature": "Cooling Insight",
+    "matrix.row12.windows": "対応 ⁴",
+    "matrix.row12.macos": "—",
+    "matrix.row12.linux": "—",
+    "matrix.row13.feature": "トレイウィジェット",
+    "matrix.row13.windows": "フライアウト",
+    "matrix.row13.macos": "メニューバー",
+    "matrix.row13.linux": "トレイのタイトル表示",
     "matrix.note1":
       "LinuxでNVIDIAの値を取得するには、NVIDIAドライバーとNVMLライブラリが必要で、取得できる値はGPUによって異なります。IntelのGPU使用率にはintel_gpu_topが必要です。",
     "matrix.note2":
-      "PawnIOと、MSI版がProgram Filesに導入するWindowsセンサーサービスが必要です。Nuvoton NCT6799Dは1構成で動作を確認済みです。ほかのNuvoton NCT67xx系と一部のITE製チップは実験的な対応です。",
+      "PawnIOと、MSI版がProgram Filesに導入するWindowsセンサーサービスが必要です。Nuvoton NCT6799Dは1構成で動作を確認済みです。ほかのNuvoton製チップと、一部のITE・Fintek・Winbond製チップは実験的な対応です。",
     "matrix.note3": "smartmontoolsが必要です。",
     "matrix.note4":
       "CPU温度の取得が必要です。電力・ファン・室温は、それぞれのセンサーを使える場合に表示されます。",
@@ -1337,7 +1345,7 @@ export const ui = {
     "specs.matrix.cpuTemperature.windows":
       "ACPIサーマルゾーンはベストエフォートです。PawnIOとWindowsセンサーサービスがあれば対応CPUのパッケージ温度を、さらに一部の機種ではコア別・CCD別の現在温度（実験的）を取得できます。",
     "specs.matrix.storage.windows":
-      "ネイティブまたはフォールバック経路で、利用可能なSMART/NVMeヘルス項目を表示します。",
+      "ネイティブまたはフォールバック経路で、利用可能なSMART/NVMeヘルス項目を表示します。インサイトのストレージタブで、ドライブごとの日次記録と、DuckDBのデータベースではボリュームごとの使用量の推移を表示します。",
     "specs.matrix.process.windows":
       "ライブプロセスの表にCPU・メモリと、取得できる場合はGPUの使用率を表示します。インサイトのプロセス履歴では、CPU・メモリと、DuckDBを使う環境ではGPUの使用率を最長30日表示します。",
     "specs.matrix.process.macos":
@@ -1397,7 +1405,7 @@ export const ui = {
       "フォーカス中のストレージ情報は、smartctlをライブポーリング周期で実行せず、軽量なネイティブ読み取り経路で更新します。",
     "specs.storage.record.title": "ストレージ健康状態の記録",
     "specs.storage.record.body":
-      "日次のヘルス記録では、利用可能な場合にSMART総合ヘルス、温度、NVMe使用率、利用可能スペア、代替処理済みセクター、保留中セクター、オフライン訂正不能セクター、NVMeメディアエラーを扱います。",
+      "日次のヘルス記録では、利用可能な場合にSMART総合ヘルス、温度、NVMe使用率、利用可能スペア、書き込み量、代替処理済みセクター、保留中セクター、オフライン訂正不能セクター、NVMeメディアエラーを扱います。インサイトのストレージタブで推移を確認できます。",
     "specs.storage.pawnio.title": "CPUパッケージ温度向けPawnIO",
     "specs.storage.pawnio.body":
       "Windowsでは「設定 → 高度な設定 → 任意コンポーネントのセットアップ」から、管理者承認のうえでPawnIOを取得・導入できます。MSI版のセンサーサービスとあわせて、対応するCPUやマザーボードの温度・電力・ファンの値を取得できる場合があります。",
@@ -1459,12 +1467,12 @@ export const ui = {
       "Intel Mac版は実験的な提供です。センサーの表示範囲はマシンやOS APIの利用可否によって異なります。",
     "specs.compat.cpu.coverage": "CPUとRAM使用率、メモリ詳細、履歴",
     "specs.compat.storage.coverage":
-      "ストレージ概要、Storage Health Record、Live Storage Health",
+      "ストレージ概要、Storage Health Recordとその履歴、Live Storage Health、ボリューム容量の履歴",
     "specs.compat.network.coverage":
       "インターフェース、IP、サブネット、ゲートウェイ、リンク速度",
     "specs.compat.process.coverage": "ライブプロセスとプロセスの履歴",
     "specs.compat.fan.coverage":
-      "Windowsの対応Super I/Oセンサーと、Linuxの一部のMSI製基板",
+      "Windowsの対応Super I/Oセンサーと、Linuxの一部の基板・USB接続のクーラー・電源ユニット",
     "specs.compat.language.coverage": "英語、日本語、ロシア語",
     "specs.cta.download": "ダウンロードへ",
     "specs.cta.verify": "検証ガイドを開く",
@@ -1510,7 +1518,7 @@ export const ui = {
     "footer.description":
       "CPU・GPU・メモリの状態を表示し、1分ごとにPC内へ記録する、無料・オープンソースのハードウェアモニターです。",
     "specs.overview.history.value":
-      "ハードウェアの履歴は、新規インストールでは標準で365日保存されます。インサイトとCooling Insightでは最長1年、プロセスの履歴は最長30日の期間を表示できます。",
+      "ハードウェアの履歴は、新規インストールでは標準で365日保存されます。インサイトとCooling Insightでは最長1年、プロセスの履歴は最長30日の期間を表示できます。ストレージヘルスの記録は標準で3年間保存し、ストレージタブで推移を表示します。",
     "specs.signals.description":
       "どのOSでも使える項目と、ベストエフォートのセンサー経路を分け、OSごとに取得できない項目も示しています。",
     "specs.matrix.gpu.windows":
@@ -1523,9 +1531,9 @@ export const ui = {
     "specs.matrix.cpuTemperature.linux":
       "LinuxではCPU温度をまだ取得できません。",
     "specs.matrix.storage.macos":
-      "ストレージヘルスはsmartctlで取得します。smartmontoolsが必要です。",
+      "ストレージヘルスはsmartctlで取得します。smartmontoolsが必要です。インサイトのストレージタブで、ドライブごとの日次記録と、DuckDBのデータベースではボリュームごとの使用量の推移を表示します。",
     "specs.matrix.storage.linux":
-      "ストレージヘルスはsmartctlで取得します。smartmontoolsが必要で、通常はroot権限も必要です。",
+      "ストレージヘルスはsmartctlで取得します。smartmontoolsが必要で、通常はroot権限も必要です。インサイトのストレージタブで、ドライブごとの日次記録と、DuckDBのデータベースではボリュームごとの使用量の推移を表示します。",
     "specs.matrix.network.windows":
       "インターフェース、IP、サブネット、ゲートウェイの情報と、OSが報告する場合はリンク速度を取得できます。通信量は計測しません。",
     "specs.matrix.network.macos":
@@ -1534,7 +1542,7 @@ export const ui = {
       "インターフェース、IP、サブネット、ゲートウェイの情報と、OSが報告する場合はリンク速度を取得できます。通信量は計測しません。",
     "specs.matrix.fan.macos": "macOSではファン回転数を取得できません。",
     "specs.matrix.fan.linux":
-      "MSIのB850・X870Eの一部機種で実験的に対応します。hwmonドライバーがバインド済みである必要があります。",
+      "MSI・ASRock・ASUSの一部機種で実験的に対応します。hwmonドライバーがバインド済みである必要があります。NZXT Kraken X42〜X72とCorsair HXi・RMiシリーズの電源ユニットは、冷却・電源デバイスパネルに表示します。",
     "specs.compat.gpu.coverage":
       "使用率は3つのOSで対応。温度はWindowsとLinuxのNVIDIA・AMDで対応",
     "specs.compat.status.unavailable": "非対応",
