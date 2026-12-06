@@ -511,3 +511,49 @@ test("a direct download from the home page is reported at once", async ({
     },
   ]);
 });
+
+test("installer buttons send installer_download on the home and download pages", async ({
+  page,
+}) => {
+  for (const [path, ctaLocation] of [
+    ["/", "download_section"],
+    ["/download/", "download_page"],
+    ["/ja/download/", "download_page"],
+  ] as const) {
+    await page.goto(path);
+    const events = await page.evaluate(() => {
+      const analyticsWindow = window as typeof window & {
+        __analyticsLoaded: boolean;
+        __gtagEvents: unknown[][];
+        gtag: (...args: unknown[]) => void;
+      };
+      analyticsWindow.__analyticsLoaded = true;
+      analyticsWindow.__gtagEvents = [];
+      analyticsWindow.gtag = (...args: unknown[]) => {
+        analyticsWindow.__gtagEvents.push(args);
+      };
+
+      const link = document.querySelector<HTMLAnchorElement>(
+        'a[data-direct-download="windows"]',
+      );
+      if (!link) throw new Error("Windows installer link not found");
+      link.addEventListener("click", (event) => event.preventDefault(), {
+        once: true,
+      });
+      link.dispatchEvent(
+        new MouseEvent("click", { bubbles: true, cancelable: true }),
+      );
+      return analyticsWindow.__gtagEvents;
+    });
+    expect(events).toContainEqual([
+      "event",
+      "installer_download",
+      {
+        cta_location: ctaLocation,
+        page_language: path.startsWith("/ja/") ? "ja" : "en",
+        download_target: "windows",
+        transport_type: "beacon",
+      },
+    ]);
+  }
+});
