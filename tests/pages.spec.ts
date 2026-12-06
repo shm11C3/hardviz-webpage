@@ -1,11 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const pages = [
-  "guide",
-  "security",
-  "cooling-insight",
-  "compare",
-] as const;
+const pages = ["guide", "security", "cooling-insight", "compare"] as const;
 
 for (const slug of pages) {
   test(`${slug} page loads in English and Japanese`, async ({ page }) => {

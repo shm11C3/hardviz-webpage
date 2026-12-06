@@ -63,12 +63,7 @@ const pages = defineCollection({
     lang: z.enum(["en", "ja"]),
     // Named `page`, not `slug`: the loader reserves `slug` for the entry id,
     // which would make the two languages collide.
-    page: z.enum([
-      "guide",
-      "security",
-      "cooling-insight",
-      "compare",
-    ]),
+    page: z.enum(["guide", "security", "cooling-insight", "compare"]),
     title: z.string().min(1),
     metaTitle: z.string().min(1),
     metaDescription: z.string().min(1),

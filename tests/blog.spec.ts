@@ -38,9 +38,7 @@ for (const lang of ["en", "ja"] as const) {
   const prefix = lang === "ja" ? "/ja" : "";
   const route = `${prefix}/blog/`;
 
-  test(`${lang}: blog lists every article, newest first`, async ({
-    page,
-  }) => {
+  test(`${lang}: blog lists every article, newest first`, async ({ page }) => {
     await page.goto(route);
     await expect(page.locator("main h1")).toHaveText(
       lang === "ja" ? "ブログ" : "Blog",

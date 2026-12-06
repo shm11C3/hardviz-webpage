@@ -51,8 +51,12 @@ const basis = t("doc.basedOn")
     {isBlog && (
       <nav class="breadcrumb mb-6" aria-label={t("blog.breadcrumbLabel")}>
         <ol>
-          <li><a href={translatePath("/")}>{t("nav.home")}</a></li>
-          <li><a href={translatePath("/blog")}>{t("blog.title")}</a></li>
+          <li>
+            <a href={translatePath("/")}>{t("nav.home")}</a>
+          </li>
+          <li>
+            <a href={translatePath("/blog")}>{t("blog.title")}</a>
+          </li>
         </ol>
       </nav>
     )}
