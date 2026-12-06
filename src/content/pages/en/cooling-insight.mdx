@@ -62,7 +62,7 @@ From v1.13.0 you can record the day you changed hardware: a new CPU cooler, fres
 - A day holds one record. You can edit or delete a record later, and your recorded history is kept as it is.
 - Recording needs the native DuckDB database. If your history is still in SQLite, convert it under **Settings → Insights**.
 
-The baseline does not restart at a hardware change. The comparison described above still uses the baseline taken before it.
+Recording a hardware change does not restart the baseline. The comparison described above keeps using the first baseline, whether its days fall before or after the change.
 
 ## Room temperature
 
