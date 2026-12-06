@@ -151,15 +151,17 @@ const titleParts =
             <Content />
           </div>
           {isBlog && (
-            <a
-              href={translatePath("/blog")}
-              class="btn btn-sm btn-outline mt-8"
-              data-testid="back-to-blog"
-              data-astro-prefetch
-            >
-              <ArrowLeft aria-hidden="true" className="h-4 w-4" />
-              {t("blog.backToIndex")}
-            </a>
+            <div class="mt-8 text-center">
+              <a
+                href={translatePath("/blog")}
+                class="btn btn-sm btn-outline"
+                data-testid="back-to-blog"
+                data-astro-prefetch
+              >
+                <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+                {t("blog.backToIndex")}
+              </a>
+            </div>
           )}
         </div>
       </div>
