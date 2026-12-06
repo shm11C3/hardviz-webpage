@@ -28,6 +28,36 @@
     }
   };
 
+  // The download page wraps its buttons in #download too, so check the page
+  // first: there the location is the page itself, not the home page section.
+  const ctaLocationOf = (link) =>
+    downloadPaths.has(window.location.pathname)
+      ? "download_page"
+      : (locations.find(([selector]) => link.closest(selector))?.[1] ??
+        "other");
+
+  // Every installer button, on the home page, the download pages and the
+  // release articles, sends installer_download. It is the event to mark as a
+  // key event in GA4: landing_download_click below counts visits to the
+  // download page, which are not downloads.
+  if (!window.__installerDownloadTrackingInitialized) {
+    window.__installerDownloadTrackingInitialized = true;
+    document.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest("a[data-direct-download]");
+      if (!(link instanceof HTMLAnchorElement)) return;
+      if (!window.__analyticsLoaded || typeof window.gtag !== "function") {
+        return;
+      }
+      window.gtag("event", "installer_download", {
+        cta_location: ctaLocationOf(link),
+        page_language: document.documentElement.lang,
+        download_target: link.dataset.directDownload,
+        transport_type: "beacon",
+      });
+    });
+  }
+
   if (downloadPaths.has(window.location.pathname)) {
     const pendingEvent = readPendingEvent();
     if (!pendingEvent) return;
