@@ -5,15 +5,15 @@ title: "How HardwareVisualizer compares with other hardware monitors"
 metaTitle: "HWiNFO vs HWMonitor vs HardwareVisualizer: Hardware Monitor Comparison"
 metaDescription: "HWiNFO, HWMonitor, HardwareVisualizer, LibreHardwareMonitor, MSI Afterburner, and Windows Task Manager side by side, with sources: platforms, licence, sensors, history, logging, overlay, and fan control."
 lead: "What each tool states about itself, side by side. Every cell about another tool comes from that tool's own website, documentation, or repository, and several of them do things HardwareVisualizer does not."
-basedOn: "1.12.0"
-updated: 2026-11-22
+basedOn: "1.13.0"
+updated: 2026-12-06
 ---
 
 ## How to read this table
 
 - Statements about other tools were taken from their official pages on 11 and 12 November 2026. The sources are listed [below](#sources).
 - A dash (—) means the official sources we read do not say. It does not mean the tool lacks the feature.
-- The HardwareVisualizer column describes v1.12.0.
+- The HardwareVisualizer column describes v1.13.0.
 
 ## Comparison
 
@@ -26,9 +26,9 @@ updated: 2026-11-22
 | Source code | Published | — | — | — | Published | — |
 | CPU temperature | Windows only | — | Yes | Yes | Yes; some sensors need administrator rights | States that it shows CPU statistics; temperature is not named |
 | GPU temperature | Windows and Linux (NVIDIA, AMD) | Yes, with a dedicated GPU card | Yes | Yes | Yes | Yes |
-| Motherboard fan speeds | Windows, on supported Super I/O chips; Linux, on selected MSI boards | — | Yes | Yes | Yes | — |
-| Voltages | No | — | Yes | Yes | Yes | — |
-| Charts of past days and months inside the app | Yes: up to 1 year in Insights (30 days for processes) and Cooling Insight | — | — | — | — | — |
+| Motherboard fan speeds | Windows, on supported Super I/O chips; Linux, on selected boards | — | Yes | Yes | Yes | — |
+| Voltages | Motherboard: no. On Linux, Corsair HXi and RMi power supplies report theirs | — | Yes | Yes | Yes | — |
+| Charts of past days and months inside the app | Yes: up to 1 year in Insights (30 days for processes) and Cooling Insight, plus drive health and volume capacity history | — | — | — | — | — |
 | Logging to a file | No | — | CSV; JSON and YAML in HWiNFO 64/ARM64 | CSV | CSV | — |
 | In-game overlay | No | — | Its own on-screen display; in games through RTSS | — | — | Yes, through RivaTuner Statistics Server |
 | Fan control or overclocking | No | — | The changelog refers to a fan control feature | — | Fan control on specific motherboards | GPU overclocking and custom fan curves |
@@ -39,7 +39,7 @@ updated: 2026-11-22
 
 ## Where the other tools do more
 
-- **Voltages and motherboard coverage.** HWiNFO, HWMonitor, and LibreHardwareMonitor read voltages, which HardwareVisualizer does not. HardwareVisualizer reads motherboard temperatures and fans only on [supported chips and boards](https://github.com/shm11C3/HardwareVisualizer/blob/develop/docs/user/hardware-compatibility.md#compatibility-table).
+- **Voltages and motherboard coverage.** HWiNFO, HWMonitor, and LibreHardwareMonitor read motherboard voltages, which HardwareVisualizer does not. HardwareVisualizer reads motherboard temperatures and fans only on [supported chips and boards](https://github.com/shm11C3/HardwareVisualizer/blob/develop/docs/user/hardware-compatibility.md#compatibility-table).
 - **In-game overlay.** MSI Afterburner, with RivaTuner Statistics Server, and HWiNFO can show readings on screen while a game runs. HardwareVisualizer has no overlay.
 - **Fan control and overclocking.** MSI Afterburner adjusts GPU clocks, voltage, and fan curves. HardwareVisualizer reads sensors and does not change hardware settings.
 - **Log files.** HWiNFO, HWMonitor, and LibreHardwareMonitor can write readings to CSV files that you can open in other software. HardwareVisualizer keeps history in its own database and has no history export.
