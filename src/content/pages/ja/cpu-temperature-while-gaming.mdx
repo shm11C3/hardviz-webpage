@@ -9,6 +9,12 @@ basedOn: "1.12.0"
 updated: 2026-12-06
 ---
 
+import ThemedImage from "../../../components/ThemedImage.astro";
+import cpuTemperatureAvg from "../../../assets/screenshots/cpu-temperature-avg-en.png";
+import coolingJa from "../../../assets/releases/cooling-insight-ja.png";
+import coolingLightJa from "../../../assets/releases/cooling-insight-light-ja.png";
+
+
 ## ゲーム中のCPU温度の目安
 
 ゲーム中のCPU温度は、CPUやクーラー、ケース、室温によって変わります。そのうえで、ゲームなどの高負荷時は60〜85°C前後がひとつの目安です。70°C台なら余裕がありますし、80°C台もハイエンドのCPUや小型のケース、夏場の部屋ではよくある温度です。
@@ -59,9 +65,23 @@ HardwareVisualizerはそのためのアプリです。ゲーム画面に重ね�
 3. あとはいつもどおり遊ぶだけです。ウィンドウを閉じてもバックグラウンドで動き続けられるので、記録は止まりません。
 4. 遊び終わったら**インサイト**を開き、**CPU・メモリ**タブでプレイした時間帯が入る期間（3時間や12時間など）を選びます。CPU使用率と一緒に、CPU温度の平均・最高・最低がグラフで並びます。GPUの温度は**GPU**タブで見られます。
 
+<ThemedImage
+  light={cpuTemperatureAvg}
+  dark={cpuTemperatureAvg}
+  alt="HardwareVisualizerのインサイトで、3時間分のCPU温度（平均）を表示したグラフ"
+  caption="インサイトでCPU温度（平均）を3時間分表示したところ。負荷がかかると52°C前後から70°C台半ばまで上がり、負荷が下がると戻ります。"
+/>
+
 温度が高かった時間帯に何が動いていたかは、**プロセス**タブや**スナップショット**で分かります。ゲームのせいだと思っていたら、裏でアップデートやウイルススキャンが走っていた、ということもあります。
 
 履歴は初期設定で365日残るので、今日のプレイを数週間前と比べることもできます。前より熱くなっていないかを負荷の近い時間どうしで比べたいときは、Windows版の[Cooling Insight](/ja/cooling-insight/)が使えます。CPU温度を、そのPC自身の過去の記録と比べ、ファン回転数や消費電力、室温と並べて表示します。
+
+<ThemedImage
+  light={coolingLightJa}
+  dark={coolingJa}
+  alt="CPU温度の比較と温度、負荷、電力、ファンの履歴を表示するCooling Insight"
+  caption="Cooling Insightの画面"
+/>
 
 ## 温度が高いときに見直すところ
 

@@ -9,6 +9,12 @@ basedOn: "1.12.0"
 updated: 2026-12-06
 ---
 
+import ThemedImage from "../../../components/ThemedImage.astro";
+import cpuTemperatureAvg from "../../../assets/screenshots/cpu-temperature-avg-en.png";
+import coolingEn from "../../../assets/releases/cooling-insight-en.png";
+import coolingLightEn from "../../../assets/releases/cooling-insight-light-en.png";
+
+
 ## The short answer
 
 There is no single "normal" number, because every CPU has its own limit and every PC cools differently. As a rough guide for a desktop CPU in a game:
@@ -65,6 +71,13 @@ HardwareVisualizer does the second. It has no in-game overlay. If you also want 
 4. **Open Insights after you play.** On the **CPU / Memory** tab, choose a period that covers your session, such as 3 or 12 hours. The charts show average, maximum, and minimum CPU temperature, next to CPU usage. The **GPU** tab shows each GPU's temperature and usage the same way.
 5. **See what was running.** The **Process** tab and **Snapshot** show which processes used the CPU during the period you choose. This tells you whether the heat came from the game or from something in the background, such as an update or a scan.
 
+<ThemedImage
+  light={cpuTemperatureAvg}
+  dark={cpuTemperatureAvg}
+  alt="Line chart of average CPU temperature over 3 hours in HardwareVisualizer Insights"
+  caption="Average CPU temperature over 3 hours in Insights. Under load it climbs from about 52 °C into the mid-70s, then falls back."
+/>
+
 History is kept for 365 days by default, so you can compare tonight's session with one from weeks ago.
 
 ## Reading the result
@@ -73,6 +86,13 @@ History is kept for 365 days by default, so you can compare tonight's session wi
 - **Average within a few degrees of the limit for most of the session.** The cooling is the bottleneck. Work through the steps in the next section.
 - **Hotter than it used to be in the same game.** Something changed. [Cooling Insight](/cooling-insight/) makes this comparison for you on Windows: it compares CPU temperature with your PC's own baseline at a similar CPU load, over periods of up to a year, with fan speed, CPU power, and room temperature on the same timeline.
 - **Hot only while another process was busy.** The game was not the cause. Check the Process tab or Snapshot for the same period.
+
+<ThemedImage
+  light={coolingLightEn}
+  dark={coolingEn}
+  alt="Cooling Insight dashboard comparing CPU temperature and showing temperature, load, power, and fan history"
+  caption="Cooling Insight"
+/>
 
 ## How to lower CPU temperature while gaming
 
