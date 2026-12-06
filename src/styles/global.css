@@ -629,6 +629,14 @@ pre.astro-code {
   backdrop-filter: blur(22px) saturate(1.35);
 }
 
+/* In the body panel the table already sits on glass, so it keeps only its
+   border. */
+.doc.panel .table-scroll {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 .doc .table-scroll table {
   min-width: 36rem;
   margin: 0;
@@ -674,6 +682,11 @@ pre.astro-code {
 .doc a[id]:empty {
   display: block;
   scroll-margin-top: 6rem;
+}
+
+/* A page that opens with such an anchor starts its panel at the heading. */
+.doc.panel > a[id]:empty:first-child + * {
+  margin-top: 0;
 }
 
 /* Where a line is long enough to hold a clause, a clause stays on one line,
