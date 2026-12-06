@@ -12,8 +12,7 @@ interface Article {
   publishedAt: string | null;
 }
 
-// Newest first: unreleased articles, then by date, then by version.
-const articles: Article[] = [
+const allArticles: Article[] = [
   ...Object.entries(releaseArticles).map(([slug, article]) => ({
     path: `/releases/${slug}/`,
     version: article.version,
@@ -23,7 +22,10 @@ const articles: Article[] = [
     path: `/blog/${slug}/`,
     publishedAt,
   })),
-].sort((a, b) => {
+];
+
+// Newest first: unreleased articles, then by date, then by version.
+const articles = allArticles.sort((a, b) => {
   if (a.publishedAt !== b.publishedAt) {
     if (a.publishedAt === null) return -1;
     if (b.publishedAt === null) return 1;
