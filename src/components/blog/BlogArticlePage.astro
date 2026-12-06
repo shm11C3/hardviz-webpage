@@ -1,0 +1,49 @@
+---
+import {
+  getLangFromUrl,
+  useTranslatedPath,
+  useTranslations,
+} from "../../i18n/utils";
+import Layout from "../../layouts/Layout.astro";
+import { type BlogPostSlug, getBlogEntry, toIsoDate } from "../../lib/blog";
+import { buildBlogArticle } from "../../lib/structuredData";
+import DocPage from "../DocPage.astro";
+import Footer from "../Footer.astro";
+import Header from "../Header.astro";
+
+interface Props {
+  post: BlogPostSlug;
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const { translatePath } = useTranslatedPath(lang);
+const entry = await getBlogEntry(lang, Astro.props.post);
+
+const siteUrl = import.meta.env.SITE ?? "https://hardviz.com";
+const publishedAt = toIsoDate(entry.data.publishedAt);
+const jsonLd = buildBlogArticle(lang, {
+  url: new URL(Astro.url.pathname, siteUrl).href,
+  headline: entry.data.title,
+  description: entry.data.metaDescription,
+  blog: {
+    name: t("blog.title"),
+    url: new URL(translatePath("/blog"), siteUrl).href,
+  },
+  datePublished: publishedAt,
+  dateModified: toIsoDate(entry.data.updated),
+});
+---
+
+<Layout
+  title={entry.data.metaTitle}
+  lang={lang}
+  description={entry.data.metaDescription}
+  ogType="article"
+  publishedTime={publishedAt}
+  jsonLd={jsonLd}
+>
+  <Header />
+  <main id="main-content"><DocPage entry={entry} /></main>
+  <Footer />
+</Layout>
