@@ -73,25 +73,36 @@ const pages = defineCollection({
   }),
 });
 
+function titlePartsMatch(data: { title: string; titleParts?: string[] }) {
+  return !data.titleParts || data.titleParts.join("") === data.title;
+}
+
 /**
  * Blog articles that are not tied to a release, such as how-to guides. Each
  * one is served at /blog/<post>/ and listed on the blog index beside the
- * release articles. `publishedAt` orders the index and `basedOn` names the
- * application release the article describes.
+ * release articles. `publishedAt` orders the index.
  */
 const blog = defineCollection({
   loader: glob({ pattern: "**/*.mdx", base: "src/content/blog" }),
-  schema: z.object({
-    lang: z.enum(["en", "ja"]),
-    post: z.enum(["cpu-temperature-while-gaming"]),
-    title: z.string().min(1),
-    metaTitle: z.string().min(1),
-    metaDescription: z.string().min(1),
-    lead: z.string().min(1),
-    basedOn: z.string().min(1),
-    publishedAt: z.coerce.date(),
-    updated: z.coerce.date(),
-  }),
+  schema: z
+    .object({
+      lang: z.enum(["en", "ja"]),
+      post: z.enum(["cpu-temperature-while-gaming"]),
+      title: z.string().min(1),
+      // Where a long Japanese title should break, as the title cut into
+      // pieces. On a wide screen each piece stays on one line, and lines
+      // break only between pieces. Joined, the pieces must equal `title`.
+      titleParts: z.array(z.string().min(1)).optional(),
+      metaTitle: z.string().min(1),
+      metaDescription: z.string().min(1),
+      lead: z.string().min(1),
+      publishedAt: z.coerce.date(),
+      updated: z.coerce.date(),
+    })
+    .refine(titlePartsMatch, {
+      message: "titleParts must join to the title",
+      path: ["titleParts"],
+    }),
 });
 
 export const collections = {

@@ -41,9 +41,15 @@ const updated = new Intl.DateTimeFormat(isJa ? "ja-JP" : "en-US", {
   day: "numeric",
   timeZone: "UTC",
 }).format(entry.data.updated);
-const basis = t("doc.basedOn")
-  .replace("{version}", entry.data.basedOn)
-  .replace("{date}", updated);
+// A blog article is dated only; a page names the release it describes.
+let basis = t("doc.updated").replace("{date}", updated);
+if (entry.collection === "pages") {
+  basis = t("doc.basedOn")
+    .replace("{version}", entry.data.basedOn)
+    .replace("{date}", updated);
+}
+const titleParts =
+  entry.collection === "blog" ? entry.data.titleParts : undefined;
 ---
 
 <article class:list={["pt-28 pb-16", isJa && "budoux-ja"]}>
@@ -61,7 +67,13 @@ const basis = t("doc.basedOn")
       </nav>
     )}
     <header>
-      <h1 class="doc-title">{addJapaneseLineBreaks(lang, entry.data.title)}</h1>
+      <h1 class="doc-title">
+        {titleParts ? (
+          <ClauseText lang={lang} text={entry.data.title} parts={titleParts} />
+        ) : (
+          addJapaneseLineBreaks(lang, entry.data.title)
+        )}
+      </h1>
       <p class="lead doc-lead mt-5">
         <ClauseText lang={lang} text={entry.data.lead} />
       </p>

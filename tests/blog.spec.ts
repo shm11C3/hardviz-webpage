@@ -154,7 +154,8 @@ for (const { slug } of guides) {
       "content",
       /\S/,
     );
-    await expect(page.locator("main")).toContainText(/Last updated .+ \(v\d/);
+    await expect(page.locator("main")).toContainText(/Last updated \w+/);
+    await expect(page.locator("main header")).not.toContainText("(v");
     await expect(
       page.locator(`#langDropdown a[href="/ja/blog/${slug}/"]`),
     ).toHaveCount(1);
@@ -167,7 +168,8 @@ for (const { slug } of guides) {
       "\u200B",
       "",
     );
-    expect(japaneseText).toMatch(/最終更新：.+（v\d/);
+    expect(japaneseText).toMatch(/最終更新：\d{4}年/);
+    expect(japaneseText).not.toMatch(/最終更新：[^\n]*（v\d/);
     await expect(
       page.locator(`#langDropdown a[href="/blog/${slug}/"]`),
     ).toHaveCount(1);
