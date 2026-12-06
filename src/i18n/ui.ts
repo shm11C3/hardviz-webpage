@@ -468,7 +468,7 @@ export const ui = {
     "blog.title": "Blog",
     "blog.metaTitle": "Blog | HardwareVisualizer",
     "blog.description":
-      "Articles on the main features in HardwareVisualizer releases, and guides to reading your PC's temperatures and load.",
+      "Introductions to new features in HardwareVisualizer releases, and articles on PC hardware.",
     "blog.changelogLink": "View the changelog",
     "blog.backToIndex": "All blog articles",
     "blog.breadcrumbLabel": "Breadcrumb",
@@ -1245,7 +1245,7 @@ export const ui = {
     "blog.title": "ブログ",
     "blog.metaTitle": "ブログ | HardwareVisualizer",
     "blog.description":
-      "HardwareVisualizerの各リリースの主な機能の紹介と、PCの温度や負荷の見方についての記事です。",
+      "HardwareVisualizerの新しい機能の紹介や、PCのハードウェアにまつわる記事を載せています。",
     "blog.changelogLink": "変更履歴を見る",
     "blog.backToIndex": "ブログ一覧へ",
     "blog.breadcrumbLabel": "パンくずリスト",
