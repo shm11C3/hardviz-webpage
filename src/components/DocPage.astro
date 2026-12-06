@@ -1,6 +1,6 @@
 ---
 import { render } from "astro:content";
-import { ListTree } from "lucide-react";
+import { ArrowLeft, ListTree } from "lucide-react";
 import coolingEn from "../assets/releases/cooling-insight-en.png";
 import coolingJa from "../assets/releases/cooling-insight-ja.png";
 import coolingLightEn from "../assets/releases/cooling-insight-light-en.png";
@@ -146,8 +146,21 @@ const titleParts =
           <div class="hidden lg:block" />
         )}
 
-        <div class="doc panel prose max-w-[51rem] min-w-0 lg:p-10">
-          <Content />
+        <div class="max-w-[51rem] min-w-0">
+          <div class="doc panel prose max-w-none min-w-0 lg:p-10">
+            <Content />
+          </div>
+          {isBlog && (
+            <a
+              href={translatePath("/blog")}
+              class="btn btn-sm btn-outline mt-8"
+              data-testid="back-to-blog"
+              data-astro-prefetch
+            >
+              <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+              {t("blog.backToIndex")}
+            </a>
+          )}
         </div>
       </div>
     )}

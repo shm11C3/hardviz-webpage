@@ -160,6 +160,10 @@ for (const { slug } of guides) {
     await expect(page.locator("main header .badge").first()).toHaveText(
       columnLabel.en,
     );
+    await expect(page.getByTestId("back-to-blog")).toHaveAttribute(
+      "href",
+      "/blog/",
+    );
     await expect(
       page.locator(`#langDropdown a[href="/ja/blog/${slug}/"]`),
     ).toHaveCount(1);
@@ -176,6 +180,10 @@ for (const { slug } of guides) {
     expect(japaneseText).not.toMatch(/最終更新：[^\n]*（v\d/);
     await expect(page.locator("main header .badge").first()).toHaveText(
       columnLabel.ja,
+    );
+    await expect(page.getByTestId("back-to-blog")).toHaveAttribute(
+      "href",
+      "/ja/blog/",
     );
     await expect(
       page.locator(`#langDropdown a[href="/blog/${slug}/"]`),
