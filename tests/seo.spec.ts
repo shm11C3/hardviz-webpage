@@ -34,7 +34,8 @@ test("JA home canonical URL", async ({ page }) => {
 
 test("EN home OG meta tags", async ({ page }) => {
   await page.goto("/");
-  const expectedTitle = "HardwareVisualizer – CPU & GPU Monitor with History";
+  const expectedTitle =
+    "HardwareVisualizer – CPU & GPU Temperature Monitor with History";
   const expectedDescription =
     "Free, open-source hardware monitor for Windows, macOS, and Linux. See CPU, GPU, and temperatures live, keep a year of history on your PC, and compare how cooling changes over months.";
   await expect(page).toHaveTitle(expectedTitle);
@@ -127,7 +128,7 @@ test("JA home metadata and JSON-LD use the same monitor positioning", async ({
 }) => {
   await page.goto("/ja/");
   const expectedTitle =
-    "HardwareVisualizer – あとから振り返れるCPU・GPUモニター";
+    "HardwareVisualizer – CPU・GPUの温度をあとから振り返れるモニター";
   const expectedDescription =
     "Windows・macOS・Linux対応の無料・オープンソースのハードウェアモニター。CPU・GPU・温度をリアルタイムに表示し、標準で1年ぶんの履歴をPCに残して、冷却の変化を月単位で比べられます。";
 

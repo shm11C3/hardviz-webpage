@@ -224,7 +224,8 @@ export const ui = {
     "nav.changelog": "Changelog",
     "seo.ogImageAlt":
       "HardwareVisualizer logo over a dashboard showing CPU, GPU, RAM, and process metrics",
-    "seo.home.title": "HardwareVisualizer – CPU & GPU Monitor with History",
+    "seo.home.title":
+      "HardwareVisualizer – CPU & GPU Temperature Monitor with History",
     "seo.home.softwareDescription":
       "Cross-platform hardware monitor with real-time CPU, GPU, temperature, memory, and process details plus locally stored history to help you understand what happened after gaming or heavy workloads.",
     "seo.home.feature1":
@@ -1000,7 +1001,8 @@ export const ui = {
     "nav.changelog": "変更履歴",
     "seo.ogImageAlt":
       "CPU、GPU、RAM、プロセス情報のダッシュボードに重なるHardwareVisualizerのロゴ",
-    "seo.home.title": "HardwareVisualizer – あとから振り返れるCPU・GPUモニター",
+    "seo.home.title":
+      "HardwareVisualizer – CPU・GPUの温度をあとから振り返れるモニター",
     "seo.home.softwareDescription":
       "CPU、GPU、温度、メモリ、プロセスをリアルタイムで確認し、PC内に保存した履歴から、ゲームや重い処理のあとに何が起きていたか振り返れるクロスプラットフォーム対応ハードウェアモニター。",
     "seo.home.feature1":
