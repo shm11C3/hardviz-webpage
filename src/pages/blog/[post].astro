@@ -1,0 +1,10 @@
+---
+import BlogArticlePage from "../../components/blog/BlogArticlePage.astro";
+import { type BlogPostSlug, blogPostSlugs } from "../../lib/blog";
+
+export function getStaticPaths() {
+  return blogPostSlugs.map((post) => ({ params: { post } }));
+}
+---
+
+<BlogArticlePage post={Astro.params.post as BlogPostSlug} />

@@ -629,6 +629,41 @@ pre.astro-code {
   backdrop-filter: blur(22px) saturate(1.35);
 }
 
+/* Long text needs a quieter ground than a short panel, so the body panel is
+   a little more opaque and more strongly blurred. */
+.doc.panel {
+  background: color-mix(in srgb, var(--card), var(--background) 30%);
+  -webkit-backdrop-filter: blur(40px) saturate(1.2);
+  backdrop-filter: blur(40px) saturate(1.2);
+}
+
+/* A short summary at the top of an article. */
+.doc .tldr {
+  margin-block: 0 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.5rem;
+  background: var(--muted);
+}
+
+.doc .tldr > p:first-child {
+  margin: 0;
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+.doc .tldr ul {
+  margin-block: 0.5rem 0;
+}
+
+/* In the body panel the table already sits on glass, so it keeps only its
+   border. */
+.doc.panel .table-scroll {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 .doc .table-scroll table {
   min-width: 36rem;
   margin: 0;
@@ -674,6 +709,11 @@ pre.astro-code {
 .doc a[id]:empty {
   display: block;
   scroll-margin-top: 6rem;
+}
+
+/* A page that opens with such an anchor starts its panel at the heading. */
+.doc.panel > a[id]:empty:first-child + * {
+  margin-top: 0;
 }
 
 /* Where a line is long enough to hold a clause, a clause stays on one line,

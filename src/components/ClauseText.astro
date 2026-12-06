@@ -1,20 +1,24 @@
 ---
-import { splitJapaneseClauses } from "../lib/japaneseLineBreaks";
+import { japaneseParts, splitJapaneseClauses } from "../lib/japaneseLineBreaks";
 
 /**
  * A lead paragraph's text with its line-break opportunities marked. On a wide
  * screen Japanese text breaks only after 、 and 。: each clause is kept on one
  * line (see `.clause` in global.css). On a narrow screen, or when a clause is
  * too long to fit a line, it breaks between phrases. Other text is passed
- * through unchanged.
+ * through unchanged. `parts`, when given, replaces the clauses: the text cut
+ * where it should break.
  */
 interface Props {
   lang: string;
   text: string;
+  parts?: string[];
 }
 
-const { lang, text } = Astro.props;
-const result = splitJapaneseClauses(lang, text);
+const { lang, text, parts } = Astro.props;
+const result = parts
+  ? japaneseParts(lang, parts)
+  : splitJapaneseClauses(lang, text);
 
 const escapeHtml = (value: string) =>
   value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

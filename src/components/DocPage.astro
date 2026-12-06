@@ -1,30 +1,39 @@
 ---
 import { render } from "astro:content";
-import { ListTree } from "lucide-react";
+import { ArrowLeft, ListTree } from "lucide-react";
 import coolingEn from "../assets/releases/cooling-insight-en.png";
 import coolingJa from "../assets/releases/cooling-insight-ja.png";
 import coolingLightEn from "../assets/releases/cooling-insight-light-en.png";
 import coolingLightJa from "../assets/releases/cooling-insight-light-ja.png";
-import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import {
+  getLangFromUrl,
+  useTranslatedPath,
+  useTranslations,
+} from "../i18n/utils";
+import type { BlogEntry } from "../lib/blog";
 import { addJapaneseLineBreaks } from "../lib/japaneseLineBreaks";
 import type { PageEntry } from "../lib/pages";
 import ClauseText from "./ClauseText.astro";
 import ThemedImage from "./ThemedImage.astro";
 
 interface Props {
-  entry: PageEntry;
+  /** A prose page, or an article from the blog collection. */
+  entry: PageEntry | BlogEntry;
 }
 
 const { entry } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const { translatePath } = useTranslatedPath(lang);
 const isJa = lang === "ja";
+const isBlog = entry.collection === "blog";
+const page = entry.collection === "pages" ? entry.data.page : undefined;
 
 const { Content, headings } = await render(entry);
 const sections = headings.filter((heading) => heading.depth === 2);
 // The comparison is one wide table, so it takes the full column and the
 // section list sits above it instead of beside it.
-const wide = entry.data.page === "compare";
+const wide = page === "compare";
 
 const updated = new Intl.DateTimeFormat(isJa ? "ja-JP" : "en-US", {
   year: "numeric",
@@ -32,22 +41,49 @@ const updated = new Intl.DateTimeFormat(isJa ? "ja-JP" : "en-US", {
   day: "numeric",
   timeZone: "UTC",
 }).format(entry.data.updated);
-const basis = t("doc.basedOn")
-  .replace("{version}", entry.data.basedOn)
-  .replace("{date}", updated);
+// A blog article is dated only; a page names the release it describes.
+let basis = t("doc.updated").replace("{date}", updated);
+if (entry.collection === "pages") {
+  basis = t("doc.basedOn")
+    .replace("{version}", entry.data.basedOn)
+    .replace("{date}", updated);
+}
+const titleParts =
+  entry.collection === "blog" ? entry.data.titleParts : undefined;
 ---
 
 <article class:list={["pt-28 pb-16", isJa && "budoux-ja"]}>
   <div class="shell">
+    {isBlog && (
+      <nav class="breadcrumb mb-6" aria-label={t("blog.breadcrumbLabel")}>
+        <ol>
+          <li>
+            <a href={translatePath("/")}>{t("nav.home")}</a>
+          </li>
+          <li>
+            <a href={translatePath("/blog")}>{t("blog.title")}</a>
+          </li>
+        </ol>
+      </nav>
+    )}
     <header>
-      <h1 class="doc-title">{addJapaneseLineBreaks(lang, entry.data.title)}</h1>
+      <h1 class="doc-title">
+        {titleParts ? (
+          <ClauseText lang={lang} text={entry.data.title} parts={titleParts} />
+        ) : (
+          addJapaneseLineBreaks(lang, entry.data.title)
+        )}
+      </h1>
       <p class="lead doc-lead mt-5">
         <ClauseText lang={lang} text={entry.data.lead} />
       </p>
-      <p class="mt-5"><span class="badge whitespace-normal">{basis}</span></p>
+      <p class="mt-5 flex flex-wrap gap-2">
+        {isBlog && <span class="badge">{t("blog.columnLabel")}</span>}
+        <span class="badge whitespace-normal">{basis}</span>
+      </p>
     </header>
 
-    {entry.data.page === "cooling-insight" && (
+    {page === "cooling-insight" && (
       <div class="mt-10">
         <ThemedImage
           light={isJa ? coolingLightJa : coolingLightEn}
@@ -110,8 +146,23 @@ const basis = t("doc.basedOn")
           <div class="hidden lg:block" />
         )}
 
-        <div class="doc prose max-w-[46rem] min-w-0">
-          <Content />
+        <div class="max-w-[51rem] min-w-0">
+          <div class="doc panel prose max-w-none min-w-0 lg:p-10">
+            <Content />
+          </div>
+          {isBlog && (
+            <div class="mt-8 text-center">
+              <a
+                href={translatePath("/blog")}
+                class="btn btn-sm btn-outline"
+                data-testid="back-to-blog"
+                data-astro-prefetch
+              >
+                <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+                {t("blog.backToIndex")}
+              </a>
+            </div>
+          )}
         </div>
       </div>
     )}
@@ -119,6 +170,25 @@ const basis = t("doc.basedOn")
 </article>
 
 <style>
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.breadcrumb li + li::before {
+  content: "/" / "";
+  margin-right: 8px;
+}
+.breadcrumb a {
+  display: inline-block;
+  padding-block: 4px;
+}
+.breadcrumb a:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+}
 .doc-title {
   color: var(--foreground);
   font-size: clamp(2rem, 1.3rem + 2.6vw, 3rem);

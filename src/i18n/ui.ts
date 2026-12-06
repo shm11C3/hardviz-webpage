@@ -255,6 +255,7 @@ export const ui = {
     "scale.record.screen": "Insights",
     "scale.notice.screen": "Cooling Insight",
     "doc.basedOn": "Last updated {date} (v{version})",
+    "doc.updated": "Last updated {date}",
     "nav.coolingInsight": "Cooling Insight",
     "nav.guide": "Guide",
     "nav.compatibility": "Compatibility",
@@ -467,10 +468,11 @@ export const ui = {
     "blog.title": "Blog",
     "blog.metaTitle": "Blog | HardwareVisualizer",
     "blog.description":
-      "Articles on the main features in HardwareVisualizer releases.",
+      "Introductions to new features in HardwareVisualizer releases, and articles on PC hardware.",
     "blog.changelogLink": "View the changelog",
     "blog.backToIndex": "All blog articles",
     "blog.breadcrumbLabel": "Breadcrumb",
+    "blog.columnLabel": "Explainer",
 
     "changelog.title": "Changelog",
     "changelog.description":
@@ -1031,6 +1033,7 @@ export const ui = {
     "scale.record.screen": "インサイト",
     "scale.notice.screen": "Cooling Insight",
     "doc.basedOn": "最終更新：{date}（v{version}）",
+    "doc.updated": "最終更新：{date}",
     "nav.coolingInsight": "Cooling Insight",
     "nav.guide": "ガイド",
     "nav.compatibility": "対応状況",
@@ -1242,10 +1245,11 @@ export const ui = {
     "blog.title": "ブログ",
     "blog.metaTitle": "ブログ | HardwareVisualizer",
     "blog.description":
-      "HardwareVisualizerの各リリースの主な機能を紹介する記事です。",
+      "HardwareVisualizerの新しい機能の紹介や、PCのハードウェアにまつわる記事を載せています。",
     "blog.changelogLink": "変更履歴を見る",
     "blog.backToIndex": "ブログ一覧へ",
     "blog.breadcrumbLabel": "パンくずリスト",
+    "blog.columnLabel": "コラム",
 
     "changelog.title": "変更履歴",
     "changelog.description": "HardwareVisualizerのリリースノートと更新情報。",

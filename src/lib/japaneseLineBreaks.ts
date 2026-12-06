@@ -95,6 +95,27 @@ function displayWidth(text: string): number {
 }
 
 /**
+ * Like splitJapaneseClauses, but the clauses are given: the pieces of a
+ * title that should each stay on one line of a wide screen.
+ */
+export function japaneseParts(
+  lang: string,
+  parts: string[],
+): ClauseText | null {
+  if (lang !== "ja" || !parts.some((part) => japaneseTextPattern.test(part))) {
+    return null;
+  }
+  return { clauses: parts.map(splitPhrases), fits: true };
+}
+
+/** BudouX phrases, with no-break spaces inside Latin names. */
+function splitPhrases(text: string): string[] {
+  const plain = text.replaceAll(zeroWidthSpace, "");
+  const latinSpace = /(?<=[A-Za-z]) (?=[A-Za-z])/g;
+  return parser.parse(plain.replace(latinSpace, noBreakSpace));
+}
+
+/**
  * Splits Japanese text into clauses, and each clause into phrases. A lead
  * paragraph rendered from the result (see ClauseText.astro) breaks after 、
  * and 。 where the line is long enough, instead of between a subject and its
