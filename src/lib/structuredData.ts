@@ -209,16 +209,93 @@ export function buildReleaseArticle(
   return [article, breadcrumb];
 }
 
+export interface BlogArticleInput {
+  /** Absolute canonical URL of the article. */
+  url: string;
+  headline: string;
+  description: string;
+  /** The blog index the article is listed on. */
+  blog: { name: string; url: string };
+  /** ISO dates (YYYY-MM-DD). */
+  datePublished: string;
+  dateModified: string;
+}
+
+/**
+ * BlogPosting + BreadcrumbList for an article in the blog collection. Like a
+ * release article, it links to the central Person / Organization / WebSite
+ * entities by `@id` and names HardwareVisualizer as what it is about.
+ */
+export function buildBlogArticle(
+  lang: keyof typeof ui,
+  input: BlogArticleInput,
+) {
+  const isJa = lang === "ja";
+  const { url, headline, description, blog, datePublished, dateModified } =
+    input;
+
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    url,
+    mainEntityOfPage: url,
+    headline,
+    description,
+    inLanguage: isJa ? "ja" : "en",
+    datePublished,
+    dateModified,
+    author: personRef,
+    publisher: organizationRef,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: {
+      "@type": "SoftwareApplication",
+      name: "HardwareVisualizer",
+      url: `${SITE_URL}/`,
+      publisher: organizationRef,
+    },
+  };
+
+  const homeUrl = isJa ? `${SITE_URL}/ja/` : `${SITE_URL}/`;
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: isJa ? breadcrumbHome.ja : breadcrumbHome.en,
+        item: homeUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: blog.name,
+        item: blog.url,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: headline,
+        item: url,
+      },
+    ],
+  };
+
+  return [article, breadcrumb];
+}
+
 export interface BlogIndexInput {
   name: string;
   description: string;
   /** In display order. `href` is site-relative. */
-  posts: { href: string; title: string }[];
+  posts: { href: string; title: string; version?: string }[];
 }
 
 /**
  * CollectionPage for the blog index, listing each article by the same `@id`
- * that the article's own TechArticle node uses.
+ * that the article's own node uses: TechArticle for a release article (the
+ * posts with a version), BlogPosting for the rest.
  */
 export function buildBlogIndex(lang: keyof typeof ui, input: BlogIndexInput) {
   // useTranslatedPath is an i18n path helper, not a React hook.
@@ -238,13 +315,13 @@ export function buildBlogIndex(lang: keyof typeof ui, input: BlogIndexInput) {
     publisher: organizationRef,
     mainEntity: {
       "@type": "ItemList",
-      itemListElement: input.posts.map(({ href, title }, index) => {
+      itemListElement: input.posts.map(({ href, title, version }, index) => {
         const postUrl = new URL(href, SITE_URL).href;
         return {
           "@type": "ListItem",
           position: index + 1,
           item: {
-            "@type": "TechArticle",
+            "@type": version ? "TechArticle" : "BlogPosting",
             "@id": `${postUrl}#article`,
             url: postUrl,
             headline: title,

@@ -13,7 +13,7 @@ import Header from "../Header.astro";
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const { translatePath } = useTranslatedPath(lang);
-const posts = getBlogPosts(lang);
+const posts = await getBlogPosts(lang);
 
 const dateFormatter = new Intl.DateTimeFormat(
   lang === "ja" ? "ja-JP" : "en-US",
@@ -52,7 +52,7 @@ const jsonLd = buildBlogIndex(lang, {
             <li>
               <article>
                 <div class="text-muted-foreground flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
-                  <span class="badge">v{post.version}</span>
+                  {post.version && <span class="badge">v{post.version}</span>}
                   {post.publishedAt && (
                     <time datetime={post.publishedAt}>
                       {dateFormatter.format(

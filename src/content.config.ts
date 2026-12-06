@@ -68,7 +68,6 @@ const pages = defineCollection({
       "security",
       "cooling-insight",
       "compare",
-      "cpu-temperature-while-gaming",
     ]),
     title: z.string().min(1),
     metaTitle: z.string().min(1),
@@ -79,8 +78,30 @@ const pages = defineCollection({
   }),
 });
 
+/**
+ * Blog articles that are not tied to a release, such as how-to guides. Each
+ * one is served at /blog/<post>/ and listed on the blog index beside the
+ * release articles. `publishedAt` orders the index and `basedOn` names the
+ * application release the article describes.
+ */
+const blog = defineCollection({
+  loader: glob({ pattern: "**/*.mdx", base: "src/content/blog" }),
+  schema: z.object({
+    lang: z.enum(["en", "ja"]),
+    post: z.enum(["cpu-temperature-while-gaming"]),
+    title: z.string().min(1),
+    metaTitle: z.string().min(1),
+    metaDescription: z.string().min(1),
+    lead: z.string().min(1),
+    basedOn: z.string().min(1),
+    publishedAt: z.coerce.date(),
+    updated: z.coerce.date(),
+  }),
+});
+
 export const collections = {
   pages,
+  blog,
   changelog,
   downloadGuide,
   about,

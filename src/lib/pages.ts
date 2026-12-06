@@ -11,7 +11,6 @@ export const pageSlugs: PageSlug[] = [
   "security",
   "cooling-insight",
   "compare",
-  "cpu-temperature-while-gaming",
 ];
 
 /**

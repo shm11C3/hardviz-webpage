@@ -5,7 +5,6 @@ const pages = [
   "security",
   "cooling-insight",
   "compare",
-  "cpu-temperature-while-gaming",
 ] as const;
 
 for (const slug of pages) {

@@ -110,7 +110,37 @@ function addReleaseLastmod(map) {
   return map;
 }
 
-const changelogLastmod = addReleaseLastmod(buildChangelogLastmodMap());
+/**
+ * Lastmod for the articles in src/content/blog from their `updated`
+ * frontmatter, read with a regex as the changelog map does. The blog index
+ * also moves forward when an article was published after the newest release.
+ */
+function addBlogLastmod(map) {
+  const dir = path.resolve("src/content/blog/en");
+  let newestPublished = map.get("/blog/") ?? new Date(0);
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".mdx"))) {
+    const content = fs.readFileSync(path.join(dir, file), "utf-8");
+    const post = content.match(/^post:\s*(.+)$/m);
+    const published = content.match(/^publishedAt:\s*(.+)$/m);
+    const updated = content.match(/^updated:\s*(.+)$/m);
+    if (!post || !published || !updated) continue;
+    const slug = post[1].trim();
+    const date = new Date(updated[1].trim());
+    map.set(`/blog/${slug}/`, date);
+    map.set(`/ja/blog/${slug}/`, date);
+    const publishedDate = new Date(published[1].trim());
+    if (publishedDate > newestPublished) newestPublished = publishedDate;
+  }
+  if (newestPublished.getTime() > 0) {
+    map.set("/blog/", newestPublished);
+    map.set("/ja/blog/", newestPublished);
+  }
+  return map;
+}
+
+const changelogLastmod = addBlogLastmod(
+  addReleaseLastmod(buildChangelogLastmodMap()),
+);
 
 /** Post-build: inject <lastmod> into sitemap-index.xml */
 function sitemapIndexLastmod() {
