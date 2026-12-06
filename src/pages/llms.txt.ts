@@ -36,6 +36,7 @@ The main idea is "live monitoring with history": you do not need to watch a grap
 - [Comparison](${url("/compare/")}): sourced comparison with other hardware monitors
 - [v1.12.0 release](${url("/releases/windows-sensor-service/")}): sensor service, 1-year Insights, and more sensors
 - [Cooling Insight](${url("/cooling-insight/")}): how Cooling Insight compares CPU temperature with load and past readings
+- [CPU temperature while gaming](${url("/cpu-temperature-while-gaming/")}): what CPU temperature is normal in games and how to record a gaming session
 - [Compatibility notes](${url("/specs/")}): supported OS, which sensors are available on each platform, and optional components such as PawnIO
 - [FAQ](${url("/faq/")}): common questions about the app
 - [Changelog](${url("/changelog/")}): release notes for each version

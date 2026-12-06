@@ -1,0 +1,117 @@
+---
+lang: en
+page: cpu-temperature-while-gaming
+title: "CPU temperature while gaming: what's normal and when to worry"
+metaTitle: "Normal CPU Temperature While Gaming: What's Safe and How to Check | HardwareVisualizer"
+metaDescription: "What CPU temperature is normal while gaming, why short spikes are expected, when heat is a real problem, and how to record a whole gaming session to check your own PC."
+lead: "A CPU that jumps to 85 °C during a game is usually doing what it was designed to do. What tells you more is how hot it runs across the whole session, how close that is to your CPU's own limit, and whether it runs hotter than it used to."
+basedOn: "1.12.0"
+updated: 2026-12-06
+---
+
+## The short answer
+
+There is no single "normal" number, because every CPU has its own limit and every PC cools differently. As a rough guide for a desktop CPU in a game:
+
+<div class="table-scroll">
+
+| While gaming | What it usually means |
+| --- | --- |
+| Under about 80 °C (176 °F) | Nothing to fix. |
+| About 80 to 90 °C (176 to 194 °F) | Common on high-end CPUs, in small cases, and in warm rooms. Fine if it stays steady and the game runs smoothly. |
+| Within a few degrees of your CPU's limit for most of the session | Cooling is holding the CPU back. It slows itself down to stay safe, so you lose performance. |
+
+</div>
+
+Brief peaks above these numbers, for a few seconds while a level loads or shaders compile, are expected.
+
+## Find your CPU's own limit
+
+Every CPU has a maximum temperature it is designed to run at, often called **TjMax**. When it gets there, it lowers its clock speed and power until it is back under the limit. If that is not enough, it shuts the PC down to protect itself.
+
+- **Intel:** search for your model on Intel's product specification site (ARK) and look for the junction temperature. Intel says this limit is usually between 100 °C and 110 °C.
+- **AMD:** on your Ryzen model's product page, open the specifications and look for **Max. Operating Temperature (Tjmax)**. Many Ryzen desktop CPUs list 95 °C, and some X3D models list less.
+
+A CPU near this limit is not damaged by being there. Intel puts it this way: "being at maximum temperature while running a workload isn't necessarily cause for concern." AMD has said its Ryzen 7000 series is designed to boost until it reaches that limit. Running there all the time does cost you clock speed, though, and it leaves no headroom for a hot day.
+
+## Peak or average: which one matters
+
+Temperature readings move in seconds. A CPU can go from 60 °C to 85 °C the moment it boosts, then drop back just as fast. So a single peak, or a glance at a number while you alt-tab out of a game, says little.
+
+Three things tell you more:
+
+- **The average over the session.** This is the temperature your CPU actually spends its time at.
+- **How long it stays near the limit.** A few seconds is boost behavior. Most of an hour means the cooling cannot keep up.
+- **Whether it changed.** The same game at the same settings running 8 °C hotter than last month points to dust, a warmer room, or a changed fan or BIOS setting.
+
+All three need a record of the whole session, not a live number.
+
+## How to check CPU temperature while gaming
+
+There are two ways to look:
+
+- **Live, while you play.** An on-screen overlay or a monitor on a second screen shows the current reading. This is good for spotting a sudden spike, but you have to keep watching it.
+- **Afterwards, from a recording.** A monitoring app records temperature in the background. After you play, you see the whole session at once, with its average, its peaks, and when they happened.
+
+HardwareVisualizer does the second. It has no in-game overlay. If you also want a live readout, its **Monitor** view can stay open on a second screen.
+
+## Record a gaming session with HardwareVisualizer
+
+[HardwareVisualizer](/) is a free, open-source hardware monitor. In the Windows version, it records CPU temperature in the background and keeps the history on your PC.
+
+1. **Install it.** Download it from the [download page](/download/). The recommended `.msi` installer sets up what CPU temperature readings need. Supported CPUs and setup details are in the [setup guide](/guide/).
+2. **Check that recording is on.** Recording is on by default. You can confirm it under **Settings → Insights**. Every minute, the app saves the average, highest, and lowest reading of that minute.
+3. **Play as usual.** When you close the window, HardwareVisualizer can keep running in the background, so the recording continues.
+4. **Open Insights after you play.** On the **CPU / Memory** tab, choose a period that covers your session, such as 3 or 12 hours. The charts show average, maximum, and minimum CPU temperature, next to CPU usage. The **GPU** tab shows each GPU's temperature and usage the same way.
+5. **See what was running.** The **Process** tab and **Snapshot** show which processes used the CPU during the period you choose. This tells you whether the heat came from the game or from something in the background, such as an update or a scan.
+
+History is kept for 365 days by default, so you can compare tonight's session with one from weeks ago.
+
+## Reading the result
+
+- **Short peaks, average well below the limit.** Normal boost behavior. Nothing to do.
+- **Average within a few degrees of the limit for most of the session.** The cooling is the bottleneck. Work through the steps in the next section.
+- **Hotter than it used to be in the same game.** Something changed. [Cooling Insight](/cooling-insight/) makes this comparison for you on Windows: it compares CPU temperature with your PC's own baseline at a similar CPU load, over periods of up to a year, with fan speed, CPU power, and room temperature on the same timeline.
+- **Hot only while another process was busy.** The game was not the cause. Check the Process tab or Snapshot for the same period.
+
+## How to lower CPU temperature while gaming
+
+Start with the steps that cost nothing:
+
+- **Clean out dust** from intake vents, filters, and the CPU heatsink.
+- **Check case airflow.** Make sure intake and exhaust fans point the right way and that nothing blocks the vents. A cooler room helps too.
+- **Check the cooler.** Make sure its fan spins and that the fan curve in your BIOS or fan software is not set too quietly.
+- **Cap your frame rate.** A frame cap or V-Sync means the CPU prepares fewer frames, which lowers its load in many games.
+- **Lower the CPU's power limit.** Many BIOSes let you set a lower power limit, and many Ryzen desktop CPUs offer an Eco Mode. You give up a little performance for much less heat.
+- **Refresh the thermal paste** or reseat the cooler if the CPU is several years old, or if it runs hot even on the desktop.
+
+On a laptop, keep the vents clear and raise the back for more airflow. Performance power modes run hotter by design.
+
+## When to worry
+
+Look into it soon if you see any of these:
+
+- the PC shuts down or crashes under load;
+- games stutter while the CPU sits at its limit;
+- the CPU runs close to its limit even on the desktop, which often means the cooler is not seated properly.
+
+A recording shows you the temperatures, but it does not diagnose a fault. If heat problems persist after the steps above, contact the PC or cooler maker.
+
+## Common questions
+
+**Is 70 °C too hot for a CPU while gaming?** No. 70 °C is a comfortable gaming temperature for most desktop CPUs.
+
+**Is 80 °C hot for a CPU while gaming?** It is warm, but normal for many CPUs. Check how far it is from your CPU's limit and whether it stays steady.
+
+**Is 90 °C safe?** On a CPU whose limit is 95 °C, 90 °C leaves little headroom, and the CPU may be slowing itself down. Look at the average over a session and work through the cooling steps above.
+
+**Is 100 °C too hot?** For most CPUs that is at or above the limit, so the CPU is throttling. Check your cooling.
+
+**Should I watch the average or the maximum?** The average over the session, together with how long it stays near the limit. The maximum mostly shows short boosts.
+
+## Read more
+
+- [Cooling Insight](/cooling-insight/): compare CPU temperature with your own PC's baseline at a similar load.
+- [Setup guide](/guide/): installation, sensors, and history settings.
+- [How HardwareVisualizer compares](/compare/) with other hardware monitors.
+- [Download HardwareVisualizer](/download/).
