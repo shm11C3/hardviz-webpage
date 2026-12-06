@@ -472,6 +472,7 @@ export const ui = {
     "blog.changelogLink": "View the changelog",
     "blog.backToIndex": "All blog articles",
     "blog.breadcrumbLabel": "Breadcrumb",
+    "blog.columnLabel": "Explainer",
 
     "changelog.title": "Changelog",
     "changelog.description":
@@ -1248,6 +1249,7 @@ export const ui = {
     "blog.changelogLink": "変更履歴を見る",
     "blog.backToIndex": "ブログ一覧へ",
     "blog.breadcrumbLabel": "パンくずリスト",
+    "blog.columnLabel": "コラム",
 
     "changelog.title": "変更履歴",
     "changelog.description": "HardwareVisualizerのリリースノートと更新情報。",

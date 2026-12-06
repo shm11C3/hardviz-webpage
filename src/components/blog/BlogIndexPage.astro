@@ -52,7 +52,9 @@ const jsonLd = buildBlogIndex(lang, {
             <li>
               <article>
                 <div class="text-muted-foreground flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
-                  {post.version && <span class="badge">v{post.version}</span>}
+                  <span class="badge">
+                    {post.version ? `v${post.version}` : t("blog.columnLabel")}
+                  </span>
                   {post.publishedAt && (
                     <time datetime={post.publishedAt}>
                       {dateFormatter.format(

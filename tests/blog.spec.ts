@@ -6,6 +6,9 @@ const guides = [
   { slug: "cpu-temperature-while-gaming", publishedAt: "2026-12-06" },
 ] as const;
 
+/** The label that marks a blog article which is not a release. */
+const columnLabel = { en: "Explainer", ja: "コラム" } as const;
+
 interface Article {
   path: string;
   version?: string;
@@ -49,11 +52,9 @@ for (const lang of ["en", "ja"] as const) {
     await expect(items).toHaveCount(articles.length);
     for (const [index, article] of articles.entries()) {
       const item = items.nth(index);
-      if (article.version) {
-        await expect(item.locator(".badge")).toHaveText(`v${article.version}`);
-      } else {
-        await expect(item.locator(".badge")).toHaveCount(0);
-      }
+      await expect(item.locator(".badge")).toHaveText(
+        article.version ? `v${article.version}` : columnLabel[lang],
+      );
       await expect(item.locator("h2 a")).toHaveAttribute(
         "href",
         `${prefix}${article.path}`,
@@ -156,6 +157,9 @@ for (const { slug } of guides) {
     );
     await expect(page.locator("main")).toContainText(/Last updated \w+/);
     await expect(page.locator("main header")).not.toContainText("(v");
+    await expect(page.locator("main header .badge").first()).toHaveText(
+      columnLabel.en,
+    );
     await expect(
       page.locator(`#langDropdown a[href="/ja/blog/${slug}/"]`),
     ).toHaveCount(1);
@@ -170,6 +174,9 @@ for (const { slug } of guides) {
     );
     expect(japaneseText).toMatch(/最終更新：\d{4}年/);
     expect(japaneseText).not.toMatch(/最終更新：[^\n]*（v\d/);
+    await expect(page.locator("main header .badge").first()).toHaveText(
+      columnLabel.ja,
+    );
     await expect(
       page.locator(`#langDropdown a[href="/blog/${slug}/"]`),
     ).toHaveCount(1);

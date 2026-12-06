@@ -77,7 +77,10 @@ const titleParts =
       <p class="lead doc-lead mt-5">
         <ClauseText lang={lang} text={entry.data.lead} />
       </p>
-      <p class="mt-5"><span class="badge whitespace-normal">{basis}</span></p>
+      <p class="mt-5 flex flex-wrap gap-2">
+        {isBlog && <span class="badge">{t("blog.columnLabel")}</span>}
+        <span class="badge whitespace-normal">{basis}</span>
+      </p>
     </header>
 
     {page === "cooling-insight" && (
