@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { mockReleaseData } from "../mocks/fetchLatestRelease.mock";
 
 test("download page exposes parallel navigation and sections", async ({
   page,
@@ -30,24 +31,21 @@ test("download page exposes parallel navigation and sections", async ({
 test("download page exposes installer links", async ({ page }) => {
   await page.goto("/download/");
 
-  await expect(
-    page.locator('a[href="https://example.com/fake/windows-installer.msi"]'),
-  ).toBeVisible();
-  await expect(
-    page.locator('a[href="https://example.com/fake/linux.AppImage"]'),
-  ).toBeVisible();
-  await expect(
-    page.locator('a[href="https://example.com/fake/macos-aarch64.dmg"]'),
-  ).toBeVisible();
-  await expect(
-    page.locator('a[href="https://example.com/fake/macos-x64.dmg"]'),
-  ).toBeVisible();
-  await expect(
-    page.locator('a[href="https://example.com/fake/linux.rpm"]'),
-  ).toBeVisible();
-  await expect(
-    page.locator('a[href="https://example.com/fake/linux.deb"]'),
-  ).toBeVisible();
+  // Each installer link goes through the /dl/ counter.
+  for (const platform of [
+    "windows",
+    "linuxAppImage",
+    "macOSAppleSilicon",
+    "macOSIntel",
+    "linuxRPM",
+    "linuxDeb",
+  ]) {
+    const installer = page.locator(
+      `a[href="/dl/${mockReleaseData.version}/${platform}/?from=download_page"]`,
+    );
+    await expect(installer).toBeVisible();
+    await expect(installer).toHaveAttribute("data-direct-download", platform);
+  }
   await expect(
     page.locator(
       '#download a[href="https://github.com/shm11C3/HardwareVisualizer/releases/latest"]',

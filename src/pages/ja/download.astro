@@ -2,7 +2,6 @@
 import DownloadPage from "../../components/DownloadPage.astro";
 import Footer from "../../components/Footer.astro";
 import Header from "../../components/Header.astro";
-import LandingDownloadAnalytics from "../../components/LandingDownloadAnalytics.astro";
 import { fetchLatestRelease } from "../../funcs/fetchReleaseData.ts";
 import {
   getLangFromUrl,
@@ -26,7 +25,7 @@ const latestReleaseDetails = await getLatestReleaseDetails({
   publishedAt: release.published_at,
 });
 
-const downloads = createPlatformDownloads(release);
+const downloads = createPlatformDownloads(release, "download_page");
 const sourceCheckEntry = await getDownloadGuideEntry(lang, "source-check");
 const installationEntry = await getDownloadGuideEntry(lang, "installation");
 
@@ -70,5 +69,4 @@ const softwareJsonLd = {
     />
   </main>
   <Footer />
-  <LandingDownloadAnalytics />
 </Layout>

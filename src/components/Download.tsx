@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { type JSX, memo, useEffect, useState } from "react";
 import { FaApple, FaGithub, FaLinux, FaWindows } from "react-icons/fa";
+import { isDirectDownloadHref } from "../lib/downloadCounter";
 import type { LatestReleaseDetails } from "../lib/latestRelease";
 import { cn } from "../lib/utils";
 import type { PlatformDownload } from "../types/platform";
@@ -185,12 +186,16 @@ const Download = ({
                           "btn btn-sm shrink-0",
                           platform.primary ? "btn-primary" : "btn-outline",
                         )}
-                        {...(version.url.startsWith("http")
+                        {...(isDirectDownloadHref(version.url)
                           ? {
                               target: "_blank",
-                              rel: "noopener noreferrer",
-                              // Lets the landing page report the click.
+                              // No noreferrer: the /dl/ counter tells clicks
+                              // on this site from links elsewhere by the
+                              // Referer. No prefetch either: it would count.
+                              rel: "nofollow noopener",
+                              // Lets LandingDownloadAnalytics report the click.
                               "data-direct-download": version.type,
+                              "data-download-version": latestVersion ?? "",
                             }
                           : { "data-astro-prefetch": "hover" })}
                       >

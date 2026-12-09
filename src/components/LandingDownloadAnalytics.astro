@@ -1,7 +1,25 @@
+---
+// Download funnel events for GA4, sent only after analytics consent (see
+// docs/conversion-measurement.md). Included once by Layout, after the consent
+// banner, so it runs on every page.
+//
+// - installer_download: an installer button was clicked. The GA4 key event.
+// - landing_download_click: a CTA that leads to the download page (or, on the
+// home page, an installer button) was clicked.
+// - github_release_click: a link to the GitHub Releases page was clicked. Not a
+// key event: whether a download followed is unknown.
+---
+
 <script is:inline>
 (() => {
+  if (window.__downloadAnalyticsInitialized) return;
+  window.__downloadAnalyticsInitialized = true;
+
   const pendingEventKey = "landing-download-click";
+  const entryCtaKey = "download-entry-cta";
   const downloadPaths = new Set(["/download/", "/ja/download/"]);
+  const githubReleasesPath =
+    /^\/shm11C3\/HardwareVisualizer\/releases(?:\/(?:latest|tag\/[^/]+))?\/?$/i;
   const locations = [
     ["#hero", "hero"],
     ["#download", "download_section"],
@@ -10,127 +28,124 @@
     ["header", "header"],
     ["footer", "footer"],
   ];
+  const onDownloadPage = downloadPaths.has(window.location.pathname);
 
-  const readPendingEvent = () => {
+  const readSession = (key) => {
     try {
-      const value = sessionStorage.getItem(pendingEventKey);
-      return value ? JSON.parse(value) : null;
+      return sessionStorage.getItem(key);
     } catch {
       return null;
     }
   };
-
-  const clearPendingEvent = () => {
+  const writeSession = (key, value) => {
     try {
-      sessionStorage.removeItem(pendingEventKey);
+      if (value === null) sessionStorage.removeItem(key);
+      else sessionStorage.setItem(key, value);
     } catch {
       // Keep navigation and analytics non-blocking when storage is unavailable.
     }
   };
-
+  const canSend = () =>
+    window.__analyticsLoaded === true && typeof window.gtag === "function";
+  const sectionOf = (link) =>
+    locations.find(([selector]) => link.closest(selector))?.[1] ?? "other";
   // The download page wraps its buttons in #download too, so check the page
   // first: there the location is the page itself, not the home page section.
   const ctaLocationOf = (link) =>
-    downloadPaths.has(window.location.pathname)
-      ? "download_page"
-      : (locations.find(([selector]) => link.closest(selector))?.[1] ??
-        "other");
+    onDownloadPage ? "download_page" : sectionOf(link);
 
-  // Every installer button, on the home page, the download pages and the
-  // release articles, sends installer_download. It is the event to mark as a
-  // key event in GA4: landing_download_click below counts visits to the
-  // download page, which are not downloads.
-  if (!window.__installerDownloadTrackingInitialized) {
-    window.__installerDownloadTrackingInitialized = true;
-    document.addEventListener("click", (event) => {
-      if (!(event.target instanceof Element)) return;
-      const link = event.target.closest("a[data-direct-download]");
-      if (!(link instanceof HTMLAnchorElement)) return;
-      if (!window.__analyticsLoaded || typeof window.gtag !== "function") {
-        return;
+  // Arriving on the download page from a CTA: report the CTA, and remember it
+  // so a later installer_download in this tab can say how the visitor came.
+  if (onDownloadPage) {
+    const pending = readSession(pendingEventKey);
+    if (pending) {
+      let pendingEvent = null;
+      try {
+        pendingEvent = JSON.parse(pending);
+      } catch {
+        writeSession(pendingEventKey, null);
       }
-      window.gtag("event", "installer_download", {
-        cta_location: ctaLocationOf(link),
-        page_language: document.documentElement.lang,
-        download_target: link.dataset.directDownload,
-        transport_type: "beacon",
-      });
-    });
-  }
-
-  if (downloadPaths.has(window.location.pathname)) {
-    const pendingEvent = readPendingEvent();
-    if (!pendingEvent) return;
-
-    const sendPendingEvent = () => {
-      if (!window.__analyticsLoaded || typeof window.gtag !== "function") {
-        return false;
+      const sendPendingEvent = () => {
+        if (!pendingEvent || !canSend()) return false;
+        window.gtag("event", "landing_download_click", pendingEvent);
+        writeSession(pendingEventKey, null);
+        writeSession(entryCtaKey, pendingEvent.cta_location ?? "other");
+        return true;
+      };
+      if (pendingEvent && !sendPendingEvent()) {
+        window.addEventListener("analytics:loaded", sendPendingEvent, {
+          once: true,
+        });
       }
-
-      window.gtag("event", "landing_download_click", pendingEvent);
-      clearPendingEvent();
-      return true;
-    };
-
-    if (!sendPendingEvent()) {
-      window.addEventListener("analytics:loaded", sendPendingEvent, {
-        once: true,
-      });
     }
-    return;
   }
-
-  if (window.__landingDownloadTrackingInitialized) return;
-  window.__landingDownloadTrackingInitialized = true;
 
   document.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
-
-    const link = event.target.closest("a");
+    const link = event.target.closest("a[href]");
     if (!(link instanceof HTMLAnchorElement)) return;
 
-    // A button that downloads an installer directly is reported at once:
-    // there is no download page to arrive at.
+    // Installer buttons, on the home page and the download pages. Their href
+    // goes through the /dl/ counter, which counts every click whether or not
+    // the visitor consented; this event adds the context GA can segment by.
     const directTarget = link.dataset.directDownload;
     if (directTarget) {
-      if (!window.__analyticsLoaded || typeof window.gtag !== "function") {
-        return;
-      }
-      window.gtag("event", "landing_download_click", {
-        cta_location:
-          locations.find(([selector]) => link.closest(selector))?.[1] ??
-          "other",
+      if (!canSend()) return;
+      window.gtag("event", "installer_download", {
+        cta_location: ctaLocationOf(link),
         page_language: document.documentElement.lang,
         download_target: directTarget,
+        app_version: link.dataset.downloadVersion || "unknown",
+        entry_cta: onDownloadPage
+          ? (readSession(entryCtaKey) ?? "none")
+          : "none",
         transport_type: "beacon",
       });
+      // The home page has no download page to arrive at, so it also reports
+      // the CTA click at once.
+      if (!onDownloadPage) {
+        window.gtag("event", "landing_download_click", {
+          cta_location: sectionOf(link),
+          page_language: document.documentElement.lang,
+          download_target: directTarget,
+          transport_type: "beacon",
+        });
+      }
       return;
     }
 
     const destination = new URL(link.href, window.location.href);
+
     if (
-      destination.origin !== window.location.origin ||
-      !downloadPaths.has(destination.pathname)
+      destination.hostname === "github.com" &&
+      githubReleasesPath.test(destination.pathname)
     ) {
+      if (!canSend()) return;
+      window.gtag("event", "github_release_click", {
+        cta_location: ctaLocationOf(link),
+        page_language: document.documentElement.lang,
+        transport_type: "beacon",
+      });
       return;
     }
 
-    if (!window.__analyticsLoaded) return;
-
-    const ctaLocation =
-      locations.find(([selector]) => link.closest(selector))?.[1] ?? "other";
-
-    try {
-      sessionStorage.setItem(
-        pendingEventKey,
-        JSON.stringify({
-          cta_location: ctaLocation,
-          page_language: document.documentElement.lang,
-        }),
-      );
-    } catch {
-      // Never interfere with download navigation when storage is unavailable.
+    if (
+      onDownloadPage ||
+      destination.origin !== window.location.origin ||
+      !downloadPaths.has(destination.pathname) ||
+      // Only remember the CTA for a visitor who consented; the event itself
+      // is sent from the download page.
+      window.__analyticsLoaded !== true
+    ) {
+      return;
     }
+    writeSession(
+      pendingEventKey,
+      JSON.stringify({
+        cta_location: sectionOf(link),
+        page_language: document.documentElement.lang,
+      }),
+    );
   });
 })();
 </script>

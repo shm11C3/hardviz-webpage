@@ -339,8 +339,8 @@ test("download section renders platform cards", async ({ page }) => {
 test("home download section downloads the installers directly", async ({
   page,
 }) => {
-  const windowsUrl =
-    mockReleaseData.platforms.windows?.browser_download_url ?? "";
+  // Installer links go through the /dl/ counter, which redirects to the asset.
+  const windowsUrl = `/dl/${mockReleaseData.version}/windows/?from=home`;
 
   for (const [path, prefix] of [
     ["/", ""],
@@ -351,6 +351,9 @@ test("home download section downloads the installers directly", async ({
     const installer = download.locator(`a[href="${windowsUrl}"]`);
     await expect(installer).toBeVisible();
     await expect(installer).toHaveAttribute("target", "_blank");
+    // The counter needs the Referer, and a prefetch would count as a click.
+    await expect(installer).toHaveAttribute("rel", "nofollow noopener");
+    await expect(installer).not.toHaveAttribute("data-astro-prefetch");
     await expect(
       download.locator(`a.btn[href="${prefix}/download/"]`),
     ).toHaveCount(0);
@@ -552,8 +555,97 @@ test("installer buttons send installer_download on the home and download pages",
         cta_location: ctaLocation,
         page_language: path.startsWith("/ja/") ? "ja" : "en",
         download_target: "windows",
+        app_version: mockReleaseData.version,
+        entry_cta: "none",
         transport_type: "beacon",
       },
     ]);
   }
+});
+
+test("an installer click after a landing CTA carries the CTA as entry_cta", async ({
+  page,
+}) => {
+  await page.goto("/download/");
+  const events = await page.evaluate(() => {
+    const analyticsWindow = window as typeof window & {
+      __analyticsLoaded: boolean;
+      __gtagEvents: unknown[][];
+      gtag: (...args: unknown[]) => void;
+    };
+    // The landing_download_click for the hero CTA was already sent on arrival.
+    sessionStorage.setItem("download-entry-cta", "hero");
+    analyticsWindow.__analyticsLoaded = true;
+    analyticsWindow.__gtagEvents = [];
+    analyticsWindow.gtag = (...args: unknown[]) => {
+      analyticsWindow.__gtagEvents.push(args);
+    };
+
+    const link = document.querySelector<HTMLAnchorElement>(
+      'a[data-direct-download="linuxDeb"]',
+    );
+    if (!link) throw new Error("Debian installer link not found");
+    link.addEventListener("click", (event) => event.preventDefault(), {
+      once: true,
+    });
+    link.dispatchEvent(
+      new MouseEvent("click", { bubbles: true, cancelable: true }),
+    );
+    return analyticsWindow.__gtagEvents;
+  });
+  expect(events).toEqual([
+    [
+      "event",
+      "installer_download",
+      {
+        cta_location: "download_page",
+        page_language: "en",
+        download_target: "linuxDeb",
+        app_version: mockReleaseData.version,
+        entry_cta: "hero",
+        transport_type: "beacon",
+      },
+    ],
+  ]);
+});
+
+test("a link to GitHub Releases sends github_release_click, not installer_download", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const events = await page.evaluate(() => {
+    const analyticsWindow = window as typeof window & {
+      __analyticsLoaded: boolean;
+      __gtagEvents: unknown[][];
+      gtag: (...args: unknown[]) => void;
+    };
+    analyticsWindow.__analyticsLoaded = true;
+    analyticsWindow.__gtagEvents = [];
+    analyticsWindow.gtag = (...args: unknown[]) => {
+      analyticsWindow.__gtagEvents.push(args);
+    };
+
+    const link = document.querySelector<HTMLAnchorElement>(
+      '#download a[href="https://github.com/shm11C3/HardwareVisualizer/releases/latest"]',
+    );
+    if (!link) throw new Error("GitHub latest release link not found");
+    link.addEventListener("click", (event) => event.preventDefault(), {
+      once: true,
+    });
+    link.dispatchEvent(
+      new MouseEvent("click", { bubbles: true, cancelable: true }),
+    );
+    return analyticsWindow.__gtagEvents;
+  });
+  expect(events).toEqual([
+    [
+      "event",
+      "github_release_click",
+      {
+        cta_location: "download_section",
+        page_language: "en",
+        transport_type: "beacon",
+      },
+    ],
+  ]);
 });
