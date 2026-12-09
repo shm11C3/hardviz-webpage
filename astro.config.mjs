@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import { unified } from "@astrojs/markdown-remark";
 import mdx from "@astrojs/mdx";
-import partytown from "@astrojs/partytown";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
@@ -190,9 +189,6 @@ export default defineConfig({
         defaultLocale: "en",
         locales: { en: "en-US", ja: "ja-JP" },
       },
-    }),
-    partytown({
-      config: { forward: ["dataLayer.push", "gtag"] },
     }),
     mdx({
       processor: unified({ rehypePlugins: [rehypeBudouxJapanese] }),
