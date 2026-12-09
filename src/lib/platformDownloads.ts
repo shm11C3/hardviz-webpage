@@ -4,6 +4,7 @@ import type {
   PlatformDownload,
   VersionInfo,
 } from "../types/platform";
+import { type CountedSource, countedDownloadPath } from "./downloadCounter";
 
 const HARDVIZ_RELEASE_REPO = "shm11C3/HardwareVisualizer";
 
@@ -31,12 +32,24 @@ function signingStatusFor(type: Platform): string {
   return "Unsigned package; verify with SHA-256 and attestations";
 }
 
+/**
+ * Builds the download cards. With `countedFrom`, installer links go through the
+ * /dl/ counter, which records the click and redirects to the GitHub asset;
+ * without it (the verification pages), they point at the asset directly.
+ */
 export function createPlatformDownloads(
   release: ReleaseData,
-  overrideDownloadHref?: string,
+  countedFrom?: CountedSource,
 ): PlatformDownload[] {
-  const urlFor = (url: string | null | undefined) =>
-    url ? (overrideDownloadHref ?? url) : null;
+  const urlFor = (
+    type: Platform,
+    url: string | null | undefined,
+  ): string | null => {
+    if (!url) return null;
+    return countedFrom
+      ? countedDownloadPath(release.version, type, countedFrom)
+      : url;
+  };
   const versionFor = ({
     type,
     name,
@@ -50,7 +63,7 @@ export function createPlatformDownloads(
     return {
       type,
       name,
-      url: urlFor(asset?.browser_download_url),
+      url: urlFor(type, asset?.browser_download_url),
       size: asset?.size ?? "-",
       artifactName,
       sha256: asset?.sha256 ?? null,

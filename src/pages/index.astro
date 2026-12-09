@@ -6,7 +6,6 @@ import Feedback from "../components/Feedback.astro";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import Hero from "../components/Hero.astro";
-import LandingDownloadAnalytics from "../components/LandingDownloadAnalytics.astro";
 import PlatformMatrix from "../components/PlatformMatrix.astro";
 import ReleaseAnnouncement from "../components/releases/ReleaseAnnouncement.astro";
 import Screens from "../components/Screens.astro";
@@ -52,7 +51,7 @@ const homeReleaseNotesDetails = {
 };
 
 // The download section links straight to the installers.
-const downloads = createPlatformDownloads(release);
+const downloads = createPlatformDownloads(release, "home");
 
 // The download island renders its own text, so its Japanese strings get
 // their phrase boundaries here.
@@ -139,5 +138,4 @@ const softwareJsonLd = {
     <FAQPreview />
   </main>
   <Footer />
-  <LandingDownloadAnalytics />
 </Layout>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# Download links go through a counter; crawling them would inflate the counts.
+Disallow: /dl/
+
+Sitemap: https://hardviz.com/sitemap-index.xml

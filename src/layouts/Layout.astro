@@ -2,6 +2,7 @@
 import { Font } from "astro:assets";
 import CodeBlockCopyController from "../components/CodeBlockCopyController.astro";
 import ConsentBanner from "../components/ConsentBanner.astro";
+import LandingDownloadAnalytics from "../components/LandingDownloadAnalytics.astro";
 import "../styles/global.css";
 import type { ui } from "../i18n/ui";
 import { defaultLang, showDefaultLang } from "../i18n/ui";
@@ -147,5 +148,6 @@ const structuredData = [...buildBaseGraph(lang), ...pageJsonLd];
       copiedLabel={t("download.verify.copied")}
     />
     <ConsentBanner />
+    <LandingDownloadAnalytics />
   </body>
 </html>
