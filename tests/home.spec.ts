@@ -298,6 +298,39 @@ test("landing download navigation is measured after analytics consent", async ({
   expect(
     await page.evaluate(() => sessionStorage.getItem("landing-download-click")),
   ).toBeNull();
+
+  // Arriving hands the CTA on: an installer clicked next reports it as entry_cta.
+  const installerEvents = await page.evaluate(() => {
+    const analyticsWindow = window as typeof window & {
+      __gtagEvents: unknown[][];
+    };
+    analyticsWindow.__gtagEvents = [];
+    const link = document.querySelector<HTMLAnchorElement>(
+      'a[data-direct-download="linuxDeb"]',
+    );
+    if (!link) throw new Error("Debian installer link not found");
+    link.addEventListener("click", (event) => event.preventDefault(), {
+      once: true,
+    });
+    link.dispatchEvent(
+      new MouseEvent("click", { bubbles: true, cancelable: true }),
+    );
+    return analyticsWindow.__gtagEvents;
+  });
+  expect(installerEvents).toEqual([
+    [
+      "event",
+      "installer_download",
+      {
+        cta_location: "download_page",
+        page_language: "en",
+        download_target: "linuxDeb",
+        app_version: mockReleaseData.version,
+        entry_cta: "header",
+        transport_type: "beacon",
+      },
+    ],
+  ]);
 });
 
 test("hero loads only the screenshot for the active theme", async ({
@@ -561,52 +594,6 @@ test("installer buttons send installer_download on the home and download pages",
       },
     ]);
   }
-});
-
-test("an installer click after a landing CTA carries the CTA as entry_cta", async ({
-  page,
-}) => {
-  await page.goto("/download/");
-  const events = await page.evaluate(() => {
-    const analyticsWindow = window as typeof window & {
-      __analyticsLoaded: boolean;
-      __gtagEvents: unknown[][];
-      gtag: (...args: unknown[]) => void;
-    };
-    // The landing_download_click for the hero CTA was already sent on arrival.
-    sessionStorage.setItem("download-entry-cta", "hero");
-    analyticsWindow.__analyticsLoaded = true;
-    analyticsWindow.__gtagEvents = [];
-    analyticsWindow.gtag = (...args: unknown[]) => {
-      analyticsWindow.__gtagEvents.push(args);
-    };
-
-    const link = document.querySelector<HTMLAnchorElement>(
-      'a[data-direct-download="linuxDeb"]',
-    );
-    if (!link) throw new Error("Debian installer link not found");
-    link.addEventListener("click", (event) => event.preventDefault(), {
-      once: true,
-    });
-    link.dispatchEvent(
-      new MouseEvent("click", { bubbles: true, cancelable: true }),
-    );
-    return analyticsWindow.__gtagEvents;
-  });
-  expect(events).toEqual([
-    [
-      "event",
-      "installer_download",
-      {
-        cta_location: "download_page",
-        page_language: "en",
-        download_target: "linuxDeb",
-        app_version: mockReleaseData.version,
-        entry_cta: "hero",
-        transport_type: "beacon",
-      },
-    ],
-  ]);
 });
 
 test("a link to GitHub Releases sends github_release_click, not installer_download", async ({
