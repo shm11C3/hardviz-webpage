@@ -1,6 +1,6 @@
 # ウェブサイトのコンバージョン計測
 
-状態: 実装済み（2026-12-09）。本番で件数を保存するには、「デプロイ手順」の D1 の用意とバインディングが必要。
+状態: 本番で稼働中（2026-12-09、#478）。全数カウンターは本番の D1 に件数を保存している。GA の管理画面の設定は「デプロイ手順」を参照。
 
 hardviz.com から HardwareVisualizer を入手してもらうまでの流れを、何で、どこまで測るかを決める。
 アプリ内の Product Analytics（`analytics.hardviz.com`）とは別物で、この文書はウェブサイトの計測だけを扱う。
@@ -200,14 +200,22 @@ Pages の形式（`pages_build_output_dir`）に変えると、そのファイ�
 
 ## デプロイ手順
 
-コードは D1 がなくても動く（転送だけ行う）。件数を保存するには次を行う。
+コードは D1 がなくても動く（転送だけ行う）。件数の保存は次の手順で 2026-12-09 に有効にした。
 
-1. D1 データベースを 2 つ作る: 本番用 `hardviz-site-downloads` と、プレビュー用
-   `hardviz-site-downloads-preview`。プレビューのクリックを本番の件数に混ぜないため。
-2. 両方に `migrations/0001_create_site_download_clicks.sql` を適用する。
-3. Pages プロジェクト `hardviz-webpage` の設定で、`DB` という名前の D1 バインディングを
-   本番環境には本番用を、プレビュー環境にはプレビュー用を結びつける。
-4. デプロイ後、`/dl/<version>/windows/` を開いてアセットに転送されることと、D1 に行が増えることを確かめる。
+| 環境 | D1 データベース | ID |
+|---|---|---|
+| 本番 | `hardviz-site-downloads` | `aedd31ef-d0ca-4b2e-8147-f50ce647bc10` |
+| プレビュー | `hardviz-site-downloads-preview` | `9ebe7dc5-4b84-4edd-b959-f5c96cb4032f` |
+
+1. 上の 2 つを作った（プライマリの場所は `apac`）。プレビューのクリックを本番の件数に混ぜないため、分けている。
+2. 両方に `migrations/0001_create_site_download_clicks.sql` を適用した（`cf d1 migrations apply <ID>`）。
+3. Pages プロジェクト `hardviz-webpage` の本番環境とプレビュー環境に、それぞれ `DB` として結びつけた
+   （`cf pages edit` の `deployment_configs.<env>.d1_databases`）。この PATCH は環境変数を変えない。
+   前後で `PRODUCTION`、`NODE_VERSION`、`GITHUB_TOKEN` が残っていることを確かめた。
+4. バインディングは新しいデプロイから効くので、本番の最新デプロイをやり直した。
+5. `/dl/1.13.1/linuxRPM/` を 1 回開いて、アセットへの転送と D1 への行の追加を確かめ、その確認用の 1 件は消した。
+
+スキーマを変えるときは、`migrations/` にファイルを足し、両方のデータベースに `cf d1 migrations apply` を実行する。
 
 GA の設定（GA の管理画面で行う）:
 
