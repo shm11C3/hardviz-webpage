@@ -191,6 +191,25 @@ function parseRelease(data: GitHubRelease): ReleaseData {
   };
 }
 
+/**
+ * Release data for a production build that reached neither GitHub nor the
+ * cache. It leaves out the mock's Linux assets and install.sh: the Linux
+ * installation guide builds commands from those, and commands for the mock's
+ * files would download an old release, or a file the next command does not
+ * name. Without them, the guide links to the latest release and uses file-name
+ * globs that match whatever the user downloads there.
+ */
+async function productionFallbackRelease(): Promise<ReleaseData> {
+  const mock = await fetchLatestReleaseMock();
+  const platforms = Object.fromEntries(
+    Object.entries(mock.platforms).filter(
+      ([platform]) => !platform.startsWith("linux"),
+    ),
+  ) as ReleaseData["platforms"];
+
+  return { ...mock, platforms, install_script: null };
+}
+
 export async function fetchLatestRelease(): Promise<ReleaseData> {
   if (!process.env.PRODUCTION) {
     return fetchLatestReleaseMock();
@@ -233,8 +252,6 @@ export async function fetchLatestRelease(): Promise<ReleaseData> {
     }
 
     console.warn("[fetchLatestRelease] No cache available, using mock data");
-    // The mock ships install.sh so that development builds show that section.
-    // A production fallback must not claim an asset no release confirmed.
-    return { ...(await fetchLatestReleaseMock()), install_script: null };
+    return productionFallbackRelease();
   }
 }
