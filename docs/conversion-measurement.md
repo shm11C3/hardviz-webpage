@@ -109,6 +109,37 @@ Partytown をやめた理由:
 以前の訪問者のブラウザには Partytown の Service Worker（スコープ `/~partytown/`）が残っている場合があるが、
 サイトのページには影響しない。
 
+### Cloudflare の Google Tag Gateway はオフのままにする
+
+hardviz.com ゾーンでは、2026-03-21 から Cloudflare の Google Tag Gateway が有効になっていた
+（GTM コンテナ `GTM-KTNMPQ98`、エンドポイント `/analytics`）。有効なあいだは、Cloudflare がブラウザからの
+ページ遷移に対して、全ページの `<head>` の先頭に GTM のスニペットを挿入する。ビルドの成果物にも、普通の
+`curl` の応答にも現れない。
+
+このタグは同意バナーとは無関係に動いた。
+
+- 同意を拒否した訪問者にも `_ga` Cookie を作り、page_view を送っていた。同意した後にだけ読み込むという
+  プライバシーポリシーに反する。
+- GTM と gtag.js が同じ GA の ID を二重に読み込み、サイトの `installer_download` が GA に送られなかった。
+  クリック時に送られていたのは GTM の `link-click`（パラメータなし）だけだった。
+
+2026-12-12 にゲートウェイをオフにした（`enabled: false`、`setUpTag: false`）。`setUpTag` を false に
+するだけでは挿入は止まらず、`enabled` を false にした直後に止まった。オフにした後、本番で次のことを確かめた。
+
+- 同意を拒否すると、GTM も gtag.js も読み込まれず、Cookie も GA への送信もない。
+- 同意してインストーラーを押すと、`installer_download` が `cta_location`、`download_target`、
+  `app_version` 付きで送られる。
+
+GA のページビューは、この日から同意した訪問者の分だけになり、大きく減る。オフにする前と後の数字は
+比べられない。
+
+GA を GTM やゲートウェイ経由で読み込み直すなら、先に同意バナーと連動させること（Consent Mode か、
+同意したときだけ発火するトリガー）。状態は次のコマンドで確かめられる。
+
+```bash
+cf google-tag-gateway config get --zone hardviz.com
+```
+
 ## 全数カウンター
 
 インストーラーボタンのリンク先を `/dl/` にし、Pages Function が件数を +1 してから GitHub のアセットへ
@@ -239,7 +270,8 @@ GA の設定（GA の管理画面で行う）:
   - `/dl-manifest.json` と `robots.txt` の中身。
 - SQLite で、マイグレーションと upsert が件数を積み上げることを確かめた。
 - `wrangler pages dev` で、関数がバンドルされ、ローカルの D1 に期待どおりの行が書かれることを確かめた。
-- 本番への反映後、GA の DebugView とリアルタイムレポートで確認する。
+- 2026-12-12 に本番で、同意してインストーラーを押したときに `installer_download` が GA に送られることを
+  通信で確かめた（Google Tag Gateway をオフにした後）。
 - 定期的に「GA の `installer_download` 件数 ÷ 全数カウンターの件数（`source = internal`、`agent = browser`）」を
   見て、GA で捕捉できている割合（≒ 同意率）を確かめる。急に変わったら、どちらかの計測が壊れたか、
   同意率が変わったかのどれか。
@@ -253,6 +285,7 @@ GA の設定（GA の管理画面で行う）:
 - GA の捕捉率と「サイト経由」の系列を、ダウンロードダッシュボードで自動的に出すか。ダッシュボードに
   `hardviz-site-downloads` を読み取り用に結びつけ、GitHub の installer 増分と並べる案。別リポジトリの作業。
 - 古い Worker `hardviz-webpage` を止めるか（`workers.dev` の無効化、または削除）。
+- 2026-03-21 から 2026-12-12 までに、同意なしで GA に集めたデータを、GA のデータ削除リクエストで消すか。
 
 ## 範囲外
 
