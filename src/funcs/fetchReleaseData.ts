@@ -233,6 +233,8 @@ export async function fetchLatestRelease(): Promise<ReleaseData> {
     }
 
     console.warn("[fetchLatestRelease] No cache available, using mock data");
-    return fetchLatestReleaseMock();
+    // The mock ships install.sh so that development builds show that section.
+    // A production fallback must not claim an asset no release confirmed.
+    return { ...(await fetchLatestReleaseMock()), install_script: null };
   }
 }

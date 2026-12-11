@@ -48,9 +48,13 @@ winget install shm11C3.HardwareVisualizer
 
 <ShellCommand code={props.linux.installScript?.inspect} />
 
-HardwareVisualizerのリリースワークフローでビルドされたスクリプトであることは、実行する前にGitHub CLIでアテステーションを検証して確認できます。
+HardwareVisualizerのリリースワークフローでビルドされたスクリプトであることは、GitHub CLIでアテステーションを検証して確認することもできます。
 
 <ShellCommand code={props.linux.installScript?.verify} />
+
+確認したスクリプトを実行します。
+
+<ShellCommand code={props.linux.installScript?.run} />
 
 </WhenPresent>
 

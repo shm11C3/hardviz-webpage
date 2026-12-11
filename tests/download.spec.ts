@@ -137,6 +137,24 @@ test("Linux installation commands carry the latest release's files", async ({
         hasText: `curl -fLO ${install_script.browser_download_url}`,
       }),
     ).toHaveCount(1);
+    // Reading the script runs nothing, and the attestation check comes before
+    // the command that runs it.
+    const scriptBlocks = await code.evaluateAll((blocks) =>
+      blocks.map((block) => block.textContent ?? ""),
+    );
+    const inspectAt = scriptBlocks.findIndex((text) =>
+      text.includes("less install.sh"),
+    );
+    const verifyAt = scriptBlocks.findIndex((text) =>
+      text.includes("gh attestation verify ./install.sh"),
+    );
+    const runAt = scriptBlocks.findIndex(
+      (text) => text.trim() === "sh install.sh",
+    );
+    expect(scriptBlocks[inspectAt]).not.toContain("sh install.sh");
+    expect(inspectAt).toBeGreaterThanOrEqual(0);
+    expect(verifyAt).toBeGreaterThan(inspectAt);
+    expect(runAt).toBeGreaterThan(verifyAt);
     await expect(
       code.filter({ hasText: `curl -fLO ${deb.browser_download_url}` }),
     ).toHaveCount(1);

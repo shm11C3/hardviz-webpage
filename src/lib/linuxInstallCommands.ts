@@ -21,10 +21,12 @@ export interface LinuxInstallCommands {
   /** Present only when the latest release ships `install.sh`. */
   installScript: {
     oneLiner: string;
-    /** Download the script, read it, then run it; one command per line. */
+    /** Downloads the script and opens it for reading; runs nothing. */
     inspect: string;
     /** Checks the script's build provenance with the GitHub CLI. */
     verify: string;
+    /** Runs the downloaded script, after it was read and verified. */
+    run: string;
   } | null;
   deb: LinuxPackageCommands;
   rpm: LinuxPackageCommands;
@@ -75,9 +77,9 @@ export function createLinuxInstallCommands(
           inspect: [
             downloadCommand(script.browser_download_url),
             `less ${script.name}`,
-            `sh ${script.name}`,
           ].join("\n"),
           verify: `gh attestation verify ./${script.name} -R ${HARDVIZ_RELEASE_REPO}`,
+          run: `sh ${script.name}`,
         }
       : null,
     deb: packageCommands(

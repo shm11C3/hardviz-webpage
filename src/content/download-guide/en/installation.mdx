@@ -48,9 +48,13 @@ To read the script before running it, download it first.
 
 <ShellCommand code={props.linux.installScript?.inspect} />
 
-To confirm that the release workflow of HardwareVisualizer built the script, check its attestation with the GitHub CLI before you run it.
+To confirm that the release workflow of HardwareVisualizer built the script, you can also check its attestation with the GitHub CLI.
 
 <ShellCommand code={props.linux.installScript?.verify} />
+
+Then run the script you read.
+
+<ShellCommand code={props.linux.installScript?.run} />
 
 </WhenPresent>
 
