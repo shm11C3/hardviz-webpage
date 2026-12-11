@@ -133,8 +133,10 @@ hardviz.com ゾーンでは、2026-03-21 から Cloudflare の Google Tag Gatewa
 GA のページビューは、この日から同意した訪問者の分だけになり、大きく減る。オフにする前と後の数字は
 比べられない。
 
-GA を GTM やゲートウェイ経由で読み込み直すなら、先に同意バナーと連動させること（Consent Mode か、
-同意したときだけ発火するトリガー）。状態は次のコマンドで確かめられる。
+GA を GTM やゲートウェイ経由で読み込み直すなら、先に同意バナーと連動させ、訪問者が同意するまで GA の
+タグを一切読み込まず、何も送らないようにすること（同意したときだけ発火するトリガーか、基本モードの
+Consent Mode）。Consent Mode の詳細モード（advanced）は、同意がなくても Cookie なしの計測を送るので
+使わない。状態は次のコマンドで確かめられる。
 
 ```bash
 cf google-tag-gateway config get --zone hardviz.com
