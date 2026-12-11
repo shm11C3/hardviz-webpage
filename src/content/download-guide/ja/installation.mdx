@@ -4,6 +4,9 @@ section: installation
 title: "インストール方法"
 ---
 
+import ShellCommand from "../../../components/download-guide/ShellCommand.astro";
+import WhenPresent from "../../../components/download-guide/WhenPresent.astro";
+
 お使いのOSに合った公式チャネルからインストールしてください。入手元やファイル名に不安がある場合は、実行前に[インストーラの検証](/ja/verification/)を確認してください。
 
 ### Windows
@@ -33,23 +36,39 @@ winget install shm11C3.HardwareVisualizer
 
 ### Linux
 
-お使いのディストリビューションに合ったパッケージをダウンロードしてください。パッケージ形式が合わない場合は、AppImageを使うとインストールせずに起動できます。
+<WhenPresent value={props.linux.installScript}>
+
+#### コマンド1つでインストールする
+
+ターミナルで次のコマンドを実行します。スクリプトはお使いのディストリビューション向けの最新リリースをダウンロードし、リリースの `SHA256SUMS.txt` と照合してから、`apt`、`dnf` または `zypper` でインストールします。root権限を求めるのはこのインストールの手順だけです。Arch Linuxを含むそれ以外のディストリビューションでは、AppImageを `~/.local/bin` に配置します。
+
+<ShellCommand code={props.linux.installScript?.oneLiner} />
+
+実行する前にスクリプトの中身を確認したい場合は、先にダウンロードしてください。
+
+<ShellCommand code={props.linux.installScript?.inspect} />
+
+HardwareVisualizerのリリースワークフローでビルドされたスクリプトであることは、実行する前にGitHub CLIでアテステーションを検証して確認できます。
+
+<ShellCommand code={props.linux.installScript?.verify} />
+
+</WhenPresent>
+
+手動でインストールする場合は、以下のディストリビューション別のコマンドを使ってください。各コマンドは最新リリースのパッケージを現在のディレクトリにダウンロードします。パッケージ形式が合わない場合は、AppImageを使うとインストールせずに起動できます。
 
 #### Debian / Ubuntu
 
-1. このページから `HardwareVisualizer_<version>_amd64.deb` をダウンロードします。
-2. `apt` または `dpkg` でインストールします。
+1. `.deb` パッケージをダウンロードします。
 
-```bash
-sudo apt install ./HardwareVisualizer_*.deb
-```
+<ShellCommand code={props.linux.deb.download} />
+
+2. `apt` でインストールします。
+
+<ShellCommand code={`sudo apt install ./${props.linux.deb.file}`} />
 
 `dpkg` を使う場合は、依存関係の解決も実行してください。
 
-```bash
-sudo dpkg -i HardwareVisualizer_*.deb
-sudo apt-get install -f
-```
+<ShellCommand code={`sudo dpkg -i ./${props.linux.deb.file}\nsudo apt-get install -f`} />
 
 3. アプリケーションメニューまたはターミナルから起動します。
 
@@ -59,21 +78,23 @@ hardware-visualizer
 
 #### Fedora / RHEL系
 
-1. このページから `HardwareVisualizer-<version>-<release>.x86_64.rpm` をダウンロードします。
+1. `.rpm` パッケージをダウンロードします。
+
+<ShellCommand code={props.linux.rpm.download} />
+
 2. `dnf` でインストールします。
 
-```bash
-sudo dnf install ./HardwareVisualizer-*.x86_64.rpm
-```
+<ShellCommand code={`sudo dnf install ./${props.linux.rpm.file}`} />
 
 #### openSUSE
 
-1. このページから `HardwareVisualizer-<version>-<release>.x86_64.rpm` をダウンロードします。
+1. `.rpm` パッケージをダウンロードします。
+
+<ShellCommand code={props.linux.rpm.download} />
+
 2. `zypper` でインストールします。
 
-```bash
-sudo zypper install ./HardwareVisualizer-*.x86_64.rpm
-```
+<ShellCommand code={`sudo zypper install ./${props.linux.rpm.file}`} />
 
 #### Arch Linux / Manjaro
 
@@ -87,27 +108,21 @@ sudo pacman -S webkit2gtk gtk3 libayatana-appindicator
 
 #### AppImageを使う
 
-1. このページから `HardwareVisualizer_x.x.x_amd64.AppImage` をダウンロードします。
+1. AppImageをダウンロードします。
+
+<ShellCommand code={props.linux.appImage.download} />
+
 2. 実行権限を付与します。
 
-```bash
-chmod +x ./HardwareVisualizer_*.AppImage
-```
+<ShellCommand code={`chmod +x ./${props.linux.appImage.file}`} />
 
 3. AppImageを起動します。
 
-```bash
-./HardwareVisualizer_*.AppImage
-```
+<ShellCommand code={`./${props.linux.appImage.file}`} />
 
 任意の場所から起動したい場合は、`~/.local/bin` などに配置できます。
 
-```bash
-mkdir -p ~/.local/bin
-mv ./HardwareVisualizer_*.AppImage ~/.local/bin/hardware-visualizer
-chmod +x ~/.local/bin/hardware-visualizer
-hardware-visualizer
-```
+<ShellCommand code={`mkdir -p ~/.local/bin\nmv ./${props.linux.appImage.file} ~/.local/bin/hardware-visualizer\nchmod +x ~/.local/bin/hardware-visualizer\nhardware-visualizer`} />
 
 #### 一部のArch Linux / Wayland環境で画面が真っ白になる場合
 
@@ -121,6 +136,4 @@ LD_PRELOAD=/usr/lib/libwayland-client.so ~/.local/bin/hardware-visualizer
 
 AppImageを直接起動する場合:
 
-```bash
-LD_PRELOAD=/usr/lib/libwayland-client.so ./HardwareVisualizer_*.AppImage
-```
+<ShellCommand code={`LD_PRELOAD=/usr/lib/libwayland-client.so ./${props.linux.appImage.file}`} />

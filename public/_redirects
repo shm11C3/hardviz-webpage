@@ -1,1 +1,4 @@
 /sitemap.xml /sitemap-index.xml 301
+# The Linux install script: `curl -fsSL https://hardviz.com/install.sh | sh`.
+# 302, because the target follows the latest GitHub release.
+/install.sh https://github.com/shm11C3/HardwareVisualizer/releases/latest/download/install.sh 302

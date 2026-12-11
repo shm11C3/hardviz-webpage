@@ -17,13 +17,26 @@ export interface ReleasePlatformAsset {
   signature_url?: string;
 }
 
+/** The Linux install script attached to a release (`install.sh`). */
+export interface ReleaseInstallScript {
+  name: string;
+  browser_download_url: string;
+}
+
 export interface ReleaseData {
   version: string;
   published_at: string | null;
   platforms: {
     [K in Platform]?: ReleasePlatformAsset;
   };
+  /**
+   * Present only when the release ships `install.sh`. Optional so that a
+   * cache written before this field existed still parses.
+   */
+  install_script?: ReleaseInstallScript | null;
 }
+
+const INSTALL_SCRIPT_ASSET_NAME = "install.sh";
 
 const CACHE_DIR = join(process.cwd(), ".cache");
 const CACHE_FILE = join(CACHE_DIR, "github-release.json");
@@ -161,10 +174,20 @@ function parseRelease(data: GitHubRelease): ReleaseData {
     {},
   );
 
+  const installScript = (data.assets || []).find(
+    (asset) => asset.name === INSTALL_SCRIPT_ASSET_NAME,
+  );
+
   return {
     version: data.tag_name?.replace(/^v/, "") || data.name,
     published_at: data.published_at ?? null,
     platforms,
+    install_script: installScript
+      ? {
+          name: installScript.name,
+          browser_download_url: installScript.browser_download_url,
+        }
+      : null,
   };
 }
 

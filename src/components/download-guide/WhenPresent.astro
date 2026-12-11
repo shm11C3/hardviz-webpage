@@ -1,0 +1,13 @@
+---
+/**
+ * Renders its children only when `value` is present, so a download guide can
+ * describe a release asset only after a release ships it.
+ */
+interface Props {
+  value: unknown;
+}
+
+const { value } = Astro.props;
+---
+
+{value ? <slot /> : null}

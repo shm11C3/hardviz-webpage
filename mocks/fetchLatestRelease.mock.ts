@@ -3,6 +3,10 @@ import type { ReleaseData } from "../src/funcs/fetchReleaseData";
 const publishedAt = "2026-01-02T03:04:00Z";
 const releaseUrl =
   "https://github.com/shm11C3/HardwareVisualizer/releases/tag/v1.7.2";
+// Linux assets use GitHub-shaped URLs, because the installation guide's
+// `curl -fLO` commands save each file under the last segment of its URL.
+const linuxAssetUrl = (name: string) =>
+  `https://github.com/shm11C3/HardwareVisualizer/releases/download/v1.7.2/${name}`;
 
 export const mockReleaseData: ReleaseData = {
   version: "1.7.2",
@@ -47,10 +51,12 @@ export const mockReleaseData: ReleaseData = {
       release_url: releaseUrl,
     },
     linuxAppImage: {
-      url: "https://example.com/fake/linux.AppImage",
+      url: linuxAssetUrl("HardwareVisualizer_1.7.2_amd64.AppImage"),
       size: "60.2 MB",
       name: "HardwareVisualizer_1.7.2_amd64.AppImage",
-      browser_download_url: "https://example.com/fake/linux.AppImage",
+      browser_download_url: linuxAssetUrl(
+        "HardwareVisualizer_1.7.2_amd64.AppImage",
+      ),
       updated_at: publishedAt,
       digest:
         "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
@@ -59,10 +65,12 @@ export const mockReleaseData: ReleaseData = {
       release_url: releaseUrl,
     },
     linuxRPM: {
-      url: "https://example.com/fake/linux.rpm",
+      url: linuxAssetUrl("HardwareVisualizer-1.7.2-1.x86_64.rpm"),
       size: "50.3 MB",
       name: "HardwareVisualizer-1.7.2-1.x86_64.rpm",
-      browser_download_url: "https://example.com/fake/linux.rpm",
+      browser_download_url: linuxAssetUrl(
+        "HardwareVisualizer-1.7.2-1.x86_64.rpm",
+      ),
       updated_at: publishedAt,
       digest:
         "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
@@ -71,15 +79,19 @@ export const mockReleaseData: ReleaseData = {
       release_url: releaseUrl,
     },
     linuxDeb: {
-      url: "https://example.com/fake/linux.deb",
+      url: linuxAssetUrl("hardwarevisualizer_1.7.2_amd64.deb"),
       size: "51.8 MB",
       name: "hardwarevisualizer_1.7.2_amd64.deb",
-      browser_download_url: "https://example.com/fake/linux.deb",
+      browser_download_url: linuxAssetUrl("hardwarevisualizer_1.7.2_amd64.deb"),
       updated_at: publishedAt,
       digest: null,
       sha256: null,
       release_url: releaseUrl,
     },
+  },
+  install_script: {
+    name: "install.sh",
+    browser_download_url: linuxAssetUrl("install.sh"),
   },
 };
 

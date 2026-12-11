@@ -6,6 +6,7 @@ import { useTranslations } from "../i18n/utils";
 import type { DownloadGuideEntry } from "../lib/downloadGuide";
 import { addJapaneseLineBreaks } from "../lib/japaneseLineBreaks";
 import type { LatestReleaseDetails } from "../lib/latestRelease";
+import type { LinuxInstallCommands } from "../lib/linuxInstallCommands";
 import type { PlatformDownload } from "../types/platform";
 import Download from "./Download.tsx";
 import DownloadGuideNav from "./DownloadGuideNav.astro";
@@ -20,6 +21,7 @@ interface Props {
   verificationHref: string;
   sourceCheckEntry: DownloadGuideEntry;
   installationEntry: DownloadGuideEntry;
+  linuxCommands: LinuxInstallCommands;
 }
 
 const {
@@ -32,6 +34,7 @@ const {
   verificationHref,
   sourceCheckEntry,
   installationEntry,
+  linuxCommands,
 } = Astro.props;
 
 const t = useTranslations(lang);
@@ -163,7 +166,7 @@ const pageTitleSeparator = t("download.pageTitleSeparator");
             class:list={[guideArticleClass, lang === "ja" && "budoux-ja"]}
           >
             <h2>{installationEntry.data.title}</h2>
-            <InstallationContent />
+            <InstallationContent linux={linuxCommands} />
           </article>
         </div>
       </div>
