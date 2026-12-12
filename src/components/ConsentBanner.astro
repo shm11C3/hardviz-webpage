@@ -4,15 +4,21 @@ import {
   useTranslatedPath,
   useTranslations,
 } from "../i18n/utils";
+import { CONSENT_REGION_PATH } from "../lib/consentRegion";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const { translatePath } = useTranslatedPath(lang);
 const privacyHref = translatePath("/privacy");
 
-// Analytics is loaded by the inline script below ONLY after the visitor
-// explicitly consents — nothing is loaded by default.
-// GA4 (gtag.js, inserted once the page is idle) + optional cookieless Plausible.
+// Analytics (GA4, inserted once the page is idle, + optional cookieless
+// Plausible) load when the visitor's choice or region allows it:
+// - "granted" stored: load. "denied" stored: never load.
+// - No choice yet: ask /consent-region. Visitors in the EEA, the UK and
+//   Switzerland (or anywhere unknown) see the banner and nothing loads until
+//   they accept; everyone else gets analytics without a banner.
+// The footer's "Analytics settings" button reopens the banner anywhere, and
+// declining stops analytics on the spot. See docs/conversion-measurement.md.
 const gaId = "G-0KB9XD0DMY";
 const plausibleDomain =
   (import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN as string | undefined) ?? "";
@@ -52,8 +58,12 @@ const plausibleDomain =
   </div>
 </section>
 
-<script define:vars={{ gaId, plausibleDomain }}>
+<script
+  define:vars={{ gaId, plausibleDomain, regionPath: CONSENT_REGION_PATH }}
+>
 const KEY = "analytics-consent";
+const REGION_KEY = "analytics-consent-region";
+const REGION_TIMEOUT_MS = 3000;
 const banner = document.getElementById("consent-banner");
 
 // Insert gtag.js after the page has loaded and the main thread is idle, so it
@@ -74,22 +84,32 @@ const whenIdle = (callback) => {
   }
 };
 
+let gtagInserted = false;
+
 const loadAnalytics = ({ immediate = false } = {}) => {
   if (window.__analyticsLoaded) {
     return;
   }
+  // Undo an opt-out made earlier on this page.
+  window[`ga-disable-${gaId}`] = false;
   window.__analyticsLoaded = true;
-  // Define the gtag queue now so other scripts can send events right away.
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag() {
-    // gtag.js reads the arguments object, not an array.
-    // biome-ignore lint/complexity/noArguments: gtag.js requires it
-    window.dataLayer.push(arguments);
-  };
-  window.gtag("js", new Date());
-  window.gtag("config", gaId);
+  if (typeof window.gtag !== "function") {
+    // Define the gtag queue now so other scripts can send events right away.
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function gtag() {
+      // gtag.js reads the arguments object, not an array.
+      // biome-ignore lint/complexity/noArguments: gtag.js requires it
+      window.dataLayer.push(arguments);
+    };
+    window.gtag("js", new Date());
+    window.gtag("config", gaId);
+  }
   window.dispatchEvent(new CustomEvent("analytics:loaded"));
 
+  if (gtagInserted) {
+    return;
+  }
+  gtagInserted = true;
   const insertGtag = () => {
     const loader = document.createElement("script");
     loader.async = true;
@@ -103,7 +123,7 @@ const loadAnalytics = ({ immediate = false } = {}) => {
   }
 
   // Plausible (cookieless), only when a domain is configured. Gated on the same
-  // consent so all analytics respect the visitor's choice.
+  // choice so all analytics respect the visitor's choice.
   if (plausibleDomain) {
     const plausible = document.createElement("script");
     plausible.defer = true;
@@ -113,31 +133,97 @@ const loadAnalytics = ({ immediate = false } = {}) => {
   }
 };
 
-let consent = null;
-try {
-  consent = localStorage.getItem(KEY);
-} catch {
-  /* localStorage unavailable */
-}
+// Declining after analytics loaded: GA's documented opt-out flag stops every
+// further hit from this page, other scripts stop sending events, and the GA
+// cookies already set are removed.
+const stopAnalytics = () => {
+  window[`ga-disable-${gaId}`] = true;
+  window.__analyticsLoaded = false;
+  const names = document.cookie
+    .split(";")
+    .map((part) => part.split("=")[0]?.trim() ?? "")
+    .filter((name) => name === "_ga" || name.startsWith("_ga_"));
+  const host = window.location.hostname;
+  for (const name of names) {
+    for (const domain of ["", `; domain=${host}`, `; domain=.${host}`]) {
+      // The Cookie Store API is not in every browser this site supports.
+      // biome-ignore lint/suspicious/noDocumentCookie: expiring GA's cookies
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
+    }
+  }
+};
 
+const read = (storage, key) => {
+  try {
+    return storage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+const write = (storage, key, value) => {
+  try {
+    storage.setItem(key, value);
+  } catch {
+    /* storage unavailable */
+  }
+};
+
+const showBanner = () => {
+  if (banner) {
+    banner.hidden = false;
+  }
+};
+
+// Whether this visitor must accept first. Any failure counts as yes. The answer
+// is kept for the tab's session so each page does not ask again.
+const consentRequired = async () => {
+  const cached = read(sessionStorage, REGION_KEY);
+  if (cached === "required" || cached === "not-required") {
+    return cached === "required";
+  }
+  try {
+    const controller = new AbortController();
+    const timer = window.setTimeout(
+      () => controller.abort(),
+      REGION_TIMEOUT_MS,
+    );
+    const response = await fetch(regionPath, {
+      cache: "no-store",
+      signal: controller.signal,
+    });
+    window.clearTimeout(timer);
+    const body = response.ok ? await response.json() : null;
+    const required = body?.consentRequired !== false;
+    write(sessionStorage, REGION_KEY, required ? "required" : "not-required");
+    return required;
+  } catch {
+    return true;
+  }
+};
+
+const consent = read(localStorage, KEY);
 if (consent === "granted") {
   loadAnalytics();
-} else if (consent !== "denied" && banner) {
-  banner.hidden = false;
+} else if (consent !== "denied") {
+  consentRequired().then((required) => {
+    if (required) {
+      showBanner();
+    } else {
+      loadAnalytics();
+    }
+  });
 }
 
 const setConsent = (value) => {
-  try {
-    localStorage.setItem(KEY, value);
-  } catch {
-    /* localStorage unavailable */
-  }
+  write(localStorage, KEY, value);
   if (banner) {
     banner.hidden = true;
   }
   if (value === "granted") {
     // The visitor just clicked, so the page is already interactive.
     loadAnalytics({ immediate: true });
+  } else {
+    stopAnalytics();
   }
 };
 
@@ -147,4 +233,7 @@ document
 document
   .getElementById("consent-decline")
   ?.addEventListener("click", () => setConsent("denied"));
+for (const button of document.querySelectorAll("[data-consent-settings]")) {
+  button.addEventListener("click", showBanner);
+}
 </script>

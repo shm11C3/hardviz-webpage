@@ -511,6 +511,7 @@ export const ui = {
     "footer.discussions": "GitHub Discussions",
     "footer.about": "About",
     "footer.privacy": "Privacy",
+    "footer.analyticsSettings": "Analytics settings",
 
     "specs.title": "Compatibility Notes",
     "specs.docs.eyebrow": "Compatibility notes",
@@ -1293,6 +1294,7 @@ export const ui = {
     "footer.discussions": "ディスカッション",
     "footer.about": "About",
     "footer.privacy": "プライバシー",
+    "footer.analyticsSettings": "アクセス解析の設定",
 
     "specs.title": "対応環境ノート",
     "specs.docs.eyebrow": "対応環境について",

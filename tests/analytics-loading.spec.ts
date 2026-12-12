@@ -117,3 +117,149 @@ test("accepting the banner loads gtag.js right away, without waiting for idle", 
     await page.evaluate(() => localStorage.getItem("analytics-consent")),
   ).toBe("granted");
 });
+
+// /consent-region is a Pages Function, which `astro preview` does not run, so
+// these tests answer it themselves.
+async function answerRegion(
+  page: Page,
+  answer: { consentRequired: boolean } | "fail",
+) {
+  const calls: string[] = [];
+  await page.route("**/consent-region", (route) => {
+    calls.push(route.request().url());
+    return answer === "fail"
+      ? route.fulfill({ status: 500, body: "error" })
+      : route.fulfill({ json: answer });
+  });
+  return calls;
+}
+
+async function clearChoice(page: Page) {
+  await page.addInitScript(() => localStorage.removeItem("analytics-consent"));
+}
+
+const analyticsState = (page: Page) =>
+  page.evaluate(() => ({
+    loaded: (window as { __analyticsLoaded?: boolean }).__analyticsLoaded,
+    gtag: typeof (window as { gtag?: unknown }).gtag,
+  }));
+
+test.describe("where no choice has been made", () => {
+  test("EEA, UK and Swiss visitors see the banner and nothing loads", async ({
+    page,
+  }) => {
+    const requested = await blockGoogle(page);
+    await clearChoice(page);
+    await answerRegion(page, { consentRequired: true });
+    await page.goto("/");
+    await expect(page.locator("#consent-banner")).toBeVisible();
+    expect(await analyticsState(page)).toEqual({
+      loaded: undefined,
+      gtag: "undefined",
+    });
+    expect(requested).toEqual([]);
+  });
+
+  test("other visitors get analytics without a banner", async ({ page }) => {
+    const requested = await blockGoogle(page);
+    await clearChoice(page);
+    await answerRegion(page, { consentRequired: false });
+    await page.goto("/");
+    await expect
+      .poll(() => analyticsState(page))
+      .toEqual({ loaded: true, gtag: "function" });
+    await expect(page.locator("#consent-banner")).toBeHidden();
+    await expect(gtagScripts(page)).toHaveCount(1);
+    await expect.poll(() => requested.length).toBeGreaterThan(0);
+    // Nothing is stored as a choice: a later visit from the EEA still asks.
+    expect(
+      await page.evaluate(() => localStorage.getItem("analytics-consent")),
+    ).toBeNull();
+  });
+
+  test("a failed region check shows the banner", async ({ page }) => {
+    await blockGoogle(page);
+    await clearChoice(page);
+    await answerRegion(page, "fail");
+    await page.goto("/");
+    await expect(page.locator("#consent-banner")).toBeVisible();
+    expect((await analyticsState(page)).loaded).toBeUndefined();
+  });
+
+  test("the region answer is asked once per tab", async ({ page }) => {
+    await blockGoogle(page);
+    await clearChoice(page);
+    const calls = await answerRegion(page, { consentRequired: false });
+    await page.goto("/");
+    await expect
+      .poll(() => analyticsState(page))
+      .toMatchObject({ loaded: true });
+    await page.goto("/download/");
+    await expect
+      .poll(() => analyticsState(page))
+      .toMatchObject({ loaded: true });
+    expect(calls).toHaveLength(1);
+  });
+});
+
+test("an earlier decline is kept outside the EEA too, without asking the region", async ({
+  page,
+}) => {
+  const requested = await blockGoogle(page);
+  await setConsent(page, "denied");
+  const calls = await answerRegion(page, { consentRequired: false });
+  await page.goto("/");
+  await page.waitForLoadState("load");
+  expect(await analyticsState(page)).toEqual({
+    loaded: undefined,
+    gtag: "undefined",
+  });
+  expect(calls).toEqual([]);
+  expect(requested).toEqual([]);
+});
+
+test("Analytics settings reopens the banner, and declining stops analytics on the spot", async ({
+  page,
+  context,
+}) => {
+  await blockGoogle(page);
+  await clearChoice(page);
+  await answerRegion(page, { consentRequired: false });
+  await context.addCookies([
+    { name: "_ga", value: "GA1.1.1.1", domain: "localhost", path: "/" },
+    {
+      name: "_ga_0KB9XD0DMY",
+      value: "GS1.1.1",
+      domain: "localhost",
+      path: "/",
+    },
+  ]);
+  await page.goto("/");
+  await expect.poll(() => analyticsState(page)).toMatchObject({ loaded: true });
+
+  await page.locator("[data-consent-settings]").click();
+  await expect(page.locator("#consent-banner")).toBeVisible();
+  await page.locator("#consent-decline").click();
+
+  await expect(page.locator("#consent-banner")).toBeHidden();
+  expect(
+    await page.evaluate(() => ({
+      loaded: (window as { __analyticsLoaded?: boolean }).__analyticsLoaded,
+      disabled: (window as unknown as Record<string, unknown>)[
+        "ga-disable-G-0KB9XD0DMY"
+      ],
+      choice: localStorage.getItem("analytics-consent"),
+    })),
+  ).toEqual({ loaded: false, disabled: true, choice: "denied" });
+  const names = (await context.cookies()).map((cookie) => cookie.name);
+  expect(names.filter((name) => name.startsWith("_ga"))).toEqual([]);
+
+  // Accepting again on the same page resumes without a second gtag.js.
+  await page.locator("[data-consent-settings]").click();
+  await page.locator("#consent-accept").click();
+  expect(await analyticsState(page)).toEqual({
+    loaded: true,
+    gtag: "function",
+  });
+  await expect(gtagScripts(page)).toHaveCount(1);
+});
