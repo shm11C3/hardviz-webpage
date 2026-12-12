@@ -655,3 +655,21 @@ test("a link to GitHub Releases sends github_release_click, not installer_downlo
     ],
   ]);
 });
+
+test.describe("hero command copy button", () => {
+  test.use({
+    userAgent:
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+    permissions: ["clipboard-read", "clipboard-write"],
+  });
+
+  test("copies the Linux install command", async ({ page }) => {
+    await page.goto("/");
+    const line = page.locator('#hero [data-install-os="Linux"]');
+    await line.getByRole("button", { name: "Copy command" }).click();
+    await expect(line.getByRole("button", { name: "Copied" })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      "curl -fsSL https://hardviz.com/install.sh | sh",
+    );
+  });
+});

@@ -120,7 +120,7 @@ function bindCopyButtons() {
     button.addEventListener("click", async () => {
       const codeBlock = button
         .closest("[data-copyable-code]")
-        ?.querySelector("pre code");
+        ?.querySelector("[data-copy-source], pre code");
       const code = codeBlock?.textContent?.trimEnd();
 
       if (!code) {

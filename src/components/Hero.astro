@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { Check, Copy } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import coolingEn from "../assets/releases/cooling-insight-en.png";
 import coolingJa from "../assets/releases/cooling-insight-ja.png";
@@ -73,6 +74,21 @@ const initial = screens[0];
 const imageWidths = [640, 960, 1280, 1920];
 const imageSizes = "(max-width: 1312px) 100vw, 1200px";
 
+// The commands under the buttons, each with a copy button that
+// CodeBlockCopyController binds.
+const commands = [
+  {
+    os: "Windows",
+    lead: t("hero.winget"),
+    code: "winget install shm11C3.HardwareVisualizer",
+  },
+  ...(linuxInstallCommand
+    ? [{ os: "Linux", lead: t("hero.linuxInstall"), code: linuxInstallCommand }]
+    : []),
+];
+const copyLabel = t("download.copyCommand");
+const copiedLabel = t("download.verify.copied");
+
 const facts = [
   {
     term: t("hero.facts.version"),
@@ -114,16 +130,34 @@ const facts = [
       </a>
     </div>
     <div class="hero-notes">
-      <p class="hero-command" data-install-os="Windows">
-        {t("hero.winget")}
-        <code>winget install shm11C3.HardwareVisualizer</code>
-      </p>
-      {linuxInstallCommand && (
-        <p class="hero-command" data-install-os="Linux" hidden>
-          {t("hero.linuxInstall")}
-          <code>{linuxInstallCommand}</code>
+      {commands.map((command) => (
+        <p
+          class="hero-command"
+          data-install-os={command.os}
+          hidden={command.os !== "Windows"}
+        >
+          {command.lead}
+          <span class="hero-command-pill" data-copyable-code>
+            <code data-copy-source>{command.code}</code>
+            <button
+              type="button"
+              class="group/copy hero-copy"
+              aria-label={copyLabel}
+              title={copyLabel}
+              data-copy-code-button
+              data-copy-label={copyLabel}
+              data-copied-label={copiedLabel}
+            >
+              <span data-copy-idle>
+                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+              <span class="hidden" data-copy-done>
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+              </span>
+            </button>
+          </span>
         </p>
-      )}
+      ))}
       <p class="hero-links">
         <a href={translatePath("/guide")} class="link" data-astro-prefetch>
           {t("matrix.linkGuide")}
@@ -387,19 +421,42 @@ const facts = [
 .hero-notes .link:hover {
   color: var(--foreground);
 }
-.hero-command code {
-  display: inline-block;
+.hero-command-pill {
+  display: inline-flex;
   max-width: calc(100% - 0.5rem);
+  align-items: center;
+  gap: 0.3rem;
   margin: 0.4rem 0 0 0.5rem;
-  padding: 0.2rem 0.8rem;
+  padding: 0.2rem 0.3rem 0.2rem 0.8rem;
   border: 1px solid var(--border);
   border-radius: 1rem;
   background: var(--card);
+  vertical-align: middle;
+}
+.hero-command code {
+  min-width: 0;
   color: var(--foreground);
   font-family: var(--font-mono);
+  text-align: left;
   /* One line where it fits; on a very narrow screen it wraps instead of
      running past the edge. */
   overflow-wrap: anywhere;
+}
+.hero-copy {
+  display: inline-flex;
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.hero-copy:hover,
+.hero-copy:focus-visible {
+  background: var(--muted-hover);
+  color: var(--foreground);
 }
 
 /* The application screen, in a translucent frame of its own. */

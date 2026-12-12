@@ -38,7 +38,6 @@ interface DownloadTranslations extends Partial<DownloadChecksumTranslations> {
   releaseDate?: string;
   latestChanges?: string;
   latestChangesLink?: string;
-  installCommand?: string;
   installCommandOr?: string;
   copyCommand?: string;
 }
@@ -128,7 +127,6 @@ const Download = ({
   const showInstallCommand = (platform: PlatformDownload) =>
     Boolean(
       platform.installCommand &&
-        translations.installCommand &&
         translations.installCommandOr &&
         translations.copyCommand &&
         translations.copied,
@@ -181,10 +179,7 @@ const Download = ({
                   className="border-border bg-muted mt-4 rounded-xl border p-3"
                   data-install-command={platform.platform}
                 >
-                  <p className="text-foreground text-sm font-medium">
-                    {translations.installCommand}
-                  </p>
-                  <div className="mt-2 flex min-w-0 items-start gap-2">
+                  <div className="flex min-w-0 items-start gap-2">
                     <code className="text-foreground min-w-0 flex-1 font-mono text-[0.8125rem] break-words [word-break:normal]">
                       {/* On a narrow card the URL wraps after a slash. */}
                       {platform.installCommand.split(/(?<=\/)/).map((part) => (
