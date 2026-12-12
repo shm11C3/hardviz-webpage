@@ -1,6 +1,7 @@
 # ウェブサイトのコンバージョン計測
 
 状態: 本番で稼働中（2026-12-09、#478）。全数カウンターは本番の D1 に件数を保存している。GA の管理画面の設定は「デプロイ手順」を参照。
+2026-12-12 に、GA を同意の前に読み込む地域を広げた（EEA・英国・スイス以外はバナーなしで読み込み、停止できる）。「GA を読み込む条件」を参照。
 
 hardviz.com から HardwareVisualizer を入手してもらうまでの流れを、何で、どこまで測るかを決める。
 アプリ内の Product Analytics（`analytics.hardviz.com`）とは別物で、この文書はウェブサイトの計測だけを扱う。
@@ -52,12 +53,12 @@ L2 は「クリックした」ことを表す。ダウンロードが完了し�
 | 配布量 | 全チャネルの合計（アップデート込み） | GitHub `download_count`（ダウンロードダッシュボード） |
 | サイト経由のダウンロード数 | hardviz.com で押されたインストーラーボタンの全数 | 全数カウンター（`source = internal`、`agent = browser`） |
 | サイト外の取得（目安） | GitHub 直接、WinGet、アップデートなど | 配布量 − サイト経由 |
-| 経路の内訳 | CTA、言語、流入元ごとの割合 | GA `installer_download`（同意した訪問者だけ） |
+| 経路の内訳 | CTA、言語、流入元ごとの割合 | GA `installer_download`（GA を読み込んだ訪問者だけ。「GA を読み込む条件」） |
 
 ## GA のイベント
 
 すべて `src/components/LandingDownloadAnalytics.astro` が送る。`Layout` がバナーの直後に 1 回だけ読み込むので、
-全ページで動く。同意していない訪問者には何も送らない。
+全ページで動く。GA を読み込んでいない訪問者（バナーで同意していない EEA などの訪問者、停止した訪問者）には何も送らない。
 
 ### `installer_download`（キーイベント）
 
@@ -87,15 +88,55 @@ L2 は「クリックした」ことを表す。ダウンロードが完了し�
 リンクのクリック。パラメータは `cta_location` と `page_language`。アセットへの直接リンク
 （`/releases/download/...`）は対象外。
 
+## GA を読み込む条件
+
+2026-12-12 に決定。それまでは全員に同意を求め、同意した訪問者だけに GA を読み込んでいた。
+流入元からダウンロードまでの経路を GA で見るには、同意した一部の訪問者だけでは標本が小さく偏るため、
+法律上の同意が要る地域に絞った。
+
+| 状態 | 動き |
+|---|---|
+| `localStorage` の `analytics-consent` が `granted` | 読み込む |
+| `analytics-consent` が `denied` | 読み込まない（地域に関係なく、以前の選択を守る） |
+| 選択なし、EEA・英国・スイス、または地域が分からない | バナーを出し、同意するまで何も読み込まない |
+| 選択なし、それ以外の地域 | バナーを出さずに読み込む |
+
+- 地域は Pages Function `functions/consent-region.ts`（`GET /consent-region`）が `request.cf.country` から
+  判定し、`{ "consentRequired": boolean }` だけを返す。国そのものは返さず、何も保存しない。
+  国の一覧は `src/lib/consentRegion.ts`。EU 加盟国、アイスランド、リヒテンシュタイン、ノルウェー、英国、
+  スイスに加えて、Cloudflare が別の国コードで返す EU の地域（オーランド、フランスの海外県、サン・マルタン）
+  と、英国に準じた法律を持つジブラルタルと王室属領を含む。国コードがない、`XX`、`T1`（Tor）は同意が要る側。
+- ブラウザは応答をタブの間だけ `sessionStorage`（`analytics-consent-region`）に持ち、ページごとには
+  問い合わせない。応答が 3 秒以内に来ない、失敗した、形がおかしいときは、同意が要る側に倒す。
+- `pnpm preview` と `pnpm dev` は関数を実行しないので、`/consent-region` は 404 になり、バナーが出る。
+- 全ページのフッターに「アクセス解析の設定」（`[data-consent-settings]`）を置き、どの地域でもバナーを
+  開き直せる。拒否すると、`window['ga-disable-G-0KB9XD0DMY'] = true`（GA の公式な停止方法）で以後の送信を
+  止め、`window.__analyticsLoaded` を false にしてサイト独自のイベントも止め、`_ga` と `_ga_*` の Cookie を
+  消す。同じページで同意し直せば再開する。
+- プライバシーポリシー（`src/content/privacy/{en,ja}/index.mdx`）に、地域ごとの扱い、停止の方法、
+  Cloudflare Web Analytics を書いた。
+
+この変更の後、GA の `installer_download` ÷ 全数カウンターの比は「同意率」ではなくなる。EEA などの
+訪問者の同意率と、広告ブロッカーなどで GA が動かない割合をまとめた「GA の捕捉率」として読む。
+
+### Cloudflare Web Analytics
+
+hardviz.com ゾーンでは、2026-03-24 から Cloudflare Web Analytics の自動挿入（RUM）が有効になっている。
+ブラウザでのページ遷移に Cloudflare がビーコンを挿入するので、ビルドの成果物にもコードにも現れない。
+Cookie も識別子も使わず、同意と関係なく動く。2026-12-12 まではプライバシーポリシーに書かれていなかったので、
+この改定で追記した。データは `cf sql query` の `events.rumPageloadEvents` で読めるが、標本化されていない
+生データは直近 8 日ほどしか残らない。
+
 ## GA の読み込み方式
 
 `src/components/ConsentBanner.astro`:
 
-1. 同意済みの訪問者がページを開いたとき: `window.dataLayer` と `gtag` をすぐに定義し、
+1. 読み込んでよい訪問者がページを開いたとき（上の表）: `window.dataLayer` と `gtag` をすぐに定義し、
    `js` と `config` を積む。他のスクリプトはこの時点からイベントを送れて、gtag.js が届くまでキューに溜まる。
    gtag.js の `<script async>` は、`load` イベントの後、`requestIdleCallback`（未対応のブラウザでは
    `setTimeout`）で挿入する。
 2. バナーで同意したとき: その操作の直後に gtag.js を挿入する（アイドルを待たない）。
+   地域の判定を待つ場合（選択なしで同意が要らない地域）は、応答の後に 1 と同じくアイドルを待って挿入する。
 3. `@astrojs/partytown` は外した。Plausible の任意の読み込みは今のまま。
 
 Partytown をやめた理由:
@@ -275,8 +316,8 @@ GA の設定（GA の管理画面で行う）:
 - 2026-12-12 に本番で、同意してインストーラーを押したときに `installer_download` が GA に送られることを
   通信で確かめた（Google Tag Gateway をオフにした後）。
 - 定期的に「GA の `installer_download` 件数 ÷ 全数カウンターの件数（`source = internal`、`agent = browser`）」を
-  見て、GA で捕捉できている割合（≒ 同意率）を確かめる。急に変わったら、どちらかの計測が壊れたか、
-  同意率が変わったかのどれか。
+  見て、GA で捕捉できている割合を確かめる。2026-12-12 の地域別の読み込みより前は、ほぼ同意率だった。
+  急に変わったら、どちらかの計測が壊れたか、地域の判定や同意率が変わったかのどれか。
 
 ローカルで関数を動かすには `pnpm build` の後に
 `pnpm exec wrangler pages dev dist --d1 DB=site-downloads-local` を使う。`pnpm dev` と `pnpm preview` は
