@@ -41,6 +41,8 @@ interface DownloadTranslations extends Partial<DownloadChecksumTranslations> {
   latestChangesLink?: string;
   installCommandOr?: string;
   copyCommand?: string;
+  /** Shown on a copy button for a moment when copying fails. */
+  copyFailed?: string;
 }
 
 const getChecksumTranslations = (
@@ -94,7 +96,11 @@ const Download = ({
   const [detectedPlatform, setDetectedPlatform] = useState<
     PlatformDownload["platform"] | null
   >(null);
-  const [copiedArtifact, setCopiedArtifact] = useState<string | null>(null);
+  // The copy button that last finished copying, and whether it succeeded.
+  const [copyResult, setCopyResult] = useState<{
+    key: string;
+    copied: boolean;
+  } | null>(null);
   const checksumLabels = getChecksumTranslations(translations);
 
   useEffect(() => {
@@ -108,20 +114,33 @@ const Download = ({
     }
   }, []);
 
-  /** Copies `text` and marks `key` as copied for a moment. */
+  /**
+   * Copies `text` and, for a moment, marks the button `key` as copied, or as
+   * failed when neither the Clipboard API nor the fallback could copy.
+   */
   const copyText = async (key: string, text: string) => {
+    let copied = false;
     try {
-      if (!(await writeClipboard(text))) {
-        setCopiedArtifact(null);
-        return;
-      }
-      setCopiedArtifact(key);
-      window.setTimeout(() => {
-        setCopiedArtifact((current) => (current === key ? null : current));
-      }, 1800);
+      copied = await writeClipboard(text);
     } catch {
-      setCopiedArtifact(null);
+      copied = false;
     }
+    const result = { key, copied };
+    setCopyResult(result);
+    window.setTimeout(() => {
+      setCopyResult((current) => (current === result ? null : current));
+    }, 1800);
+  };
+
+  const isCopied = (key: string) =>
+    copyResult?.key === key && copyResult.copied;
+
+  /** The button's label: `idle`, or the result of its last copy. */
+  const copyButtonLabel = (key: string, idle: string | undefined) => {
+    if (copyResult?.key !== key) return idle;
+    return copyResult.copied
+      ? translations.copied
+      : (translations.copyFailed ?? idle);
   };
 
   const showInstallCommand = (platform: PlatformDownload) =>
@@ -142,9 +161,7 @@ const Download = ({
   const displayedReleaseHref = releaseNotesHref ?? changelogHref;
 
   const copyLabel = (artifact: string) =>
-    copiedArtifact === artifact
-      ? checksumLabels?.copied
-      : checksumLabels?.copySha256;
+    copyButtonLabel(artifact, checksumLabels?.copySha256);
 
   const header = showHeader ? (
     <p className="mt-4 flex flex-wrap justify-center gap-2">
@@ -187,16 +204,14 @@ const Download = ({
                     <button
                       type="button"
                       className="group/copy text-muted-foreground hover:text-foreground relative inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md hover:bg-[var(--muted-hover)]"
-                      aria-label={
-                        copiedArtifact === `command:${platform.platform}`
-                          ? translations.copied
-                          : translations.copyCommand
-                      }
-                      title={
-                        copiedArtifact === `command:${platform.platform}`
-                          ? translations.copied
-                          : translations.copyCommand
-                      }
+                      aria-label={copyButtonLabel(
+                        `command:${platform.platform}`,
+                        translations.copyCommand,
+                      )}
+                      title={copyButtonLabel(
+                        `command:${platform.platform}`,
+                        translations.copyCommand,
+                      )}
                       onClick={() => {
                         void copyText(
                           `command:${platform.platform}`,
@@ -204,7 +219,7 @@ const Download = ({
                         );
                       }}
                     >
-                      {copiedArtifact === `command:${platform.platform}` ? (
+                      {isCopied(`command:${platform.platform}`) ? (
                         <Check className="h-4 w-4" aria-hidden="true" />
                       ) : (
                         <CopyIcon className="h-4 w-4" aria-hidden="true" />
@@ -300,8 +315,7 @@ const Download = ({
                               );
                             }}
                           >
-                            {copiedArtifact ===
-                            (version.artifactName ?? version.type) ? (
+                            {isCopied(version.artifactName ?? version.type) ? (
                               <Check className="h-4 w-4" aria-hidden="true" />
                             ) : (
                               <CopyIcon

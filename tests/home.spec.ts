@@ -673,3 +673,25 @@ test.describe("hero command copy button", () => {
     );
   });
 });
+
+test.describe("hero command copy failure", () => {
+  test.use({
+    userAgent:
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
+  });
+
+  test("reports a failed copy", async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(Navigator.prototype, "clipboard", {
+        get: () => undefined,
+      });
+      Document.prototype.execCommand = () => false;
+    });
+    await page.goto("/");
+    const line = page.locator('#hero [data-install-os="Linux"]');
+    await line.getByRole("button", { name: "Copy command" }).click();
+    await expect(
+      line.getByRole("button", { name: "Copy failed" }),
+    ).toBeVisible();
+  });
+});

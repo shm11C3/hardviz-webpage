@@ -73,6 +73,7 @@ const downloadTranslations = Object.fromEntries(
     installCommandOr: t("download.installCommandOr"),
     copyCommand: t("download.copyCommand"),
     copied: t("download.verify.copied"),
+    copyFailed: t("download.verify.copyFailed"),
   }).map(([key, value]) => [
     key,
     key === "noDownloads" ? value : addJapaneseLineBreaks(lang, value),

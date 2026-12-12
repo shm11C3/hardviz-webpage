@@ -399,3 +399,20 @@ test("the Linux card copies its command without the Clipboard API", async ({
   await card.getByRole("button", { name: "Copy command" }).click();
   await expect(card.getByRole("button", { name: "Copied" })).toBeVisible();
 });
+
+test("the Linux card reports a failed copy", async ({ page }) => {
+  // Neither the Clipboard API nor the execCommand fallback can copy.
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, "clipboard", {
+      get: () => undefined,
+    });
+    Document.prototype.execCommand = () => false;
+  });
+  await page.goto("/download/");
+  const card = page.locator('#download [data-install-command="Linux"]');
+  await card.getByRole("button", { name: "Copy command" }).click();
+  await expect(card.getByRole("button", { name: "Copy failed" })).toBeVisible();
+  await expect(
+    card.getByRole("button", { name: "Copy command" }),
+  ).toBeVisible();
+});

@@ -4,16 +4,18 @@ import { Check, Copy } from "lucide-react";
 interface Props {
   copyLabel: string;
   copiedLabel: string;
+  /** Shown on any copy button for a moment when copying fails. */
+  failedLabel: string;
 }
 
-const { copyLabel, copiedLabel } = Astro.props;
+const { copyLabel, copiedLabel, failedLabel } = Astro.props;
 const buttonClass =
   "group/copy absolute right-2 inline-flex h-7 w-7 items-center justify-center rounded-md border border-slate-300/15 bg-slate-500/20 text-slate-100 backdrop-blur-[2px] transition-colors hover:border-slate-200/30 hover:bg-slate-400/30 hover:text-white focus-visible:outline-2 focus-visible:outline-cyan-500 focus-visible:outline-offset-2";
 const tooltipClass =
   "pointer-events-none absolute right-0 bottom-full z-20 mb-2 hidden whitespace-nowrap rounded-md bg-slate-900 px-2 py-1 font-medium text-white text-xs shadow-lg group-hover/copy:block group-focus-visible/copy:block dark:bg-slate-100 dark:text-slate-900";
 ---
 
-<template data-code-copy-button-template>
+<template data-code-copy-button-template data-copy-failed-label={failedLabel}>
   <button
     type="button"
     class={buttonClass}
@@ -38,10 +40,22 @@ import { writeClipboard } from "../lib/clipboard";
 
 const resetTimers = new WeakMap<HTMLButtonElement, number>();
 
-function setCopiedState(button: HTMLButtonElement, copied: boolean) {
-  const copyLabel = button.dataset.copyLabel ?? "Copy";
-  const copiedLabel = button.dataset.copiedLabel ?? "Copied";
-  const label = copied ? copiedLabel : copyLabel;
+type CopyState = "idle" | "copied" | "failed";
+
+// One label for every copy button on the page, from the template.
+const failedLabel =
+  document.querySelector<HTMLTemplateElement>(
+    "[data-code-copy-button-template]",
+  )?.dataset.copyFailedLabel ?? "Copy failed";
+
+function setCopyState(button: HTMLButtonElement, state: CopyState) {
+  const copied = state === "copied";
+  const label =
+    state === "copied"
+      ? (button.dataset.copiedLabel ?? "Copied")
+      : state === "failed"
+        ? failedLabel
+        : (button.dataset.copyLabel ?? "Copy");
   const idleIcon = button.querySelector<HTMLElement>("[data-copy-idle]");
   const doneIcon = button.querySelector<HTMLElement>("[data-copy-done]");
   const tooltip = button.querySelector<HTMLElement>("[data-copy-tooltip]");
@@ -108,12 +122,11 @@ function bindCopyButtons() {
         return;
       }
 
+      let copied = false;
       try {
-        if (!(await writeClipboard(code))) {
-          return;
-        }
+        copied = await writeClipboard(code);
       } catch {
-        return;
+        copied = false;
       }
 
       const previousTimer = resetTimers.get(button);
@@ -121,10 +134,10 @@ function bindCopyButtons() {
         window.clearTimeout(previousTimer);
       }
 
-      setCopiedState(button, true);
+      setCopyState(button, copied ? "copied" : "failed");
       resetTimers.set(
         button,
-        window.setTimeout(() => setCopiedState(button, false), 1600),
+        window.setTimeout(() => setCopyState(button, "idle"), 1600),
       );
     });
   }
