@@ -58,6 +58,9 @@ const downloadTranslations = Object.fromEntries(
     copySha256: t("download.verify.copySha256"),
     copied: t("download.verify.copied"),
     checksumUnavailable: t("download.verify.checksumUnavailable"),
+    installCommand: t("download.installCommand"),
+    installCommandOr: t("download.installCommandOr"),
+    copyCommand: t("download.copyCommand"),
   }).map(([key, value]) => [
     key,
     key === "noDownloads" ? value : addJapaneseLineBreaks(lang, value),

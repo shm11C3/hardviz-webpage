@@ -369,3 +369,18 @@ test("JA verification page keeps localized route structure", async ({
     "page",
   );
 });
+
+for (const path of ["/", "/download/"]) {
+  test(`Linux card on ${path} leads with the install command`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const command = page.locator('#download [data-install-command="Linux"]');
+    await expect(command).toContainText(
+      "curl -fsSL https://hardviz.com/install.sh | sh",
+    );
+    await expect(page.locator("#download [data-install-command]")).toHaveCount(
+      1,
+    );
+  });
+}

@@ -441,7 +441,7 @@ test("FAQ preview links to the localized FAQ pages", async ({ page }) => {
   await expect(page.locator('#faq a[href="/ja/faq/"]')).toBeVisible();
 });
 
-for (const [os, userAgent, shownOs, label, jaLabel, winget] of [
+for (const [os, userAgent, shownOs, label, jaLabel, winget, installScript] of [
   [
     "Windows",
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36",
@@ -449,6 +449,7 @@ for (const [os, userAgent, shownOs, label, jaLabel, winget] of [
     "Download for Windows",
     "Windows版をダウンロード",
     true,
+    false,
   ],
   [
     "macOS",
@@ -456,6 +457,7 @@ for (const [os, userAgent, shownOs, label, jaLabel, winget] of [
     "macOS",
     "Download for macOS",
     "macOS版をダウンロード",
+    false,
     false,
   ],
   [
@@ -465,6 +467,7 @@ for (const [os, userAgent, shownOs, label, jaLabel, winget] of [
     "Download for Linux",
     "Linux版をダウンロード",
     false,
+    true,
   ],
   [
     "Android",
@@ -473,6 +476,7 @@ for (const [os, userAgent, shownOs, label, jaLabel, winget] of [
     "Download for Windows",
     "Windows版をダウンロード",
     true,
+    false,
   ],
 ] as const) {
   test.describe(`hero on ${os}`, () => {
@@ -504,6 +508,21 @@ for (const [os, userAgent, shownOs, label, jaLabel, winget] of [
       await expect(
         page.locator("#hero").getByText("winget install"),
       ).toHaveCount(winget ? 1 : 0);
+    });
+
+    test(`${installScript ? "shows" : "does not show"} the Linux install command`, async ({
+      page,
+    }) => {
+      await page.goto("/");
+      await expect(page.locator("#hero h1")).toBeVisible();
+      const command = page
+        .locator("#hero")
+        .getByText("curl -fsSL https://hardviz.com/install.sh | sh");
+      if (installScript) {
+        await expect(command).toBeVisible();
+      } else {
+        await expect(command).toBeHidden();
+      }
     });
   });
 }

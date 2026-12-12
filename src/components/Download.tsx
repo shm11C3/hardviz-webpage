@@ -4,7 +4,7 @@ import {
   Copy as CopyIcon,
   ScrollText,
 } from "lucide-react";
-import { type JSX, memo, useEffect, useState } from "react";
+import { Fragment, type JSX, memo, useEffect, useState } from "react";
 import { FaApple, FaGithub, FaLinux, FaWindows } from "react-icons/fa";
 import { isDirectDownloadHref } from "../lib/downloadCounter";
 import type { LatestReleaseDetails } from "../lib/latestRelease";
@@ -38,6 +38,9 @@ interface DownloadTranslations extends Partial<DownloadChecksumTranslations> {
   releaseDate?: string;
   latestChanges?: string;
   latestChangesLink?: string;
+  installCommand?: string;
+  installCommandOr?: string;
+  copyCommand?: string;
 }
 
 const getChecksumTranslations = (
@@ -105,23 +108,31 @@ const Download = ({
     }
   }, []);
 
-  const copySha256 = async (artifactName: string, sha256: string) => {
+  /** Copies `text` and marks `key` as copied for a moment. */
+  const copyText = async (key: string, text: string) => {
     if (!navigator.clipboard?.writeText) {
       return;
     }
 
     try {
-      await navigator.clipboard.writeText(sha256);
-      setCopiedArtifact(artifactName);
+      await navigator.clipboard.writeText(text);
+      setCopiedArtifact(key);
       window.setTimeout(() => {
-        setCopiedArtifact((current) =>
-          current === artifactName ? null : current,
-        );
+        setCopiedArtifact((current) => (current === key ? null : current));
       }, 1800);
     } catch {
       setCopiedArtifact(null);
     }
   };
+
+  const showInstallCommand = (platform: PlatformDownload) =>
+    Boolean(
+      platform.installCommand &&
+        translations.installCommand &&
+        translations.installCommandOr &&
+        translations.copyCommand &&
+        translations.copied,
+    );
 
   const downloads = initialDownloads.map((platform) => ({
     ...platform,
@@ -164,6 +175,59 @@ const Download = ({
               {platformToIcon[platform.platform]}
               {platform.platform}
             </h3>
+            {showInstallCommand(platform) && platform.installCommand ? (
+              <>
+                <div
+                  className="border-border bg-muted mt-4 rounded-xl border p-3"
+                  data-install-command={platform.platform}
+                >
+                  <p className="text-foreground text-sm font-medium">
+                    {translations.installCommand}
+                  </p>
+                  <div className="mt-2 flex min-w-0 items-start gap-2">
+                    <code className="text-foreground min-w-0 flex-1 font-mono text-[0.8125rem] break-words [word-break:normal]">
+                      {/* On a narrow card the URL wraps after a slash. */}
+                      {platform.installCommand.split(/(?<=\/)/).map((part) => (
+                        // The parts of this URL are all different.
+                        <Fragment key={part}>
+                          {part}
+                          <wbr />
+                        </Fragment>
+                      ))}
+                    </code>
+                    <button
+                      type="button"
+                      className="group/copy text-muted-foreground hover:text-foreground relative inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md hover:bg-[var(--muted-hover)]"
+                      aria-label={
+                        copiedArtifact === `command:${platform.platform}`
+                          ? translations.copied
+                          : translations.copyCommand
+                      }
+                      title={
+                        copiedArtifact === `command:${platform.platform}`
+                          ? translations.copied
+                          : translations.copyCommand
+                      }
+                      onClick={() => {
+                        void copyText(
+                          `command:${platform.platform}`,
+                          platform.installCommand ?? "",
+                        );
+                      }}
+                    >
+                      {copiedArtifact === `command:${platform.platform}` ? (
+                        <Check className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <CopyIcon className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+                <p className="text-muted-foreground mt-4 text-xs">
+                  {translations.installCommandOr}
+                </p>
+              </>
+            ) : null}
             <div className="mt-2">
               {platform.versions.map((version) => (
                 <div
@@ -184,7 +248,9 @@ const Download = ({
                         href={version.url}
                         className={cn(
                           "btn btn-sm shrink-0",
-                          platform.primary ? "btn-primary" : "btn-outline",
+                          platform.primary && !showInstallCommand(platform)
+                            ? "btn-primary"
+                            : "btn-outline",
                         )}
                         {...(isDirectDownloadHref(version.url)
                           ? {
@@ -239,7 +305,7 @@ const Download = ({
                             onClick={(event) => {
                               event.preventDefault();
                               event.stopPropagation();
-                              void copySha256(
+                              void copyText(
                                 version.artifactName ?? version.type,
                                 version.sha256 ?? "",
                               );

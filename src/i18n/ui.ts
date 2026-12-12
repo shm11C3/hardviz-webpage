@@ -268,6 +268,7 @@ export const ui = {
       "A hardware monitor that saves CPU, GPU, and memory readings every minute",
     "hero.otherPlatforms": "Other platforms",
     "hero.winget": "Also available through Winget",
+    "hero.linuxInstall": "Or install with one command",
     "hero.tabsLabel": "Switch screens",
     "screens.title": "Screens and features",
     "screens.live.body":
@@ -445,6 +446,9 @@ export const ui = {
       "SHA-256 is a value used to check whether the file you downloaded is the same as the file that was published. If you are not comfortable using command-line tools, you do not need to force this step. First make sure you downloaded the installer from an official source.",
     "download.currentVersion": "Current version:",
     "download.button": "Download",
+    "download.installCommand": "Recommended: install with one command",
+    "download.installCommandOr": "Or download a package",
+    "download.copyCommand": "Copy command",
     "download.noDownloads": "No downloads available for {platform} yet.",
     "download.otherVersions": "Looking for other versions or platforms?",
     "download.githubLink": "View all releases on GitHub",
@@ -1050,6 +1054,7 @@ export const ui = {
       "CPU・GPU・メモリを1分ごとに保存するハードウェアモニター",
     "hero.otherPlatforms": "その他のOSはこちら",
     "hero.winget": "Wingetでも導入できます",
+    "hero.linuxInstall": "コマンド1行でも導入できます",
     "hero.tabsLabel": "画面を切り替える",
     "screens.title": "画面と機能",
     "screens.live.body":
@@ -1225,6 +1230,9 @@ export const ui = {
       "SHA-256は、ダウンロードしたファイルが配布時と同じか確認するための値です。コマンド操作に慣れていない場合は、この手順を無理に実行する必要はありません。まず公式配布元から入手していることを確認してください。",
     "download.currentVersion": "現在のバージョン:",
     "download.button": "ダウンロード",
+    "download.installCommand": "推奨：コマンド1行でインストール",
+    "download.installCommandOr": "またはパッケージをダウンロード",
+    "download.copyCommand": "コマンドをコピー",
     "download.noDownloads": "{platform}用のダウンロードはまだ利用できません。",
     "download.otherVersions":
       "他のバージョンやプラットフォームをお探しですか？",
