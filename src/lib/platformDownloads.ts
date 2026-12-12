@@ -5,6 +5,7 @@ import type {
   VersionInfo,
 } from "../types/platform";
 import { type CountedSource, countedDownloadPath } from "./downloadCounter";
+import { createLinuxInstallCommands } from "./linuxInstallCommands";
 
 const HARDVIZ_RELEASE_REPO = "shm11C3/HardwareVisualizer";
 
@@ -87,6 +88,9 @@ export function createPlatformDownloads(
     };
   };
 
+  const linuxInstallCommand =
+    createLinuxInstallCommands(release).installScript?.oneLiner;
+
   return [
     {
       platform: "Windows",
@@ -129,6 +133,7 @@ export function createPlatformDownloads(
         }),
       ],
       primary: false,
+      ...(linuxInstallCommand ? { installCommand: linuxInstallCommand } : {}),
     },
   ];
 }

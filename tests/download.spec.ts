@@ -369,3 +369,50 @@ test("JA verification page keeps localized route structure", async ({
     "page",
   );
 });
+
+for (const path of ["/", "/download/"]) {
+  test(`Linux card on ${path} leads with the install command`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const command = page.locator('#download [data-install-command="Linux"]');
+    await expect(command).toContainText(
+      "curl -fsSL https://hardviz.com/install.sh | sh",
+    );
+    await expect(page.locator("#download [data-install-command]")).toHaveCount(
+      1,
+    );
+  });
+}
+
+test("the Linux card copies its command without the Clipboard API", async ({
+  page,
+}) => {
+  // As in an insecure context: the copy falls back to execCommand.
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, "clipboard", {
+      get: () => undefined,
+    });
+  });
+  await page.goto("/download/");
+  const card = page.locator('#download [data-install-command="Linux"]');
+  await card.getByRole("button", { name: "Copy command" }).click();
+  await expect(card.getByRole("button", { name: "Copied" })).toBeVisible();
+});
+
+test("the Linux card reports a failed copy", async ({ page }) => {
+  // Neither the Clipboard API nor the execCommand fallback can copy.
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, "clipboard", {
+      get: () => undefined,
+    });
+    Document.prototype.execCommand = () => false;
+  });
+  await page.goto("/download/");
+  const card = page.locator('#download [data-install-command="Linux"]');
+  await card.getByRole("button", { name: "Copy command" }).click();
+  await expect(card.getByRole("button", { name: "Copy failed" })).toBeVisible();
+  await expect(
+    card.getByRole("button", { name: "Copy command" }),
+  ).toBeVisible();
+});

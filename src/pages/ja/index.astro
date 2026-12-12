@@ -21,6 +21,7 @@ import { githubAllReleasesUrl, githubLatestReleaseUrl } from "../../lib/github";
 import { getHomeReleaseNotesDetails } from "../../lib/homeReleaseNotes";
 import { addJapaneseLineBreaks } from "../../lib/japaneseLineBreaks";
 import { getLatestReleaseDetails } from "../../lib/latestRelease";
+import { createLinuxInstallCommands } from "../../lib/linuxInstallCommands";
 import { createPlatformDownloads } from "../../lib/platformDownloads";
 import { organizationRef, personRef } from "../../lib/structuredData";
 
@@ -69,6 +70,10 @@ const downloadTranslations = Object.fromEntries(
     releaseDate: t("download.releaseDate"),
     latestChanges: t("download.latestChanges"),
     latestChangesLink: t("download.latestChangesLink"),
+    installCommandOr: t("download.installCommandOr"),
+    copyCommand: t("download.copyCommand"),
+    copied: t("download.verify.copied"),
+    copyFailed: t("download.verify.copyFailed"),
   }).map(([key, value]) => [
     key,
     key === "noDownloads" ? value : addJapaneseLineBreaks(lang, value),
@@ -118,7 +123,11 @@ const softwareJsonLd = {
   <Header />
   <main id="main-content" class="pt-20">
     <ReleaseAnnouncement />
-    <Hero version={release.version} />
+    <Hero
+      version={release.version}
+      linuxInstallCommand={createLinuxInstallCommands(release).installScript
+        ?.oneLiner ?? null}
+    />
     <Screens />
     <PlatformMatrix />
     <Trust />

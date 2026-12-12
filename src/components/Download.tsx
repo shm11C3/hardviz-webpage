@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { type JSX, memo, useEffect, useState } from "react";
 import { FaApple, FaGithub, FaLinux, FaWindows } from "react-icons/fa";
+import { writeClipboard } from "../lib/clipboard";
 import { isDirectDownloadHref } from "../lib/downloadCounter";
 import type { LatestReleaseDetails } from "../lib/latestRelease";
 import { cn } from "../lib/utils";
@@ -38,6 +39,10 @@ interface DownloadTranslations extends Partial<DownloadChecksumTranslations> {
   releaseDate?: string;
   latestChanges?: string;
   latestChangesLink?: string;
+  installCommandOr?: string;
+  copyCommand?: string;
+  /** Shown on a copy button for a moment when copying fails. */
+  copyFailed?: string;
 }
 
 const getChecksumTranslations = (
@@ -91,7 +96,11 @@ const Download = ({
   const [detectedPlatform, setDetectedPlatform] = useState<
     PlatformDownload["platform"] | null
   >(null);
-  const [copiedArtifact, setCopiedArtifact] = useState<string | null>(null);
+  // The copy button that last finished copying, and whether it succeeded.
+  const [copyResult, setCopyResult] = useState<{
+    key: string;
+    copied: boolean;
+  } | null>(null);
   const checksumLabels = getChecksumTranslations(translations);
 
   useEffect(() => {
@@ -105,23 +114,42 @@ const Download = ({
     }
   }, []);
 
-  const copySha256 = async (artifactName: string, sha256: string) => {
-    if (!navigator.clipboard?.writeText) {
-      return;
-    }
-
+  /**
+   * Copies `text` and, for a moment, marks the button `key` as copied, or as
+   * failed when neither the Clipboard API nor the fallback could copy.
+   */
+  const copyText = async (key: string, text: string) => {
+    let copied = false;
     try {
-      await navigator.clipboard.writeText(sha256);
-      setCopiedArtifact(artifactName);
-      window.setTimeout(() => {
-        setCopiedArtifact((current) =>
-          current === artifactName ? null : current,
-        );
-      }, 1800);
+      copied = await writeClipboard(text);
     } catch {
-      setCopiedArtifact(null);
+      copied = false;
     }
+    const result = { key, copied };
+    setCopyResult(result);
+    window.setTimeout(() => {
+      setCopyResult((current) => (current === result ? null : current));
+    }, 1800);
   };
+
+  const isCopied = (key: string) =>
+    copyResult?.key === key && copyResult.copied;
+
+  /** The button's label: `idle`, or the result of its last copy. */
+  const copyButtonLabel = (key: string, idle: string | undefined) => {
+    if (copyResult?.key !== key) return idle;
+    return copyResult.copied
+      ? translations.copied
+      : (translations.copyFailed ?? idle);
+  };
+
+  const showInstallCommand = (platform: PlatformDownload) =>
+    Boolean(
+      platform.installCommand &&
+        translations.installCommandOr &&
+        translations.copyCommand &&
+        translations.copied,
+    );
 
   const downloads = initialDownloads.map((platform) => ({
     ...platform,
@@ -133,9 +161,7 @@ const Download = ({
   const displayedReleaseHref = releaseNotesHref ?? changelogHref;
 
   const copyLabel = (artifact: string) =>
-    copiedArtifact === artifact
-      ? checksumLabels?.copied
-      : checksumLabels?.copySha256;
+    copyButtonLabel(artifact, checksumLabels?.copySha256);
 
   const header = showHeader ? (
     <p className="mt-4 flex flex-wrap justify-center gap-2">
@@ -164,6 +190,48 @@ const Download = ({
               {platformToIcon[platform.platform]}
               {platform.platform}
             </h3>
+            {showInstallCommand(platform) && platform.installCommand ? (
+              <>
+                <div
+                  className="border-border bg-muted mt-4 rounded-xl border p-3"
+                  data-install-command={platform.platform}
+                >
+                  <div className="flex min-w-0 items-center gap-2">
+                    {/* One line; a narrow card scrolls it sideways. */}
+                    <code className="text-foreground min-w-0 flex-1 [scrollbar-width:thin] overflow-x-auto py-1 font-mono text-[0.8125rem] whitespace-nowrap">
+                      {platform.installCommand}
+                    </code>
+                    <button
+                      type="button"
+                      className="group/copy text-muted-foreground hover:text-foreground relative inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-md hover:bg-[var(--muted-hover)]"
+                      aria-label={copyButtonLabel(
+                        `command:${platform.platform}`,
+                        translations.copyCommand,
+                      )}
+                      title={copyButtonLabel(
+                        `command:${platform.platform}`,
+                        translations.copyCommand,
+                      )}
+                      onClick={() => {
+                        void copyText(
+                          `command:${platform.platform}`,
+                          platform.installCommand ?? "",
+                        );
+                      }}
+                    >
+                      {isCopied(`command:${platform.platform}`) ? (
+                        <Check className="h-4 w-4" aria-hidden="true" />
+                      ) : (
+                        <CopyIcon className="h-4 w-4" aria-hidden="true" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+                <p className="text-muted-foreground mt-4 text-xs">
+                  {translations.installCommandOr}
+                </p>
+              </>
+            ) : null}
             <div className="mt-2">
               {platform.versions.map((version) => (
                 <div
@@ -184,7 +252,9 @@ const Download = ({
                         href={version.url}
                         className={cn(
                           "btn btn-sm shrink-0",
-                          platform.primary ? "btn-primary" : "btn-outline",
+                          platform.primary && !showInstallCommand(platform)
+                            ? "btn-primary"
+                            : "btn-outline",
                         )}
                         {...(isDirectDownloadHref(version.url)
                           ? {
@@ -239,14 +309,13 @@ const Download = ({
                             onClick={(event) => {
                               event.preventDefault();
                               event.stopPropagation();
-                              void copySha256(
+                              void copyText(
                                 version.artifactName ?? version.type,
                                 version.sha256 ?? "",
                               );
                             }}
                           >
-                            {copiedArtifact ===
-                            (version.artifactName ?? version.type) ? (
+                            {isCopied(version.artifactName ?? version.type) ? (
                               <Check className="h-4 w-4" aria-hidden="true" />
                             ) : (
                               <CopyIcon
