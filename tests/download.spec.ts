@@ -384,3 +384,18 @@ for (const path of ["/", "/download/"]) {
     );
   });
 }
+
+test("the Linux card copies its command without the Clipboard API", async ({
+  page,
+}) => {
+  // As in an insecure context: the copy falls back to execCommand.
+  await page.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, "clipboard", {
+      get: () => undefined,
+    });
+  });
+  await page.goto("/download/");
+  const card = page.locator('#download [data-install-command="Linux"]');
+  await card.getByRole("button", { name: "Copy command" }).click();
+  await expect(card.getByRole("button", { name: "Copied" })).toBeVisible();
+});

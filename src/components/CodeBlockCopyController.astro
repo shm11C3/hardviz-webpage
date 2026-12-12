@@ -34,28 +34,9 @@ const tooltipClass =
 </template>
 
 <script>
+import { writeClipboard } from "../lib/clipboard";
+
 const resetTimers = new WeakMap<HTMLButtonElement, number>();
-
-async function writeClipboard(text: string): Promise<boolean> {
-  if (navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(text);
-    return true;
-  }
-
-  const textarea = document.createElement("textarea");
-  textarea.value = text;
-  textarea.setAttribute("readonly", "");
-  textarea.style.position = "fixed";
-  textarea.style.top = "-9999px";
-  document.body.append(textarea);
-  textarea.select();
-
-  try {
-    return document.execCommand("copy");
-  } finally {
-    textarea.remove();
-  }
-}
 
 function setCopiedState(button: HTMLButtonElement, copied: boolean) {
   const copyLabel = button.dataset.copyLabel ?? "Copy";

@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { type JSX, memo, useEffect, useState } from "react";
 import { FaApple, FaGithub, FaLinux, FaWindows } from "react-icons/fa";
+import { writeClipboard } from "../lib/clipboard";
 import { isDirectDownloadHref } from "../lib/downloadCounter";
 import type { LatestReleaseDetails } from "../lib/latestRelease";
 import { cn } from "../lib/utils";
@@ -109,12 +110,11 @@ const Download = ({
 
   /** Copies `text` and marks `key` as copied for a moment. */
   const copyText = async (key: string, text: string) => {
-    if (!navigator.clipboard?.writeText) {
-      return;
-    }
-
     try {
-      await navigator.clipboard.writeText(text);
+      if (!(await writeClipboard(text))) {
+        setCopiedArtifact(null);
+        return;
+      }
       setCopiedArtifact(key);
       window.setTimeout(() => {
         setCopiedArtifact((current) => (current === key ? null : current));
