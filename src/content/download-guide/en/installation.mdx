@@ -4,6 +4,9 @@ section: installation
 title: "Installation instructions"
 ---
 
+import ShellCommand from "../../../components/download-guide/ShellCommand.astro";
+import WhenPresent from "../../../components/download-guide/WhenPresent.astro";
+
 Install from the official channel for your operating system. If you are unsure about the source or file name, see [Installer verification](/verification/) before running the installer.
 
 ### Windows
@@ -33,23 +36,43 @@ winget install shm11C3.HardwareVisualizer
 
 ### Linux
 
-Download the package that matches your distribution. If the available package format does not fit your system, use the AppImage to run HardwareVisualizer without installing it.
+<WhenPresent value={props.linux.installScript}>
+
+#### Install with one command
+
+Run this command in a terminal. The script downloads the latest release for your distribution, checks it against the release's `SHA256SUMS.txt`, and installs it with `apt`, `dnf` or `zypper`. It asks for root only for that step. Other distributions, including Arch Linux, get the AppImage in `~/.local/bin`.
+
+<ShellCommand code={props.linux.installScript?.oneLiner} />
+
+To read the script before running it, download it first.
+
+<ShellCommand code={props.linux.installScript?.inspect} />
+
+To confirm that the release workflow of HardwareVisualizer built the script, you can also check its attestation with the GitHub CLI.
+
+<ShellCommand code={props.linux.installScript?.verify} />
+
+Then run the script you read.
+
+<ShellCommand code={props.linux.installScript?.run} />
+
+</WhenPresent>
+
+To install manually, use the commands for your distribution below. Each one downloads the package of the latest release into the current directory. If the available package format does not fit your system, use the AppImage to run HardwareVisualizer without installing it.
 
 #### Debian / Ubuntu
 
-1. Download `HardwareVisualizer_<version>_amd64.deb` from this page.
-2. Install it with `apt` or `dpkg`.
+1. Download the `.deb` package.
 
-```bash
-sudo apt install ./HardwareVisualizer_*.deb
-```
+<ShellCommand code={props.linux.deb.download} />
+
+2. Install it with `apt`.
+
+<ShellCommand code={`sudo apt install ./${props.linux.deb.file}`} />
 
 If you use `dpkg`, also resolve dependencies afterward.
 
-```bash
-sudo dpkg -i HardwareVisualizer_*.deb
-sudo apt-get install -f
-```
+<ShellCommand code={`sudo dpkg -i ./${props.linux.deb.file}\nsudo apt-get install -f`} />
 
 3. Launch from the application menu or terminal.
 
@@ -59,21 +82,23 @@ hardware-visualizer
 
 #### Fedora / RHEL-based distributions
 
-1. Download `HardwareVisualizer-<version>-<release>.x86_64.rpm` from this page.
+1. Download the `.rpm` package.
+
+<ShellCommand code={props.linux.rpm.download} />
+
 2. Install it with `dnf`.
 
-```bash
-sudo dnf install ./HardwareVisualizer-*.x86_64.rpm
-```
+<ShellCommand code={`sudo dnf install ./${props.linux.rpm.file}`} />
 
 #### openSUSE
 
-1. Download `HardwareVisualizer-<version>-<release>.x86_64.rpm` from this page.
+1. Download the `.rpm` package.
+
+<ShellCommand code={props.linux.rpm.download} />
+
 2. Install it with `zypper`.
 
-```bash
-sudo zypper install ./HardwareVisualizer-*.x86_64.rpm
-```
+<ShellCommand code={`sudo zypper install ./${props.linux.rpm.file}`} />
 
 #### Arch Linux / Manjaro
 
@@ -87,27 +112,21 @@ sudo pacman -S webkit2gtk gtk3 libayatana-appindicator
 
 #### Using the AppImage
 
-1. Download `HardwareVisualizer_x.x.x_amd64.AppImage` from this page.
+1. Download the AppImage.
+
+<ShellCommand code={props.linux.appImage.download} />
+
 2. Make it executable.
 
-```bash
-chmod +x ./HardwareVisualizer_*.AppImage
-```
+<ShellCommand code={`chmod +x ./${props.linux.appImage.file}`} />
 
 3. Run the AppImage.
 
-```bash
-./HardwareVisualizer_*.AppImage
-```
+<ShellCommand code={`./${props.linux.appImage.file}`} />
 
 To launch it from anywhere, place it somewhere such as `~/.local/bin`.
 
-```bash
-mkdir -p ~/.local/bin
-mv ./HardwareVisualizer_*.AppImage ~/.local/bin/hardware-visualizer
-chmod +x ~/.local/bin/hardware-visualizer
-hardware-visualizer
-```
+<ShellCommand code={`mkdir -p ~/.local/bin\nmv ./${props.linux.appImage.file} ~/.local/bin/hardware-visualizer\nchmod +x ~/.local/bin/hardware-visualizer\nhardware-visualizer`} />
 
 #### If the window is blank on some Arch Linux / Wayland environments
 
@@ -121,6 +140,4 @@ LD_PRELOAD=/usr/lib/libwayland-client.so ~/.local/bin/hardware-visualizer
 
 If you run the AppImage directly:
 
-```bash
-LD_PRELOAD=/usr/lib/libwayland-client.so ./HardwareVisualizer_*.AppImage
-```
+<ShellCommand code={`LD_PRELOAD=/usr/lib/libwayland-client.so ./${props.linux.appImage.file}`} />

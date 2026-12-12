@@ -1,0 +1,20 @@
+---
+import { Code } from "astro:components";
+
+/**
+ * A shell command block built from data inside a download guide MDX entry.
+ * It renders like a fenced code block, so the guide's copy controller gives
+ * it the same copy button.
+ *
+ * `code` may be missing: Astro renders a component's slot content even when
+ * the parent (such as `WhenPresent`) does not output it, so blocks for a
+ * release asset that is absent must render nothing instead of failing.
+ */
+interface Props {
+  code: string | null | undefined;
+}
+
+const { code } = Astro.props;
+---
+
+{code ? <Code code={code} lang="bash" /> : null}

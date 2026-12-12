@@ -112,6 +112,78 @@ test("download page warns when SHA-256 is unavailable", async ({ page }) => {
   );
 });
 
+test("Linux installation commands carry the latest release's files", async ({
+  page,
+}) => {
+  const { install_script, platforms } = mockReleaseData;
+  const deb = platforms.linuxDeb;
+  const rpm = platforms.linuxRPM;
+  const appImage = platforms.linuxAppImage;
+  if (!install_script || !deb || !rpm || !appImage) {
+    throw new Error("The mock release must ship install.sh and Linux assets");
+  }
+
+  for (const path of ["/download/", "/ja/download/"]) {
+    await page.goto(path);
+    const code = page.locator("#installation pre");
+
+    await expect(
+      code.filter({
+        hasText: "curl -fsSL https://hardviz.com/install.sh | sh",
+      }),
+    ).toHaveCount(1);
+    await expect(
+      code.filter({
+        hasText: `curl -fLO ${install_script.browser_download_url}`,
+      }),
+    ).toHaveCount(1);
+    // Reading the script runs nothing, and the attestation check comes before
+    // the command that runs it.
+    const scriptBlocks = await code.evaluateAll((blocks) =>
+      blocks.map((block) => block.textContent ?? ""),
+    );
+    const inspectAt = scriptBlocks.findIndex((text) =>
+      text.includes("less install.sh"),
+    );
+    const verifyAt = scriptBlocks.findIndex((text) =>
+      text.includes("gh attestation verify ./install.sh"),
+    );
+    const runAt = scriptBlocks.findIndex(
+      (text) => text.trim() === "sh install.sh",
+    );
+    expect(scriptBlocks[inspectAt]).not.toContain("sh install.sh");
+    expect(inspectAt).toBeGreaterThanOrEqual(0);
+    expect(verifyAt).toBeGreaterThan(inspectAt);
+    expect(runAt).toBeGreaterThan(verifyAt);
+    await expect(
+      code.filter({ hasText: `curl -fLO ${deb.browser_download_url}` }),
+    ).toHaveCount(1);
+    await expect(
+      code.filter({ hasText: `sudo apt install ./${deb.name}` }),
+    ).toHaveCount(1);
+    await expect(
+      code.filter({ hasText: `sudo dnf install ./${rpm.name}` }),
+    ).toHaveCount(1);
+    await expect(
+      code.filter({ hasText: `sudo zypper install ./${rpm.name}` }),
+    ).toHaveCount(1);
+    await expect(
+      code.filter({ hasText: `curl -fLO ${appImage.browser_download_url}` }),
+    ).toHaveCount(1);
+    await expect(
+      code.filter({ hasText: `chmod +x ./${appImage.name}` }),
+    ).toHaveCount(1);
+    // No Linux command relies on a placeholder or a glob for the file name.
+    await expect(page.locator("#installation")).not.toContainText("x.x.x");
+    await expect(code.filter({ hasText: "HardwareVisualizer_*" })).toHaveCount(
+      0,
+    );
+    await expect(code.filter({ hasText: "HardwareVisualizer-*" })).toHaveCount(
+      0,
+    );
+  }
+});
+
 test("JA download page keeps localized parallel navigation", async ({
   page,
 }) => {

@@ -17,13 +17,26 @@ export interface ReleasePlatformAsset {
   signature_url?: string;
 }
 
+/** The Linux install script attached to a release (`install.sh`). */
+export interface ReleaseInstallScript {
+  name: string;
+  browser_download_url: string;
+}
+
 export interface ReleaseData {
   version: string;
   published_at: string | null;
   platforms: {
     [K in Platform]?: ReleasePlatformAsset;
   };
+  /**
+   * Present only when the release ships `install.sh`. Optional so that a
+   * cache written before this field existed still parses.
+   */
+  install_script?: ReleaseInstallScript | null;
 }
+
+const INSTALL_SCRIPT_ASSET_NAME = "install.sh";
 
 const CACHE_DIR = join(process.cwd(), ".cache");
 const CACHE_FILE = join(CACHE_DIR, "github-release.json");
@@ -161,11 +174,40 @@ function parseRelease(data: GitHubRelease): ReleaseData {
     {},
   );
 
+  const installScript = (data.assets || []).find(
+    (asset) => asset.name === INSTALL_SCRIPT_ASSET_NAME,
+  );
+
   return {
     version: data.tag_name?.replace(/^v/, "") || data.name,
     published_at: data.published_at ?? null,
     platforms,
+    install_script: installScript
+      ? {
+          name: installScript.name,
+          browser_download_url: installScript.browser_download_url,
+        }
+      : null,
   };
+}
+
+/**
+ * Release data for a production build that reached neither GitHub nor the
+ * cache. It leaves out the mock's Linux assets and install.sh: the Linux
+ * installation guide builds commands from those, and commands for the mock's
+ * files would download an old release, or a file the next command does not
+ * name. Without them, the guide links to the latest release and uses file-name
+ * globs that match whatever the user downloads there.
+ */
+async function productionFallbackRelease(): Promise<ReleaseData> {
+  const mock = await fetchLatestReleaseMock();
+  const platforms = Object.fromEntries(
+    Object.entries(mock.platforms).filter(
+      ([platform]) => !platform.startsWith("linux"),
+    ),
+  ) as ReleaseData["platforms"];
+
+  return { ...mock, platforms, install_script: null };
 }
 
 export async function fetchLatestRelease(): Promise<ReleaseData> {
@@ -210,6 +252,6 @@ export async function fetchLatestRelease(): Promise<ReleaseData> {
     }
 
     console.warn("[fetchLatestRelease] No cache available, using mock data");
-    return fetchLatestReleaseMock();
+    return productionFallbackRelease();
   }
 }
