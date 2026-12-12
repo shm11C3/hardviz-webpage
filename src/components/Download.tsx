@@ -4,7 +4,7 @@ import {
   Copy as CopyIcon,
   ScrollText,
 } from "lucide-react";
-import { Fragment, type JSX, memo, useEffect, useState } from "react";
+import { type JSX, memo, useEffect, useState } from "react";
 import { FaApple, FaGithub, FaLinux, FaWindows } from "react-icons/fa";
 import { isDirectDownloadHref } from "../lib/downloadCounter";
 import type { LatestReleaseDetails } from "../lib/latestRelease";
@@ -179,16 +179,10 @@ const Download = ({
                   className="border-border bg-muted mt-4 rounded-xl border p-3"
                   data-install-command={platform.platform}
                 >
-                  <div className="flex min-w-0 items-start gap-2">
-                    <code className="text-foreground min-w-0 flex-1 font-mono text-[0.8125rem] break-words [word-break:normal]">
-                      {/* On a narrow card the URL wraps after a slash. */}
-                      {platform.installCommand.split(/(?<=\/)/).map((part) => (
-                        // The parts of this URL are all different.
-                        <Fragment key={part}>
-                          {part}
-                          <wbr />
-                        </Fragment>
-                      ))}
+                  <div className="flex min-w-0 items-center gap-2">
+                    {/* One line; a narrow card scrolls it sideways. */}
+                    <code className="text-foreground min-w-0 flex-1 [scrollbar-width:thin] overflow-x-auto py-1 font-mono text-[0.8125rem] whitespace-nowrap">
+                      {platform.installCommand}
                     </code>
                     <button
                       type="button"
