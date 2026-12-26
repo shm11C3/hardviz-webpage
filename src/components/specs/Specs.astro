@@ -34,6 +34,9 @@ const dashboardScreenshot = isJa
 const downloadHref = translatePath("/download");
 const verificationHref = translatePath("/verification");
 
+const compatibilityGuideUrl =
+  "https://github.com/shm11C3/HardwareVisualizer/blob/develop/docs/user/hardware-compatibility.md";
+
 const sourceLinks = [
   {
     label: t("specs.sources.readme"),
@@ -42,6 +45,10 @@ const sourceLinks = [
   {
     label: t("specs.sources.externalComponents"),
     href: "https://github.com/shm11C3/HardwareVisualizer/blob/develop/docs/user/external-components.md",
+  },
+  {
+    label: t("specs.sources.hardwareCompatibility"),
+    href: compatibilityGuideUrl,
   },
   {
     label: t("specs.sources.verification"),
@@ -740,6 +747,23 @@ const iconClasses = {
         >
           {t("specs.signals.description")}
         </p>
+        <p
+          class:list={[
+            "text-foreground mt-3 max-w-3xl leading-7",
+            isJa && "budoux-ja",
+          ]}
+        >
+          {t("specs.signals.report.description")}
+        </p>
+        <a
+          href={compatibilityGuideUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-foreground mt-2 inline-flex items-center gap-1 py-1 text-sm font-medium underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-500"
+        >
+          {t("specs.signals.report.link")}
+          <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+        </a>
         <div
           class="mt-8 grid gap-3 md:hidden"
           data-testid="signals-table-mobile"

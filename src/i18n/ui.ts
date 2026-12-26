@@ -665,6 +665,7 @@ export const ui = {
       "HardwareVisualizer System Specifications showing CPU, GPU, memory, and storage details",
     "specs.sources.readme": "GitHub README",
     "specs.sources.externalComponents": "Optional components",
+    "specs.sources.hardwareCompatibility": "Coverage by hardware model",
     "specs.sources.devStory": "Development story",
     "specs.sources.verification": "Verification guide",
     "specs.signal.gpu.label": "GPU",
@@ -748,6 +749,9 @@ export const ui = {
       "Hardware history is kept for 365 days by default on new installs. Insights and Cooling Insight chart up to 1 year, and process history up to 30 days. Storage Health records are kept for 3 years by default and charted on the Storage tab.",
     "specs.signals.description":
       "The matrix separates the readings available everywhere from best-effort sensor paths, and marks what is not available on each operating system.",
+    "specs.signals.report.description":
+      "Coverage also depends on the CPU and motherboard. The hardware compatibility guide lists the supported models and explains how to share a report from the app, whether your sensors work or not.",
+    "specs.signals.report.link": "Hardware compatibility guide",
     "specs.matrix.gpu.windows":
       "NVIDIA and AMD report usage and temperature. Other GPUs report usage through Windows performance counters (PDH).",
     "specs.matrix.gpu.macos": "GPU usage is available. GPU temperature is not.",
@@ -1448,6 +1452,7 @@ export const ui = {
       "CPU、GPU、メモリ、ストレージの情報を表示するHardwareVisualizerのシステム仕様画面",
     "specs.sources.readme": "README（GitHub）",
     "specs.sources.externalComponents": "追加コンポーネント",
+    "specs.sources.hardwareCompatibility": "機種ごとの対応状況（英語）",
     "specs.sources.devStory": "開発ストーリー",
     "specs.sources.verification": "検証ガイド",
     "specs.signal.gpu.label": "GPU",
@@ -1531,6 +1536,9 @@ export const ui = {
       "ハードウェアの履歴は、新規インストールでは標準で365日保存されます。インサイトとCooling Insightでは最長1年、プロセスの履歴は最長30日の期間を表示できます。ストレージヘルスの記録は標準で3年間保存し、ストレージタブで推移を表示します。",
     "specs.signals.description":
       "どのOSでも使える項目と、ベストエフォートのセンサー経路を分け、OSごとに取得できない項目も示しています。",
+    "specs.signals.report.description":
+      "取得できる値は、CPUやマザーボードの機種によっても変わります。対応機種と、アプリから動作状況を報告する方法は、ハードウェア互換性ガイドにまとめています。すべて動作している場合の報告も役立ちます。",
+    "specs.signals.report.link": "ハードウェア互換性ガイド（英語）",
     "specs.matrix.gpu.windows":
       "NVIDIAとAMDは使用率と温度を取得できます。その他のGPUは、Windowsのパフォーマンスカウンター（PDH）で使用率を取得します。",
     "specs.matrix.gpu.macos":
