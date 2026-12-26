@@ -201,3 +201,20 @@ test("specs page supports dark mode surfaces", async ({ page }) => {
   expect(darkGround).not.toBe(lightGround);
   expect(darkFrame).not.toBe(lightFrame);
 });
+
+for (const { path, link } of [
+  { path: "/specs/", link: "Hardware compatibility guide" },
+  { path: "/ja/specs/", link: "ハードウェア互換性ガイド（英語）" },
+]) {
+  test(`${path} links to the hardware compatibility guide`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await expect(
+      page.locator("#signals").getByRole("link", { name: link }),
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/shm11C3/HardwareVisualizer/blob/develop/docs/user/hardware-compatibility.md",
+    );
+  });
+}
