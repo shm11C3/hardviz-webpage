@@ -40,7 +40,7 @@ winget install shm11C3.HardwareVisualizer
 
 #### コマンド1つでインストールする
 
-ターミナルで次のコマンドを実行します。スクリプトはお使いのディストリビューション向けの最新リリースをダウンロードし、リリースの `SHA256SUMS.txt` と照合してから、`apt`、`dnf` または `zypper` でインストールします。root権限を求めるのはこのインストールの手順だけです。Arch Linuxを含むそれ以外のディストリビューションでは、AppImageを `~/.local/bin` に配置します。
+ターミナルで次のコマンドを実行します。スクリプトはお使いのディストリビューション向けの最新リリースをダウンロードし、リリースの `SHA256SUMS.txt` と照合してから、`apt`、`dnf`、`zypper`、Arch LinuxとManjaroでは `makepkg` でインストールします。root権限を求めるのはこのインストールの手順だけです。それ以外のディストリビューションでは、AppImageを `~/.local/bin` に配置します。
 
 <ShellCommand code={props.linux.installScript?.oneLiner} />
 
@@ -102,13 +102,27 @@ hardware-visualizer
 
 #### Arch Linux / Manjaro
 
-公式のArch向けパッケージは現在提供していません。AppImageを使用してください。
+v1.14.0以降のリリースには `PKGBUILD` が含まれます。空のフォルダーで、一般ユーザーとして次のコマンドを実行してください。
 
-AppImageを実行する前に、WebKitGTKなど実行に必要なライブラリが入っていることを確認します。
+1. パッケージのビルドに使うツールをまとめた `base-devel` グループをインストールします。
 
 ```bash
-sudo pacman -S webkit2gtk gtk3 libayatana-appindicator
+sudo pacman -S --needed base-devel
 ```
+
+2. `PKGBUILD` をダウンロードします。
+
+<ShellCommand code={props.linux.pkgbuild.download} />
+
+3. パッケージをビルドしてインストールします。`makepkg` に `sudo` は付けないでください。
+
+```bash
+makepkg -si
+```
+
+この方法で導入したアプリは自動では更新されません。更新するときは、インストールスクリプトをもう一度実行するか、新しい `PKGBUILD` でこの手順を繰り返してください。
+
+以前にAppImageを使っていた場合は、パッケージの導入後に `~/.local/bin/hardware-visualizer` を削除できます。
 
 #### AppImageを使う
 

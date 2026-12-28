@@ -5,15 +5,15 @@ title: "How HardwareVisualizer compares with other hardware monitors"
 metaTitle: "HWiNFO vs HWMonitor vs HardwareVisualizer: Hardware Monitor Comparison"
 metaDescription: "HWiNFO, HWMonitor, HardwareVisualizer, LibreHardwareMonitor, MSI Afterburner, and Windows Task Manager side by side, with sources: platforms, licence, sensors, history, logging, overlay, and fan control."
 lead: "What each tool states about itself, side by side. Every cell about another tool comes from that tool's own website, documentation, or repository, and several of them do things HardwareVisualizer does not."
-basedOn: "1.13.0"
-updated: 2026-12-06
+basedOn: "1.14.0"
+updated: 2026-12-28
 ---
 
 ## How to read this table
 
 - Statements about other tools were taken from their official pages on 11 and 12 November 2026. The sources are listed [below](#sources).
 - A dash (—) means the official sources we read do not say. It does not mean the tool lacks the feature.
-- The HardwareVisualizer column describes v1.13.0.
+- The HardwareVisualizer column describes v1.14.0.
 
 ## Comparison
 
@@ -28,7 +28,7 @@ updated: 2026-12-06
 | GPU temperature | Windows and Linux (NVIDIA, AMD) | Yes, with a dedicated GPU card | Yes | Yes | Yes | Yes |
 | Motherboard fan speeds | Windows, on supported Super I/O chips; Linux, on selected boards | — | Yes | Yes | Yes | — |
 | Voltages | Motherboard: no. On Linux, Corsair HXi and RMi power supplies report theirs | — | Yes | Yes | Yes | — |
-| Charts of past days and months inside the app | Yes: up to 1 year in Insights (30 days for processes) and Cooling Insight, plus drive health and volume capacity history | — | — | — | — | — |
+| Charts of past days and months inside the app | Yes: up to 1 year in Insights (30 days for processes) and Cooling Insight, plus GPU clock, drive health, and volume capacity history | — | — | — | — | — |
 | Logging to a file | No | — | CSV; JSON and YAML in HWiNFO 64/ARM64 | CSV | CSV | — |
 | In-game overlay | No | — | Its own on-screen display; in games through RTSS | — | — | Yes, through RivaTuner Statistics Server |
 | Fan control or overclocking | No | — | The changelog refers to a fan control feature | — | Fan control on specific motherboards | GPU overclocking and custom fan curves |
@@ -47,8 +47,8 @@ updated: 2026-12-06
 
 ## What HardwareVisualizer is built around
 
-- **History you can read inside the app.** Recording is on by default. Insights charts periods from 10 minutes to 1 year (30 days for processes), Cooling Insight from 24 hours to 1 year, and history is kept for 365 days by default.
-- **Temperature compared at the same load.** [Cooling Insight](/cooling-insight/) compares CPU temperature with your PC's own baseline within each CPU-load band, and can take room temperature into account.
+- **History you can read inside the app.** Recording is on by default. Insights charts periods from 10 minutes to 1 year (30 days for processes), Cooling Insight from 24 hours to 1 year, and history is kept for 365 days by default. The Activity tab shows when each app kept the CPU or GPU busy, with the PC's temperature and power at the time.
+- **Temperature compared at the same load.** [Cooling Insight](/cooling-insight/) compares CPU temperature with your PC's own baseline within each CPU-load band, and can take room temperature into account. After you record a hardware change, it compares the days before and after it.
 - **One application on three operating systems.** Windows, macOS, and Linux, with [different sensor coverage on each](/#platforms).
 - **Open source, with signed Windows and macOS builds.** See [Security and data](/security/).
 

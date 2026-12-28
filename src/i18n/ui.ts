@@ -119,6 +119,84 @@ export const ui = {
     "release.related.github": "Release on GitHub",
     "release.related.features": "All features",
     "release.related.specs": "System requirements",
+    "release.v1_14_0.status": "HardwareVisualizer v1.14.0",
+    "release.v1_14_0.announcement":
+      "HardwareVisualizer v1.14.0 adds an activity history for each app",
+    "release.v1_14_0.meta.title":
+      "CPU and GPU Activity History by App | HardwareVisualizer",
+    "release.v1_14_0.meta.description":
+      "See which app kept the CPU or GPU busy, when, and how hot the PC got. How to use the Activity tab added to HardwareVisualizer's Insights in v1.14.0.",
+    "release.v1_14_0.hero.title": "CPU and GPU activity history by app",
+    "release.v1_14_0.hero.body":
+      "Your PC ran hot last night. Which app was putting load on it? The Activity tab, new in Insights in v1.14.0, lets you look back at the apps that kept the CPU or GPU busy, and when.",
+    "release.v1_14_0.history.title": "Timeline of the day",
+    "release.v1_14_0.history.body":
+      "Open Activity in Insights to see, day by day, the apps that put load on the CPU or GPU. Times when you were away from the PC are included, as long as HardwareVisualizer was recording.",
+    "release.v1_14_0.history.example":
+      "In the screen below, Cities2.exe (Cities: Skylines II) used the GPU from 3:23 to 3:52, and Cinebench.exe, rustc.exe, and cl.exe overlapped with it. The PC's CPU usage is close to 100% at that time. Cinebench.exe ran again from 4:30, this time mainly on the GPU.",
+    "release.v1_14_0.history.alt":
+      "The Activity tab in Insights: a timeline of December 29 with the PC's CPU and GPU usage and a bar for each of cl.exe, Cinebench.exe, rustc.exe, and Cities2.exe, and cards for cl.exe and Cinebench.exe below it",
+    "release.v1_14_0.history.caption":
+      "The History view in v1.14.0 on Windows. The date follows the language of the system, Japanese in this case.",
+    "release.v1_14_0.history.usage.title": "PC usage",
+    "release.v1_14_0.history.usage.body":
+      "The two graphs at the top show the CPU and GPU usage of the whole PC.",
+    "release.v1_14_0.history.bar.title": "App bars",
+    "release.v1_14_0.history.bar.body":
+      "Each bar covers the time when that app kept the CPU or GPU busy.",
+    "release.v1_14_0.history.color.title": "Bar colors",
+    "release.v1_14_0.history.color.body":
+      "Teal means the app mainly used the CPU, and yellow means it mainly used the GPU.",
+    "release.v1_14_0.card.title": "Usage and temperature of each activity",
+    "release.v1_14_0.card.body":
+      "Below the timeline there is a card for each activity. It shows the app's average and maximum CPU and GPU usage, along with the highest temperature and power of the PC during that time.",
+    "release.v1_14_0.card.overlap":
+      "If another app was putting load on the PC at the same time, the card names it. Temperature and power are readings of the whole PC, so they are not always the result of one app.",
+    "release.v1_14_0.card.alt":
+      "Card for game.exe, 8:04 PM to 10:11 PM: average GPU usage 84.1%, maximum GPU temperature 75.8 °C, active at the same time as recorder.exe",
+    "release.v1_14_0.card.caption": "A card in the History view (sample data).",
+    "release.v1_14_0.graphs.title": "Graphs for the same time",
+    "release.v1_14_0.graphs.body":
+      "See graphs for this time on a card opens the same period in Snapshot. If the activity is shorter than 5 minutes, the 5 minutes before and after it are included. Choose a reading such as usage, temperature, or power under Data Type to see when it rose and when it fell. The processes recorded in that period are listed below the graph.",
+    "release.v1_14_0.graphs.example":
+      "This example shows the GPU temperature while Cities2.exe was in use. It rose from about 42 °C soon after the start, then stayed between about 48 and 61 °C.",
+    "release.v1_14_0.graphs.alt":
+      "GPU temperature graph from 3:23 to 3:52 in Snapshot, with NVIDIA GeForce RTX 5080 Temperature selected as the data type, rising from about 42 °C and staying between about 48 and 61 °C",
+    "release.v1_14_0.graphs.caption": "Snapshot with GPU temperature selected.",
+    "release.v1_14_0.compare.title": "Comparison by app",
+    "release.v1_14_0.compare.body":
+      "To find out which app tends to come with high temperatures, switch to Compare apps. It sums up the selected range in one row per app, with the total time under load and the average and maximum usage.",
+    "release.v1_14_0.compare.example":
+      "The columns on the right show a PC reading of your choice, such as CPU temperature or GPU power. Select a column header to sort by it. Sorted by maximum CPU temperature, this example has Cities2.exe and Cinebench.exe at the top with 87.0 °C.",
+    "release.v1_14_0.compare.alt":
+      "Compare apps table sorted by maximum CPU temperature: Cities2.exe 87.0 °C, Cinebench.exe 87.0 °C, rustc.exe 85.0 °C, cl.exe 85.0 °C, FlightSimulator2024.exe 83.0 °C",
+    "release.v1_14_0.compare.caption":
+      "The top five rows of Compare apps over 7 days.",
+    "release.v1_14_0.conditions.title": "What is listed",
+    "release.v1_14_0.conditions.body":
+      "An app is listed when it reaches the CPU or the GPU usage in the table for the time shown. The CPU limit depends on the number of CPU threads, and is about one thread's worth for 5 minutes in total.",
+    "release.v1_14_0.conditions.records":
+      "Activity is built from the history that HardwareVisualizer records while it is running, for the last 1, 7, 14, or 30 days. Process history from before the update to v1.14.0 is included too.",
+    "release.v1_14_0.conditions.database":
+      "The DuckDB database is required. If your history is still in the earlier SQLite database, convert it under Settings → Insights first.",
+    "release.v1_14_0.conditions.guide": "Activity in the setup guide",
+    "release.v1_14_0.conditions.table.caption": "App usage needed to be listed",
+    "release.v1_14_0.conditions.table.target": "Used",
+    "release.v1_14_0.conditions.table.total": "5 minutes in total",
+    "release.v1_14_0.conditions.table.heavy": "1 minute",
+    "release.v1_14_0.conditions.table.cpu": "CPU ({threads} threads)",
+    "release.v1_14_0.conditions.table.atLeast": "{percent}% or more",
+    "release.v1_14_0.conditions.detail.title":
+      "How activity and usage are counted",
+    "release.v1_14_0.conditions.detail.activity":
+      "Pauses of up to 5 minutes count as the same activity. It is not a record of when an app was started or closed.",
+    "release.v1_14_0.conditions.detail.usage":
+      "Processes with the same name are added together. Only the processes that used the most in each minute are recorded, so real usage can be higher than shown. GPU usage adds up all GPUs and engines, so it can exceed 100%.",
+    "release.v1_14_0.conditions.detail.icons":
+      "App icons appear only on Windows, for activity recorded from v1.14.0.",
+    "release.v1_14_0.final.title": "HardwareVisualizer v1.14.0",
+    "release.v1_14_0.final.body":
+      "Available for Windows, macOS, and Linux. The release notes list the other changes, such as GPU clocks, and what to check before you update.",
     "release.v1_12_0.status": "HardwareVisualizer v1.12.0",
     "release.v1_12_0.announcement":
       "HardwareVisualizer v1.12.0: Windows sensor service, 1-year Insights and more sensors",
@@ -274,7 +352,7 @@ export const ui = {
     "screens.live.body":
       "CPU, memory, and GPU gauges sit beside graphs of the last 60 seconds.",
     "screens.live.row1.term": "Panels",
-    "screens.live.row1.value": "6 kinds; hide and reorder them",
+    "screens.live.row1.value": "8 kinds; hide and reorder them",
     "screens.live.row2.term": "Views",
     "screens.live.row2.value": "Panels, Compact, Monitor",
     "screens.live.row3.term": "Tray",
@@ -283,7 +361,7 @@ export const ui = {
     "screens.live.row4.term": "Appearance",
     "screens.live.row4.value": "Theme, graph colors, wallpaper, °C/°F",
     "screens.record.body":
-      "Shows recorded usage and temperatures over periods from 10 minutes to 1 year, and process history over up to 30 days. Readings are taken every second, and the average, maximum, and minimum of each minute are saved to a database on your PC.",
+      "Shows recorded usage, temperatures, and GPU clocks over periods from 10 minutes to 1 year, and process history over up to 30 days. The Activity tab lists the times when an app kept the CPU or GPU busy. Readings are taken every second, and the average, maximum, and minimum of each minute are saved to a database on your PC.",
     "screens.record.note":
       "Recording runs while the app is running. To keep it going after you close the window, set the app to stay in the tray in Settings.",
     "screens.notice.body":
@@ -291,7 +369,7 @@ export const ui = {
     "screens.notice.bands.term": "Load bands",
     "screens.notice.bands.value": "Idle, Low, Mid, High",
     "scale.live.caption":
-      "The Performance screen shows the current state of the CPU, memory, and GPU with per-core usage, running processes, motherboard sensors and fans, power draw, and network link speed. Which readings appear depends on the OS and hardware.",
+      "The Performance screen shows the current state of the CPU, memory, and GPU with per-core usage, GPU clocks, running processes, motherboard sensors and fans, power draw, and network link speed. Which readings appear depends on the OS and hardware.",
     "scale.record.caption":
       "The Insights screen. It charts recorded usage and temperatures over periods from 10 minutes to 1 year.",
     "scale.notice.caption":
@@ -329,6 +407,10 @@ export const ui = {
     "matrix.row3.windows": "NVIDIA, AMD",
     "matrix.row3.macos": "—",
     "matrix.row3.linux": "AMD, NVIDIA ¹",
+    "matrix.row14.feature": "GPU core and memory clocks",
+    "matrix.row14.windows": "NVIDIA, AMD",
+    "matrix.row14.macos": "—",
+    "matrix.row14.linux": "AMD, NVIDIA ¹",
     "matrix.row4.feature": "CPU temperature",
     "matrix.row4.windows": "PawnIO ² or ACPI thermal zones",
     "matrix.row4.macos": "—",
@@ -346,7 +428,7 @@ export const ui = {
     "matrix.row7.macos": "—",
     "matrix.row7.linux": "Selected configurations ⁵",
     "matrix.row8.feature": "USB coolers and power supplies",
-    "matrix.row8.windows": "—",
+    "matrix.row8.windows": "NZXT Kraken 2023 Elite ⁶",
     "matrix.row8.macos": "—",
     "matrix.row8.linux": "NZXT Kraken X42–X72, Corsair HXi/RMi ⁵",
     "matrix.row9.feature": "Storage Health (SMART)",
@@ -370,14 +452,17 @@ export const ui = {
     "matrix.row13.macos": "Menu bar",
     "matrix.row13.linux": "Tray title",
     "matrix.note1":
-      "NVIDIA readings on Linux require the NVIDIA driver and its NVML library, and depend on the GPU. Intel GPU usage requires intel_gpu_top.",
+      "NVIDIA readings on Linux require the NVIDIA driver and its NVML library, and depend on the GPU. Intel GPU usage requires intel_gpu_top, which usually needs root access that the app does not request.",
     "matrix.note2":
       "Requires PawnIO and the Windows sensor service, which the MSI installs under Program Files. Nuvoton NCT6799D is verified on one configuration. Other Nuvoton chips and selected ITE, Fintek, and Winbond chips are experimental.",
-    "matrix.note3": "Requires smartmontools.",
+    "matrix.note3":
+      "Requires smartmontools. On Linux, smartctl usually needs root access, which the app does not request.",
     "matrix.note4":
       "Requires CPU temperature. Power, fan, and room-temperature lanes appear when those sensors are available.",
     "matrix.note5":
       "Experimental on selected models, with the matching hwmon driver already bound.",
+    "matrix.note6":
+      "Experimental. Readings appear only while another program, such as NZXT CAM, is polling the cooler.",
     "matrix.linkSpecs": "Full compatibility notes",
     "matrix.linkGuide": "Setup guide",
     "matrix.linkCompare": "Compare with other monitors",
@@ -574,13 +659,13 @@ export const ui = {
     "specs.matrix.storage.windows":
       "Native and fallback paths can expose SMART or NVMe health fields when available. The Storage tab in Insights charts each drive's daily records, and each volume's used space on DuckDB databases.",
     "specs.matrix.process.windows":
-      "The live process table shows CPU, memory, and GPU usage where available. Process history in Insights covers up to 30 days of CPU and memory usage, and of GPU usage on DuckDB databases.",
+      "The live process table shows CPU, memory, and GPU usage where available. Process history in Insights covers up to 30 days of CPU and memory usage, and of GPU usage on DuckDB databases. On DuckDB databases, the Activity tab lists the times when an app kept the CPU or GPU busy.",
     "specs.matrix.process.macos":
-      "The live process table shows CPU, memory, and GPU usage where available. Process history in Insights covers up to 30 days of CPU and memory usage, and of GPU usage on DuckDB databases.",
+      "The live process table shows CPU, memory, and GPU usage where available. Process history in Insights covers up to 30 days of CPU and memory usage, and of GPU usage on DuckDB databases. On DuckDB databases, the Activity tab lists the times when an app kept the CPU or GPU busy.",
     "specs.matrix.process.linux":
-      "The live process table shows CPU, memory, and GPU usage where available. Process history in Insights covers up to 30 days of CPU and memory usage, and of GPU usage on DuckDB databases.",
+      "The live process table shows CPU, memory, and GPU usage where available. Process history in Insights covers up to 30 days of CPU and memory usage, and of GPU usage on DuckDB databases. On DuckDB databases, the Activity tab lists the times when an app kept the CPU or GPU busy.",
     "specs.matrix.fan.windows":
-      "Fan-speed reads are implemented for supported Super I/O sensors through PawnIO and the Windows sensor service. Coverage varies by motherboard, and this read-only path does not support fan control.",
+      "Fan-speed reads are implemented for supported Super I/O sensors through PawnIO and the Windows sensor service. Coverage varies by motherboard, and this read-only path does not support fan control. The NZXT Kraken 2023 Elite is experimental and reports values only while another program, such as NZXT CAM, is polling it.",
     "specs.matrix.language.windows":
       "English, Japanese, and Russian are supported in the app.",
     "specs.matrix.language.macos":
@@ -682,7 +767,8 @@ export const ui = {
     "specs.compat.windows.coverage": "Windows 10/11, x64",
     "specs.compat.windows.notes":
       "MSI and setup installers are available, and Winget is an official Windows installation path where available.",
-    "specs.compat.linux.coverage": "Debian/Ubuntu, RPM-based distros, AppImage",
+    "specs.compat.linux.coverage":
+      "Debian/Ubuntu, RPM-based distros, Arch Linux, AppImage",
     "specs.compat.linux.notes":
       "Some device files and sensors may require elevated privileges. Desktop-environment limitations can apply.",
     "specs.compat.macos.appleSilicon.name": "macOS (Apple Silicon)",
@@ -698,9 +784,10 @@ export const ui = {
       "Storage summary, Storage Health records and their history, Live Storage Health, volume capacity history",
     "specs.compat.network.coverage":
       "Interface, IP, subnet, gateway, and link speed",
-    "specs.compat.process.coverage": "Live processes and process history",
+    "specs.compat.process.coverage":
+      "Live processes, process history, and activity history",
     "specs.compat.fan.coverage":
-      "Supported Super I/O sensors on Windows, and selected boards, USB coolers, and power supplies on Linux",
+      "Supported Super I/O sensors and one USB cooler on Windows, and selected boards, USB coolers, and power supplies on Linux",
     "specs.compat.language.coverage": "English, Japanese, Russian",
     "specs.cta.download": "Go to downloads",
     "specs.cta.verify": "Open verification guide",
@@ -720,7 +807,7 @@ export const ui = {
       "Yes, HardwareVisualizer is completely free and open-source under the GNU General Public License v3.0 or later (GPL-3.0-or-later). Versions released before the relicense remain available under the MIT license. Download it only from hardviz.com, GitHub Releases, or Winget on Windows where available; third-party mirrors, file-sharing links, YouTube description links, and password-protected archives are not official.",
     "faq.q3": "Which operating systems are supported?",
     "faq.a3":
-      "HardwareVisualizer supports Windows 10, Windows 11, macOS (Apple Silicon officially supported, Intel experimental), and major Linux distributions (Debian/Ubuntu, RPM-based distros, AppImage).",
+      "HardwareVisualizer supports Windows 10, Windows 11, macOS (Apple Silicon officially supported, Intel experimental), and major Linux distributions (Debian/Ubuntu, RPM-based distros, Arch Linux, AppImage).",
     "faq.q4": "How is it different from Task Manager or HWiNFO?",
     "faq.q5": "Can I monitor hardware while gaming?",
     "faq.q6": "Which GPUs are supported?",
@@ -737,26 +824,27 @@ export const ui = {
     "faq.a4":
       "HardwareVisualizer records readings every minute and charts them inside the app: up to 1 year in Insights (30 days for processes) and Cooling Insight, with history kept for 365 days by default. On Windows, Cooling Insight compares CPU temperature with its own baseline at a similar load. HWiNFO reads more kinds of sensors, such as voltages, and offers an on-screen display. The comparison page lists the differences with sources.",
     "faq.a5":
-      "Yes. Recording continues in the background, and with Close to tray the app stays in the system tray after you close its window. Afterwards, Insights shows how CPU and GPU usage and temperatures changed and which processes were active. There is no in-game overlay.",
+      "Yes. Recording continues in the background, and with Close to tray the app stays in the system tray after you close its window. Afterwards, the Activity tab in Insights shows when the game kept the CPU or GPU busy and how hot the PC got, and the other tabs chart usage and temperatures. There is no in-game overlay.",
     "faq.a6":
-      "On Windows, NVIDIA and AMD GPUs report usage and temperature, and other GPUs report usage. On Linux, AMD GPUs report usage and temperature, Intel GPUs report usage with intel_gpu_top, and NVIDIA GPUs report usage, temperature, and VRAM usage through the driver's NVML library, depending on the GPU. On macOS, GPU usage is available and GPU temperature is not.",
+      "On Windows, NVIDIA and AMD GPUs report usage, temperature, and clocks, and other GPUs report usage. On Linux, AMD GPUs report usage, temperature, and clocks, and NVIDIA GPUs report usage, temperature, VRAM usage, and clocks through the driver's NVML library, depending on the GPU. Intel GPUs on Linux report usage with intel_gpu_top, which usually needs root access that the app does not request. On macOS, GPU usage is available, and GPU temperature and clocks are not.",
     "seo.home.description":
       "Free, open-source hardware monitor for Windows, macOS, and Linux. See CPU, GPU, and temperatures live, keep a year of history on your PC, and compare how cooling changes over months.",
     "seo.home.feature4": "No account, and no usage data sent without consent",
     "footer.description":
       "A free, open-source hardware monitor that shows CPU, GPU, and memory readings and records them on your PC every minute.",
     "specs.overview.history.value":
-      "Hardware history is kept for 365 days by default on new installs. Insights and Cooling Insight chart up to 1 year, and process history up to 30 days. Storage Health records are kept for 3 years by default and charted on the Storage tab.",
+      "Hardware history is kept for 365 days by default on new installs. Insights and Cooling Insight chart up to 1 year, and process and activity history up to 30 days. Storage Health records are kept for 3 years by default and charted on the Storage tab.",
     "specs.signals.description":
       "The matrix separates the readings available everywhere from best-effort sensor paths, and marks what is not available on each operating system.",
     "specs.signals.report.description":
       "Coverage also depends on the CPU and motherboard. The hardware compatibility guide lists the supported models and explains how to share a report from the app, whether your sensors work or not.",
     "specs.signals.report.link": "Hardware compatibility guide",
     "specs.matrix.gpu.windows":
-      "NVIDIA and AMD report usage and temperature. Other GPUs report usage through Windows performance counters (PDH).",
-    "specs.matrix.gpu.macos": "GPU usage is available. GPU temperature is not.",
+      "NVIDIA and AMD report usage, temperature, and core and memory clocks. Other GPUs report usage through Windows performance counters (PDH).",
+    "specs.matrix.gpu.macos":
+      "GPU usage is available. GPU temperature and clocks are not.",
     "specs.matrix.gpu.linux":
-      "AMD reports usage and temperature. Intel reports usage with intel_gpu_top. NVIDIA reports usage, temperature, and VRAM usage through the driver's NVML library, depending on the GPU.",
+      "AMD reports usage, temperature, and clocks. Intel reports usage with intel_gpu_top, which usually needs root access that the app does not request. NVIDIA reports usage, temperature, VRAM usage, and clocks through the driver's NVML library, depending on the GPU.",
     "specs.matrix.cpuTemperature.macos":
       "CPU temperature is not available on macOS.",
     "specs.matrix.cpuTemperature.linux":
@@ -764,7 +852,7 @@ export const ui = {
     "specs.matrix.storage.macos":
       "Storage Health is collected through smartctl, which requires smartmontools. The Storage tab in Insights charts each drive's daily records, and each volume's used space on DuckDB databases.",
     "specs.matrix.storage.linux":
-      "Storage Health is collected through smartctl, which requires smartmontools and usually root access. The Storage tab in Insights charts each drive's daily records, and each volume's used space on DuckDB databases.",
+      "Storage Health is collected through smartctl, which requires smartmontools and usually root access. The app does not request root access, so the data is usually unavailable. The Storage tab in Insights charts each drive's daily records, and each volume's used space on DuckDB databases.",
     "specs.matrix.network.windows":
       "Interface, IP, subnet, and gateway details are available, and link speed where the OS reports it. Network traffic is not measured.",
     "specs.matrix.network.macos":
@@ -775,7 +863,7 @@ export const ui = {
     "specs.matrix.fan.linux":
       "Experimental on selected MSI, ASRock, and ASUS boards, with the hwmon driver already bound. NZXT Kraken X42–X72 coolers and Corsair HXi and RMi power supplies appear in the Cooling and power devices panel.",
     "specs.compat.gpu.coverage":
-      "Usage on all three; temperature for NVIDIA and AMD on Windows and Linux",
+      "Usage on all three; temperature and clocks for NVIDIA and AMD on Windows and Linux",
     "specs.compat.status.unavailable": "Not available",
     "about.heading": "About HardwareVisualizer",
     "about.contact.emailLabel": "Email",
@@ -913,6 +1001,82 @@ export const ui = {
     "release.related.github": "GitHubのリリースページ",
     "release.related.features": "機能一覧",
     "release.related.specs": "システム要件",
+    "release.v1_14_0.status": "HardwareVisualizer v1.14.0",
+    "release.v1_14_0.announcement":
+      "HardwareVisualizer v1.14.0：アプリごとのアクティビティ履歴を追加",
+    "release.v1_14_0.meta.title":
+      "アプリごとのCPU・GPUアクティビティ履歴 | HardwareVisualizer",
+    "release.v1_14_0.meta.description":
+      "どのアプリが、いつCPUやGPUに負荷をかけ、PCの温度がどこまで上がったのか。HardwareVisualizer v1.14.0でインサイトに加わった「アクティビティ」タブの見方と使い方を紹介します。",
+    "release.v1_14_0.hero.title": "アプリごとのアクティビティ履歴",
+    "release.v1_14_0.hero.body":
+      "昨日の夜、PCが熱くなっていたとき、どのアプリが負荷をかけていたのか。v1.14.0でインサイトに加わった「アクティビティ」タブでは、CPUやGPUを使い続けたアプリとその時間帯を、あとから確認できます。",
+    "release.v1_14_0.history.title": "1日のタイムライン",
+    "release.v1_14_0.history.body":
+      "インサイトの「アクティビティ」を開くと、CPUやGPUに負荷をかけたアプリが日ごとに並びます。PCの前にいなかった時間も、HardwareVisualizerが記録していれば確認できます。",
+    "release.v1_14_0.history.example":
+      "下の画面では、3:23から3:52までCities2.exe（Cities: Skylines II）がGPUを使い、Cinebench.exe、rustc.exe、cl.exeの時間帯も重なっています。PC全体のCPU使用率も、この間は100%近くまで上がりました。4:30からは再びCinebench.exeが動き、今度は主にGPUを使っています。",
+    "release.v1_14_0.history.alt":
+      "インサイトのアクティビティタブ。12月29日のタイムラインにPC全体のCPU・GPU使用率と、cl.exe、Cinebench.exe、rustc.exe、Cities2.exeの帯、その下にcl.exeとCinebench.exeのカードを表示",
+    "release.v1_14_0.history.caption": "「履歴」の画面（Windows版のv1.14.0）。",
+    "release.v1_14_0.history.usage.title": "PC全体の使用率",
+    "release.v1_14_0.history.usage.body":
+      "上の2本のグラフは、PC全体のCPU使用率とGPU使用率です。",
+    "release.v1_14_0.history.bar.title": "アプリの帯",
+    "release.v1_14_0.history.bar.body":
+      "帯の範囲が、そのアプリがCPUやGPUを使い続けた時間帯です。",
+    "release.v1_14_0.history.color.title": "帯の色",
+    "release.v1_14_0.history.color.body":
+      "青緑は主にCPUを、黄色は主にGPUを使っていたことを示します。",
+    "release.v1_14_0.card.title": "時間帯ごとの使用率と温度",
+    "release.v1_14_0.card.body":
+      "タイムラインの下には、時間帯ごとのカードが並びます。アプリのCPU・GPU使用率の平均と最大に加えて、その間にPCの温度と電力がどこまで上がったかを確認できます。",
+    "release.v1_14_0.card.overlap":
+      "同じ時間帯に別のアプリも負荷をかけていた場合は、その名前も表示します。温度と電力はPC全体の値なので、1つのアプリだけが原因とは限りません。",
+    "release.v1_14_0.card.alt":
+      "game.exeのカード。20:04から22:11まで、GPU使用率は平均84.1%、GPU温度は最大75.8℃、同じ時間帯にrecorder.exeを使用",
+    "release.v1_14_0.card.caption": "「履歴」のカード（サンプルデータ）。",
+    "release.v1_14_0.graphs.title": "その時間帯のグラフ",
+    "release.v1_14_0.graphs.body":
+      "カードの「この時間帯のグラフを見る」を選ぶと、同じ時間帯がスナップショットで開きます。5分未満の時間帯は、前後5分を含めて開きます。「データタイプ」で使用率、温度、電力などを選ぶと、値が上がり始めた時刻や下がった時刻を確認できます。グラフの下には、その時間帯に記録したプロセスも表示します。",
+    "release.v1_14_0.graphs.example":
+      "この例は、Cities2.exeを使っていた間のGPU温度です。始めの約42℃からすぐに上がり、その後は約48〜61℃で推移しています。",
+    "release.v1_14_0.graphs.alt":
+      "スナップショットで表示した3:23から3:52までのGPU温度のグラフ。データタイプはNVIDIA GeForce RTX 5080の温度で、約42℃から上がり、約48〜61℃で推移",
+    "release.v1_14_0.graphs.caption": "スナップショットでGPU温度を選んだ画面。",
+    "release.v1_14_0.compare.title": "アプリ別の比較",
+    "release.v1_14_0.compare.body":
+      "どのアプリを使うと温度が高くなりやすいかを調べるときは、「アプリ別に比較」に切り替えます。選んだ期間の記録をアプリごとに1行でまとめ、負荷の合計時間と、使用率の平均・最大を表示します。",
+    "release.v1_14_0.compare.example":
+      "右端の列には、CPU温度やGPU電力など、選んだPCの値を表示します。列の見出しを選ぶと並べ替えられます。CPU温度の最大で並べ替えたこの例では、87.0℃のCities2.exeとCinebench.exeが上位に来ています。",
+    "release.v1_14_0.compare.alt":
+      "CPU温度の最大で並べ替えた「アプリ別に比較」の表。Cities2.exeとCinebench.exeが87.0℃、rustc.exeとcl.exeが85.0℃、FlightSimulator2024.exeが83.0℃",
+    "release.v1_14_0.compare.caption":
+      "7日間の記録を「アプリ別に比較」で表示した画面の上位5件。",
+    "release.v1_14_0.conditions.title": "表示の条件",
+    "release.v1_14_0.conditions.body":
+      "CPUとGPUのどちらかの使用率が、表の値に達した時間で判定します。CPUの条件はスレッド数によって変わり、合計5分以上の場合は約1スレッド分が目安です。",
+    "release.v1_14_0.conditions.records":
+      "アクティビティは、HardwareVisualizerが起動中に記録した履歴から、直近の1日、7日、14日、30日のいずれかの期間で表示します。v1.14.0に更新する前のプロセス履歴も対象です。",
+    "release.v1_14_0.conditions.database":
+      "DuckDBのデータベースが必要です。履歴を以前のSQLiteデータベースに保存している場合は、先に「設定 → インサイト」で変換してください。",
+    "release.v1_14_0.conditions.guide": "導入ガイドのアクティビティの説明",
+    "release.v1_14_0.conditions.table.caption": "表示に必要なアプリの使用率",
+    "release.v1_14_0.conditions.table.target": "使用対象",
+    "release.v1_14_0.conditions.table.total": "合計5分以上",
+    "release.v1_14_0.conditions.table.heavy": "1分だけでも",
+    "release.v1_14_0.conditions.table.cpu": "CPU（{threads}スレッド）",
+    "release.v1_14_0.conditions.table.atLeast": "{percent}%以上",
+    "release.v1_14_0.conditions.detail.title": "時間帯と使用率の数え方",
+    "release.v1_14_0.conditions.detail.activity":
+      "5分以内の中断は、同じ時間帯にまとめます。アプリの起動と終了の記録ではありません。",
+    "release.v1_14_0.conditions.detail.usage":
+      "同じ名前のプロセスは合算します。記録するのは1分ごとに使用率が上位のプロセスだけなので、実際の使用率は表示より高い場合があります。GPU使用率はすべてのGPUとエンジンの合計のため、100%を超えることがあります。",
+    "release.v1_14_0.conditions.detail.icons":
+      "アプリのアイコンは、Windowsでv1.14.0以降に記録したアクティビティにだけ表示します。",
+    "release.v1_14_0.final.title": "HardwareVisualizer v1.14.0",
+    "release.v1_14_0.final.body":
+      "Windows、macOS、Linuxで利用できます。GPUクロックの表示などのほかの変更と、更新前の確認事項は更新履歴に掲載しています。",
     "release.v1_12_0.status": "HardwareVisualizer v1.12.0",
     "release.v1_12_0.announcement":
       "HardwareVisualizer v1.12.0：Windowsセンサーサービス、インサイトの1年表示、対応センサーの追加",
@@ -1065,7 +1229,7 @@ export const ui = {
     "screens.live.body":
       "CPU・メモリ・GPUのゲージと、直近60秒のグラフが並びます。",
     "screens.live.row1.term": "選べるパネル",
-    "screens.live.row1.value": "6種類。表示と順番を変更可",
+    "screens.live.row1.value": "8種類。表示と順番を変更可",
     "screens.live.row2.term": "表示",
     "screens.live.row2.value": "パネル、コンパクト、モニター",
     "screens.live.row3.term": "トレイ",
@@ -1073,7 +1237,7 @@ export const ui = {
     "screens.live.row4.term": "見た目",
     "screens.live.row4.value": "テーマ、グラフの色、壁紙、°C／°F",
     "screens.record.body":
-      "記録した使用率や温度を10分から1年まで、プロセスの履歴を最長30日の期間で表示します。値は1秒ごとに取得し、1分ごとの平均・最大・最小をPC内のデータベースに保存します。",
+      "記録した使用率、温度、GPUクロックを10分から1年まで、プロセスの履歴を最長30日の期間で表示します。「アクティビティ」タブでは、アプリがCPUやGPUを使い続けた時間帯を確認できます。値は1秒ごとに取得し、1分ごとの平均・最大・最小をPC内のデータベースに保存します。",
     "screens.record.note":
       "記録されるのはアプリが動いている間です。ウィンドウを閉じても続けるには、設定でトレイに常駐させます。",
     "screens.notice.body":
@@ -1081,7 +1245,7 @@ export const ui = {
     "screens.notice.bands.term": "負荷帯",
     "screens.notice.bands.value": "アイドル、低負荷、中負荷、高負荷",
     "scale.live.caption":
-      "「パフォーマンス」画面。CPU・メモリ・GPUの現在の状態に加えて、コアごとの使用率、動作中のプロセス、マザーボードのセンサーとファン、消費電力、ネットワークのリンク速度を表示します。表示できる項目はOSとハードウェアによって異なります。",
+      "「パフォーマンス」画面。CPU・メモリ・GPUの現在の状態に加えて、コアごとの使用率、GPUクロック、動作中のプロセス、マザーボードのセンサーとファン、消費電力、ネットワークのリンク速度を表示します。表示できる項目はOSとハードウェアによって異なります。",
     "scale.record.caption":
       "「インサイト」画面。記録した使用率や温度を、10分から1年までの期間で振り返ります。",
     "scale.notice.caption":
@@ -1118,6 +1282,10 @@ export const ui = {
     "matrix.row3.windows": "NVIDIA、AMD",
     "matrix.row3.macos": "—",
     "matrix.row3.linux": "AMD、NVIDIA ¹",
+    "matrix.row14.feature": "GPUのコア・メモリクロック",
+    "matrix.row14.windows": "NVIDIA、AMD",
+    "matrix.row14.macos": "—",
+    "matrix.row14.linux": "AMD、NVIDIA ¹",
     "matrix.row4.feature": "CPU温度",
     "matrix.row4.windows": "PawnIO ² またはACPIサーマルゾーン",
     "matrix.row4.macos": "—",
@@ -1135,7 +1303,7 @@ export const ui = {
     "matrix.row7.macos": "—",
     "matrix.row7.linux": "一部の構成 ⁵",
     "matrix.row8.feature": "USB接続のクーラーと電源ユニット",
-    "matrix.row8.windows": "—",
+    "matrix.row8.windows": "NZXT Kraken 2023 Elite ⁶",
     "matrix.row8.macos": "—",
     "matrix.row8.linux": "NZXT Kraken X42〜X72、Corsair HXi・RMi ⁵",
     "matrix.row9.feature": "ストレージヘルス（SMART）",
@@ -1159,14 +1327,17 @@ export const ui = {
     "matrix.row13.macos": "メニューバー",
     "matrix.row13.linux": "トレイのタイトル表示",
     "matrix.note1":
-      "LinuxでNVIDIAの値を取得するには、NVIDIAドライバーとNVMLライブラリが必要で、取得できる値はGPUによって異なります。IntelのGPU使用率にはintel_gpu_topが必要です。",
+      "LinuxでNVIDIAの値を取得するには、NVIDIAドライバーとNVMLライブラリが必要で、取得できる値はGPUによって異なります。IntelのGPU使用率にはintel_gpu_topが必要です。通常はroot権限も必要ですが、アプリは要求しません。",
     "matrix.note2":
       "PawnIOと、MSI版がProgram Filesに導入するWindowsセンサーサービスが必要です。Nuvoton NCT6799Dは1構成で動作を確認済みです。ほかのNuvoton製チップと、一部のITE・Fintek・Winbond製チップは実験的な対応です。",
-    "matrix.note3": "smartmontoolsが必要です。",
+    "matrix.note3":
+      "smartmontoolsが必要です。Linuxでは、smartctlは通常root権限を必要としますが、アプリは要求しません。",
     "matrix.note4":
       "CPU温度の取得が必要です。電力・ファン・室温は、それぞれのセンサーを使える場合に表示されます。",
     "matrix.note5":
       "一部の機種での実験的な対応です。対応するhwmonドライバーがバインド済みである必要があります。",
+    "matrix.note6":
+      "実験的な対応です。NZXT CAMなど別のプログラムがクーラーの値を取得している間だけ表示します。",
     "matrix.linkSpecs": "対応状況の詳細",
     "matrix.linkGuide": "導入ガイド",
     "matrix.linkCompare": "ほかのモニターとの比較",
@@ -1361,13 +1532,13 @@ export const ui = {
     "specs.matrix.storage.windows":
       "ネイティブまたはフォールバック経路で、利用可能なSMART/NVMeヘルス項目を表示します。インサイトのストレージタブで、ドライブごとの日次記録と、DuckDBのデータベースではボリュームごとの使用量の推移を表示します。",
     "specs.matrix.process.windows":
-      "ライブプロセスの表にCPU・メモリと、取得できる場合はGPUの使用率を表示します。インサイトのプロセス履歴では、CPU・メモリと、DuckDBを使う環境ではGPUの使用率を最長30日表示します。",
+      "ライブプロセスの表にCPU・メモリと、取得できる場合はGPUの使用率を表示します。インサイトのプロセス履歴では、CPU・メモリと、DuckDBを使う環境ではGPUの使用率を最長30日表示します。DuckDBを使う環境では、アプリがCPUやGPUを使い続けた時間帯をアクティビティタブに表示します。",
     "specs.matrix.process.macos":
-      "ライブプロセスの表にCPU・メモリと、取得できる場合はGPUの使用率を表示します。インサイトのプロセス履歴では、CPU・メモリと、DuckDBを使う環境ではGPUの使用率を最長30日表示します。",
+      "ライブプロセスの表にCPU・メモリと、取得できる場合はGPUの使用率を表示します。インサイトのプロセス履歴では、CPU・メモリと、DuckDBを使う環境ではGPUの使用率を最長30日表示します。DuckDBを使う環境では、アプリがCPUやGPUを使い続けた時間帯をアクティビティタブに表示します。",
     "specs.matrix.process.linux":
-      "ライブプロセスの表にCPU・メモリと、取得できる場合はGPUの使用率を表示します。インサイトのプロセス履歴では、CPU・メモリと、DuckDBを使う環境ではGPUの使用率を最長30日表示します。",
+      "ライブプロセスの表にCPU・メモリと、取得できる場合はGPUの使用率を表示します。インサイトのプロセス履歴では、CPU・メモリと、DuckDBを使う環境ではGPUの使用率を最長30日表示します。DuckDBを使う環境では、アプリがCPUやGPUを使い続けた時間帯をアクティビティタブに表示します。",
     "specs.matrix.fan.windows":
-      "Windowsでは、PawnIOとWindowsセンサーサービスを通じて、対応するSuper I/Oセンサーのファン速度を取得できます。対応範囲はマザーボードにより異なり、この読み取り専用の経路ではファン制御に対応しません。",
+      "Windowsでは、PawnIOとWindowsセンサーサービスを通じて、対応するSuper I/Oセンサーのファン速度を取得できます。対応範囲はマザーボードにより異なり、この読み取り専用の経路ではファン制御に対応しません。NZXT Kraken 2023 Eliteは実験的な対応で、NZXT CAMなど別のプログラムが値を取得している間だけ表示します。",
     "specs.matrix.language.windows":
       "アプリは英語、日本語、ロシア語に対応しています。",
     "specs.matrix.language.macos":
@@ -1469,7 +1640,7 @@ export const ui = {
     "specs.compat.windows.coverage": "Windows 10/11、x64",
     "specs.compat.windows.notes":
       "MSIとセットアップ形式のインストーラを提供し、利用可能な場合はWingetも公式インストール経路です。",
-    "specs.compat.linux.coverage": "Debian/Ubuntu、RPM系、AppImage",
+    "specs.compat.linux.coverage": "Debian/Ubuntu、RPM系、Arch Linux、AppImage",
     "specs.compat.linux.notes":
       "一部のデバイスファイルやセンサーには昇格権限が必要になる場合があります。デスクトップ環境による制限もあります。",
     "specs.compat.macos.appleSilicon.name": "macOS（Apple Silicon）",
@@ -1485,9 +1656,10 @@ export const ui = {
       "ストレージ概要、Storage Health Recordとその履歴、Live Storage Health、ボリューム容量の履歴",
     "specs.compat.network.coverage":
       "インターフェース、IP、サブネット、ゲートウェイ、リンク速度",
-    "specs.compat.process.coverage": "ライブプロセスとプロセスの履歴",
+    "specs.compat.process.coverage":
+      "ライブプロセス、プロセスの履歴、アクティビティ履歴",
     "specs.compat.fan.coverage":
-      "Windowsの対応Super I/Oセンサーと、Linuxの一部の基板・USB接続のクーラー・電源ユニット",
+      "Windowsの対応Super I/OセンサーとUSB接続のクーラー1機種、Linuxの一部の基板・USB接続のクーラー・電源ユニット",
     "specs.compat.language.coverage": "英語、日本語、ロシア語",
     "specs.cta.download": "ダウンロードへ",
     "specs.cta.verify": "検証ガイドを開く",
@@ -1507,7 +1679,7 @@ export const ui = {
       "はい、HardwareVisualizerは完全に無料で、GNU General Public License v3.0以降（GPL-3.0-or-later）のオープンソースです。ライセンス変更前にリリースされたバージョンは引き続きMITライセンスで利用できます。ダウンロードは hardviz.com、GitHub Releases、または利用可能な場合はWindowsのWingetのみを利用してください。第三者のダウンロードサイト、ファイル共有リンク、YouTube概要欄のリンク、パスワード付きZIPは公式ではありません。",
     "faq.q3": "どのOSに対応していますか？",
     "faq.a3":
-      "HardwareVisualizerはWindows 10、Windows 11、macOS（Apple Silicon正式対応、Intel実験的）、および主要なLinuxディストリビューション（Debian/Ubuntu、RPM系、AppImage）に対応しています。",
+      "HardwareVisualizerはWindows 10、Windows 11、macOS（Apple Silicon正式対応、Intel実験的）、および主要なLinuxディストリビューション（Debian/Ubuntu、RPM系、Arch Linux、AppImage）に対応しています。",
     "faq.q4": "タスクマネージャーやHWiNFOとの違いは？",
     "faq.q5": "ゲーム中でも監視できますか？",
     "faq.q6": "どのGPUに対応していますか？",
@@ -1524,34 +1696,34 @@ export const ui = {
     "faq.a4":
       "HardwareVisualizerは、1分ごとに値を記録し、アプリの中でグラフにします。インサイト（プロセスは最長30日）とCooling Insightで最長1年の期間を表示でき、履歴は標準で365日保存されます。Windowsでは、Cooling InsightがCPU温度を同じくらいの負荷だったときの基準と比べます。一方、HWiNFOは電圧など、より多くの種類のセンサーを読み取れ、オンスクリーン表示もあります。出典付きの違いは比較ページにまとめています。",
     "faq.a5":
-      "はい。記録はバックグラウンドで続き、「閉じるボタンで終了せずトレイに格納する」をオンにすると、ウィンドウを閉じてもシステムトレイに常駐します。あとからインサイトで、CPU・GPUの使用率や温度の変化と、動いていたプロセスを確認できます。ゲーム画面に重ねて表示するオーバーレイはありません。",
+      "はい。記録はバックグラウンドで続き、「閉じるボタンで終了せずトレイに格納する」をオンにすると、ウィンドウを閉じてもシステムトレイに常駐します。あとからインサイトの「アクティビティ」タブで、ゲームがCPUやGPUを使い続けた時間帯とそのときのPCの温度を、ほかのタブで使用率や温度の変化を確認できます。ゲーム画面に重ねて表示するオーバーレイはありません。",
     "faq.a6":
-      "Windowsでは、NVIDIAとAMDのGPUで使用率と温度を、その他のGPUで使用率を取得できます。Linuxでは、AMDのGPUで使用率と温度を、IntelのGPUでintel_gpu_topを使って使用率を取得できます。NVIDIAのGPUでは、ドライバーのNVMLライブラリを通じて使用率・温度・VRAM使用量を取得できますが、項目はGPUによって異なります。macOSでは、GPU使用率を取得でき、GPU温度は取得できません。",
+      "Windowsでは、NVIDIAとAMDのGPUで使用率・温度・クロックを、その他のGPUで使用率を取得できます。Linuxでは、AMDのGPUで使用率・温度・クロックを取得できます。NVIDIAのGPUでは、ドライバーのNVMLライブラリを通じて使用率・温度・VRAM使用量・クロックを取得できますが、項目はGPUによって異なります。LinuxのIntel GPUはintel_gpu_topで使用率を取得しますが、通常はアプリが要求しないroot権限が必要です。macOSでは、GPU使用率を取得でき、GPU温度とクロックは取得できません。",
     "seo.home.description":
       "Windows・macOS・Linux対応の無料・オープンソースのハードウェアモニター。CPU・GPU・温度をリアルタイムに表示し、標準で1年ぶんの履歴をPCに残して、冷却の変化を月単位で比べられます。",
     "seo.home.feature4": "アカウント不要・同意なしに利用状況を送信しない",
     "footer.description":
       "CPU・GPU・メモリの状態を表示し、1分ごとにPC内へ記録する、無料・オープンソースのハードウェアモニターです。",
     "specs.overview.history.value":
-      "ハードウェアの履歴は、新規インストールでは標準で365日保存されます。インサイトとCooling Insightでは最長1年、プロセスの履歴は最長30日の期間を表示できます。ストレージヘルスの記録は標準で3年間保存し、ストレージタブで推移を表示します。",
+      "ハードウェアの履歴は、新規インストールでは標準で365日保存されます。インサイトとCooling Insightでは最長1年、プロセスとアクティビティの履歴は最長30日の期間を表示できます。ストレージヘルスの記録は標準で3年間保存し、ストレージタブで推移を表示します。",
     "specs.signals.description":
       "どのOSでも使える項目と、ベストエフォートのセンサー経路を分け、OSごとに取得できない項目も示しています。",
     "specs.signals.report.description":
       "取得できる値は、CPUやマザーボードの機種によっても変わります。対応機種と、アプリから動作状況を報告する方法は、ハードウェア互換性ガイドにまとめています。すべて動作している場合の報告も役立ちます。",
     "specs.signals.report.link": "ハードウェア互換性ガイド（英語）",
     "specs.matrix.gpu.windows":
-      "NVIDIAとAMDは使用率と温度を取得できます。その他のGPUは、Windowsのパフォーマンスカウンター（PDH）で使用率を取得します。",
+      "NVIDIAとAMDは使用率、温度、コアとメモリのクロックを取得できます。その他のGPUは、Windowsのパフォーマンスカウンター（PDH）で使用率を取得します。",
     "specs.matrix.gpu.macos":
-      "GPU使用率を取得できます。GPU温度は取得できません。",
+      "GPU使用率を取得できます。GPU温度とクロックは取得できません。",
     "specs.matrix.gpu.linux":
-      "AMDは使用率と温度を取得できます。Intelはintel_gpu_topで使用率を取得します。NVIDIAはドライバーのNVMLライブラリを通じて使用率・温度・VRAM使用量を取得しますが、項目はGPUによって異なります。",
+      "AMDは使用率、温度、クロックを取得できます。Intelはintel_gpu_topで使用率を取得しますが、通常はアプリが要求しないroot権限が必要です。NVIDIAはドライバーのNVMLライブラリを通じて使用率・温度・VRAM使用量・クロックを取得しますが、項目はGPUによって異なります。",
     "specs.matrix.cpuTemperature.macos": "macOSではCPU温度を取得できません。",
     "specs.matrix.cpuTemperature.linux":
       "LinuxではCPU温度をまだ取得できません。",
     "specs.matrix.storage.macos":
       "ストレージヘルスはsmartctlで取得します。smartmontoolsが必要です。インサイトのストレージタブで、ドライブごとの日次記録と、DuckDBのデータベースではボリュームごとの使用量の推移を表示します。",
     "specs.matrix.storage.linux":
-      "ストレージヘルスはsmartctlで取得します。smartmontoolsが必要で、通常はroot権限も必要です。インサイトのストレージタブで、ドライブごとの日次記録と、DuckDBのデータベースではボリュームごとの使用量の推移を表示します。",
+      "ストレージヘルスはsmartctlで取得します。smartmontoolsが必要で、通常はroot権限も必要です。アプリはroot権限を要求しないため、通常は取得できません。インサイトのストレージタブで、ドライブごとの日次記録と、DuckDBのデータベースではボリュームごとの使用量の推移を表示します。",
     "specs.matrix.network.windows":
       "インターフェース、IP、サブネット、ゲートウェイの情報と、OSが報告する場合はリンク速度を取得できます。通信量は計測しません。",
     "specs.matrix.network.macos":
@@ -1562,7 +1734,7 @@ export const ui = {
     "specs.matrix.fan.linux":
       "MSI・ASRock・ASUSの一部機種で実験的に対応します。hwmonドライバーがバインド済みである必要があります。NZXT Kraken X42〜X72とCorsair HXi・RMiシリーズの電源ユニットは、冷却・電源デバイスパネルに表示します。",
     "specs.compat.gpu.coverage":
-      "使用率は3つのOSで対応。温度はWindowsとLinuxのNVIDIA・AMDで対応",
+      "使用率は3つのOSで対応。温度とクロックはWindowsとLinuxのNVIDIA・AMDで対応",
     "specs.compat.status.unavailable": "非対応",
     "about.heading": "HardwareVisualizer について",
     "about.contact.emailLabel": "メール",

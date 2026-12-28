@@ -1,0 +1,39 @@
+---
+import ActivityHistoryRelease from "../../../components/releases/ActivityHistoryRelease.astro";
+import { releaseArticles } from "../../../data/releases";
+import { useTranslatedPath, useTranslations } from "../../../i18n/utils";
+import ReleaseLayout from "../../../layouts/ReleaseLayout.astro";
+
+const lang = "ja";
+const t = useTranslations(lang);
+const { translatePath } = useTranslatedPath(lang);
+const article = releaseArticles["activity-history"];
+---
+
+<ReleaseLayout
+  lang={lang}
+  title={t("release.v1_14_0.meta.title")}
+  description={t("release.v1_14_0.meta.description")}
+  releaseLabel={t("release.v1_14_0.status")}
+  heading={t("release.v1_14_0.hero.title")}
+  intro={t("release.v1_14_0.hero.body")}
+  downloadLabel={t("release.hero.cta")}
+  changelogLabel={t("release.hero.secondary")}
+  changelogHref={translatePath(`/changelog/${article.version}`)}
+  version={article.version}
+  publishedAt={article.publishedAt}
+  contentsLabel={t("release.contents")}
+  sections={[
+    { id: "history", label: t("release.v1_14_0.history.title") },
+    { id: "card", label: t("release.v1_14_0.card.title") },
+    { id: "graphs", label: t("release.v1_14_0.graphs.title") },
+    { id: "compare", label: t("release.v1_14_0.compare.title") },
+    { id: "conditions", label: t("release.v1_14_0.conditions.title") },
+  ]}
+  closing={{
+    title: t("release.v1_14_0.final.title"),
+    body: t("release.v1_14_0.final.body"),
+  }}
+>
+  <ActivityHistoryRelease />
+</ReleaseLayout>

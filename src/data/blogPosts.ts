@@ -17,6 +17,10 @@ export const blogPosts = {
     titleKey: "release.v1_12_0.hero.title",
     summaryKey: "release.v1_12_0.meta.description",
   },
+  "activity-history": {
+    titleKey: "release.v1_14_0.hero.title",
+    summaryKey: "release.v1_14_0.meta.description",
+  },
 } as const satisfies Record<
   ReleaseSlug,
   { titleKey: TranslationKey; summaryKey: TranslationKey }

@@ -115,11 +115,11 @@ test("download page warns when SHA-256 is unavailable", async ({ page }) => {
 test("Linux installation commands carry the latest release's files", async ({
   page,
 }) => {
-  const { install_script, platforms } = mockReleaseData;
+  const { install_script, pkgbuild, platforms } = mockReleaseData;
   const deb = platforms.linuxDeb;
   const rpm = platforms.linuxRPM;
   const appImage = platforms.linuxAppImage;
-  if (!install_script || !deb || !rpm || !appImage) {
+  if (!install_script || !pkgbuild || !deb || !rpm || !appImage) {
     throw new Error("The mock release must ship install.sh and Linux assets");
   }
 
@@ -173,6 +173,10 @@ test("Linux installation commands carry the latest release's files", async ({
     await expect(
       code.filter({ hasText: `chmod +x ./${appImage.name}` }),
     ).toHaveCount(1);
+    await expect(
+      code.filter({ hasText: `curl -fLO ${pkgbuild.browser_download_url}` }),
+    ).toHaveCount(1);
+    await expect(code.filter({ hasText: "makepkg -si" })).toHaveCount(1);
     // No Linux command relies on a placeholder or a glob for the file name.
     await expect(page.locator("#installation")).not.toContainText("x.x.x");
     await expect(code.filter({ hasText: "HardwareVisualizer_*" })).toHaveCount(

@@ -43,17 +43,9 @@ for (const lang of ["en", "ja"] as const) {
     ).toBeVisible();
   });
 
-  test(`${lang}: v1.12.0 article is announced and fits small screens`, async ({
-    page,
-  }) => {
+  test(`${lang}: v1.12.0 article fits small screens`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(`${prefix}/`);
-    await expect(page.locator(`footer a[href="${route}"]`)).toHaveCount(0);
-    await expect(page.locator(`footer a[href="${prefix}/blog/"]`)).toHaveCount(
-      1,
-    );
-    await page.locator(".release-announcement a").click();
-    await expect(page).toHaveURL(new RegExp(`${route}$`));
+    await page.goto(route);
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= window.innerWidth,

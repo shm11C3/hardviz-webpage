@@ -11,10 +11,11 @@ The main idea is "live monitoring with history": you do not need to watch a grap
 
 ## Key features
 
-- Insights: review CPU, memory, CPU temperature, and per-GPU usage, temperature, and memory history (average, maximum, minimum) for up to 1 year, plus up to 30 days of sampled process history showing which processes used CPU and memory, and GPU on DuckDB databases. From v1.13.0, a Storage tab charts each drive's health records and, on DuckDB databases, how the used space of each volume changed.
-- Cooling Insight (v1.11.0, Windows): compares CPU temperature with its own baseline at similar CPU load (idle, low, medium, high), for up to one year. A shared timeline shows CPU temperature, load, package power, fan speed, and ambient temperature, to help tell whether cooling is getting worse or the room just got warmer. From v1.13.0, on DuckDB databases, the days hardware was changed can be recorded and are marked on the timeline; a history still in SQLite is converted under Settings → Insights first. It displays and compares readings; it does not control fans or diagnose hardware faults.
+- Insights: review CPU, memory, CPU temperature, and per-GPU usage, temperature, and memory history (average, maximum, minimum) for up to 1 year, plus up to 30 days of sampled process history showing which processes used CPU and memory, and GPU on DuckDB databases. From v1.13.0, a Storage tab charts each drive's health records and, on DuckDB databases, how the used space of each volume changed. From v1.14.0, on DuckDB databases, an Activity tab shows when each app kept the CPU or GPU busy over up to 30 days, with the PC's temperature and power at the time.
+- GPU clocks (v1.14.0): core and memory clocks of NVIDIA and AMD GPUs on Windows and Linux, live and in history.
+- Cooling Insight (v1.11.0, Windows): compares CPU temperature with its own baseline at similar CPU load (idle, low, medium, high), for up to one year. A shared timeline shows CPU temperature, load, package power, fan speed, and ambient temperature, to help tell whether cooling is getting worse or the room just got warmer. From v1.13.0, on DuckDB databases, the days hardware was changed can be recorded and are marked on the timeline; a history still in SQLite is converted under Settings → Insights first. From v1.14.0, a recorded change starts a new baseline, and the days before and after it can be compared per load band. It displays and compares readings; it does not control fans or diagnose hardware faults.
 - Windows sensor service (v1.12.0): the MSI installs a service that reads CPU temperature and power, and motherboard sensors through the optional PawnIO driver, without running the app as administrator. The .exe installer does not install it.
-- Live performance views: CPU, GPU, and memory gauges and graphs, per-core usage, running processes, motherboard sensors, fans, power draw, and network link speed. On Linux, selected USB coolers and power supplies have their own panel (v1.13.0).
+- Live performance views: CPU, GPU, and memory gauges and graphs, per-core usage, running processes, motherboard sensors, fans, power draw, and network link speed. On Linux, selected USB coolers and power supplies have their own panel (v1.13.0), as does the NZXT Kraken 2023 Elite on Windows while another program polls it (v1.14.0, experimental).
 - System specifications: CPU, GPU, memory, storage, motherboard/BIOS, and network details, with SMART-based Storage Health.
 - Tray widget and customization: tray/menu bar readouts, color themes, graph styles, and local background images.
 - Lightweight: built with Tauri and Rust.
@@ -29,11 +30,12 @@ The main idea is "live monitoring with history": you do not need to watch a grap
 ## Pages
 
 - [Home](${url("/")}): overview, screenshots, and downloads
-- [Download](${url("/download/")}): installers for Windows (MSI/EXE), macOS (Apple Silicon/Intel), and Linux (DEB/RPM/AppImage)
+- [Download](${url("/download/")}): installers for Windows (MSI/EXE), macOS (Apple Silicon/Intel), and Linux (DEB/RPM/AppImage, and a PKGBUILD for Arch Linux)
 - [Installer verification](${url("/verification/")}): official sources, SHA-256 checksums, GitHub Artifact Attestations, and code signing status
 - [Setup guide](${url("/guide/")}): installation, sensors, and history
 - [Security and data](${url("/security/")}): official sources, network use, and permissions
 - [Comparison](${url("/compare/")}): sourced comparison with other hardware monitors
+- [v1.14.0 release](${url("/releases/activity-history/")}): how to use the Activity tab, which shows when each app kept the CPU or GPU busy
 - [v1.12.0 release](${url("/releases/windows-sensor-service/")}): sensor service, 1-year Insights, and more sensors
 - [Cooling Insight](${url("/cooling-insight/")}): how Cooling Insight compares CPU temperature with load and past readings
 - [Compatibility notes](${url("/specs/")}): supported OS, which sensors are available on each platform, and optional components such as PawnIO

@@ -40,7 +40,7 @@ winget install shm11C3.HardwareVisualizer
 
 #### Install with one command
 
-Run this command in a terminal. The script downloads the latest release for your distribution, checks it against the release's `SHA256SUMS.txt`, and installs it with `apt`, `dnf` or `zypper`. It asks for root only for that step. Other distributions, including Arch Linux, get the AppImage in `~/.local/bin`.
+Run this command in a terminal. The script downloads the latest release for your distribution, checks it against the release's `SHA256SUMS.txt`, and installs it with `apt`, `dnf`, `zypper` or, on Arch Linux and Manjaro, `makepkg`. It asks for root only for that step. Other distributions get the AppImage in `~/.local/bin`.
 
 <ShellCommand code={props.linux.installScript?.oneLiner} />
 
@@ -102,13 +102,27 @@ hardware-visualizer
 
 #### Arch Linux / Manjaro
 
-An official Arch package is not currently provided. Use the AppImage.
+From v1.14.0, each release includes a `PKGBUILD`. Run these commands as a normal user, in an empty folder.
 
-Before running the AppImage, make sure runtime libraries such as WebKitGTK are installed.
+1. Install the `base-devel` group, which has the tools for building packages.
 
 ```bash
-sudo pacman -S webkit2gtk gtk3 libayatana-appindicator
+sudo pacman -S --needed base-devel
 ```
+
+2. Download the `PKGBUILD`.
+
+<ShellCommand code={props.linux.pkgbuild.download} />
+
+3. Build and install the package. Do not run `makepkg` with `sudo`.
+
+```bash
+makepkg -si
+```
+
+The app does not update itself when installed this way. To update, run the install script again, or repeat these steps with the new `PKGBUILD`.
+
+If you used the AppImage before, you can delete `~/.local/bin/hardware-visualizer` after installing the package.
 
 #### Using the AppImage
 

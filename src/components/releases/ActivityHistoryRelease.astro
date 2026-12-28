@@ -1,0 +1,243 @@
+---
+import cardEn from "../../assets/releases/1.14.0/activity-card-en.png";
+import cardJa from "../../assets/releases/1.14.0/activity-card-ja.png";
+import cardLightEn from "../../assets/releases/1.14.0/activity-card-light-en.png";
+import cardLightJa from "../../assets/releases/1.14.0/activity-card-light-ja.png";
+import compareEn from "../../assets/releases/1.14.0/activity-compare-en.png";
+import compareJa from "../../assets/releases/1.14.0/activity-compare-ja.png";
+import compareLightEn from "../../assets/releases/1.14.0/activity-compare-light-en.png";
+import compareLightJa from "../../assets/releases/1.14.0/activity-compare-light-ja.png";
+import historyEn from "../../assets/releases/1.14.0/activity-history-en.png";
+import historyJa from "../../assets/releases/1.14.0/activity-history-ja.png";
+import historyLightEn from "../../assets/releases/1.14.0/activity-history-light-en.png";
+import historyLightJa from "../../assets/releases/1.14.0/activity-history-light-ja.png";
+import snapshotEn from "../../assets/releases/1.14.0/activity-snapshot-en.png";
+import snapshotJa from "../../assets/releases/1.14.0/activity-snapshot-ja.png";
+import snapshotLightEn from "../../assets/releases/1.14.0/activity-snapshot-light-en.png";
+import snapshotLightJa from "../../assets/releases/1.14.0/activity-snapshot-light-ja.png";
+import {
+  getLangFromUrl,
+  useTranslatedPath,
+  useTranslations,
+} from "../../i18n/utils";
+import ReleaseScreenshot from "./ReleaseScreenshot.astro";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const { translatePath } = useTranslatedPath(lang);
+// Captured in the released v1.14.0 on Windows. Only the card shows sample data.
+const images =
+  lang === "ja"
+    ? {
+        history: { src: historyJa, lightSrc: historyLightJa },
+        card: { src: cardJa, lightSrc: cardLightJa },
+        graphs: { src: snapshotJa, lightSrc: snapshotLightJa },
+        compare: { src: compareJa, lightSrc: compareLightJa },
+      }
+    : {
+        history: { src: historyEn, lightSrc: historyLightEn },
+        card: { src: cardEn, lightSrc: cardLightEn },
+        graphs: { src: snapshotEn, lightSrc: snapshotLightEn },
+        compare: { src: compareEn, lightSrc: compareLightEn },
+      };
+const legend = ["usage", "bar", "color"] as const;
+// The limits in the app's workload_period.rs at v1.14.0. For 5 minutes in total,
+// 90% of one CPU thread; for 1 minute, 90% of up to four threads and at least 25%.
+const limits = [
+  ...[4, 8, 16, 32].map((threads) => {
+    const oneThread = 90 / threads;
+    return {
+      name: t("release.v1_14_0.conditions.table.cpu").replace(
+        "{threads}",
+        String(threads),
+      ),
+      total: oneThread,
+      heavy: Math.max(25, oneThread * Math.min(threads, 4)),
+    };
+  }),
+  { name: "GPU", total: 20, heavy: 50 },
+];
+const atLeast = (percent: number) =>
+  t("release.v1_14_0.conditions.table.atLeast").replace(
+    "{percent}",
+    String(Math.round(percent * 10) / 10),
+  );
+const details = ["activity", "usage", "icons"] as const;
+---
+
+<section id="history" class="release-section" aria-labelledby="history-heading">
+  <div class="feature-copy step-copy">
+    <h2 id="history-heading">{t("release.v1_14_0.history.title")}</h2>
+    <p>{t("release.v1_14_0.history.body")}</p>
+    <p>{t("release.v1_14_0.history.example")}</p>
+  </div>
+  <ReleaseScreenshot
+    {...images.history}
+    alt={t("release.v1_14_0.history.alt")}
+    caption={t("release.v1_14_0.history.caption")}
+  />
+  <dl class="legend">
+    {legend.map((key) => (
+      <div>
+        <dt>{t(`release.v1_14_0.history.${key}.title`)}</dt>
+        <dd>{t(`release.v1_14_0.history.${key}.body`)}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<section id="card" class="supporting-section" aria-labelledby="card-heading">
+  <div class="feature-row image-row">
+    <div class="feature-copy">
+      <h2 id="card-heading">{t("release.v1_14_0.card.title")}</h2>
+      <p>{t("release.v1_14_0.card.body")}</p>
+      <p>{t("release.v1_14_0.card.overlap")}</p>
+    </div>
+    <ReleaseScreenshot
+      {...images.card}
+      alt={t("release.v1_14_0.card.alt")}
+      caption={t("release.v1_14_0.card.caption")}
+    />
+  </div>
+</section>
+
+<section
+  id="graphs"
+  class="supporting-section"
+  aria-labelledby="graphs-heading"
+>
+  <div class="feature-row image-row">
+    <div class="feature-copy">
+      <h2 id="graphs-heading">{t("release.v1_14_0.graphs.title")}</h2>
+      <p>{t("release.v1_14_0.graphs.body")}</p>
+      <p>{t("release.v1_14_0.graphs.example")}</p>
+    </div>
+    <ReleaseScreenshot
+      {...images.graphs}
+      alt={t("release.v1_14_0.graphs.alt")}
+      caption={t("release.v1_14_0.graphs.caption")}
+    />
+  </div>
+</section>
+
+<section
+  id="compare"
+  class="supporting-section"
+  aria-labelledby="compare-heading"
+>
+  <div class="feature-copy step-copy">
+    <h2 id="compare-heading">{t("release.v1_14_0.compare.title")}</h2>
+    <p>{t("release.v1_14_0.compare.body")}</p>
+    <p>{t("release.v1_14_0.compare.example")}</p>
+  </div>
+  <ReleaseScreenshot
+    {...images.compare}
+    alt={t("release.v1_14_0.compare.alt")}
+    caption={t("release.v1_14_0.compare.caption")}
+  />
+</section>
+
+<section
+  id="conditions"
+  class="supporting-section"
+  aria-labelledby="conditions-heading"
+>
+  <div class="feature-row conditions-row">
+    <div class="feature-copy">
+      <h2 id="conditions-heading">{t("release.v1_14_0.conditions.title")}</h2>
+      <p>{t("release.v1_14_0.conditions.body")}</p>
+      <p>{t("release.v1_14_0.conditions.records")}</p>
+      <p>{t("release.v1_14_0.conditions.database")}</p>
+      <p>
+        <a class="text-link" href={`${translatePath("/guide")}#history`}
+          >{t("release.v1_14_0.conditions.guide")}</a
+        >
+      </p>
+    </div>
+    <div>
+      <table class="data-table">
+        <caption>
+          {t("release.v1_14_0.conditions.table.caption")}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{t("release.v1_14_0.conditions.table.target")}</th>
+            <th scope="col">{t("release.v1_14_0.conditions.table.total")}</th>
+            <th scope="col">{t("release.v1_14_0.conditions.table.heavy")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {limits.map(({ name, total, heavy }) => (
+            <tr>
+              <th scope="row">{name}</th>
+              <td>{atLeast(total)}</td>
+              <td>{atLeast(heavy)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <details>
+        <summary>{t("release.v1_14_0.conditions.detail.title")}</summary>
+        {details.map((key) => (
+          <p>{t(`release.v1_14_0.conditions.detail.${key}`)}</p>
+        ))}
+      </details>
+    </div>
+  </div>
+</section>
+
+<style>
+.step-copy {
+  max-width: 820px;
+}
+.supporting-section > :global(.release-screenshot) {
+  margin-bottom: 0;
+}
+.legend {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+.legend dt {
+  font-weight: 600;
+}
+.legend dd {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+.image-row,
+.conditions-row {
+  padding-bottom: 0;
+}
+.image-row {
+  align-items: center;
+}
+.image-row > :global(.release-screenshot) {
+  min-width: 0;
+  margin: 0;
+}
+.data-table caption {
+  padding-bottom: 8px;
+  text-align: left;
+  font-weight: 600;
+}
+.data-table td {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 700px) {
+  .legend {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .image-row,
+  .conditions-row {
+    gap: 28px;
+  }
+  .data-table :is(th, td) {
+    padding-right: 12px;
+    white-space: normal;
+  }
+}
+</style>
