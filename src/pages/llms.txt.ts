@@ -35,7 +35,7 @@ The main idea is "live monitoring with history": you do not need to watch a grap
 - [Setup guide](${url("/guide/")}): installation, sensors, and history
 - [Security and data](${url("/security/")}): official sources, network use, and permissions
 - [Comparison](${url("/compare/")}): sourced comparison with other hardware monitors
-- [v1.14.0 release](${url("/releases/activity-history/")}): activity history, GPU clocks, and before/after comparison for hardware changes
+- [v1.14.0 release](${url("/releases/activity-history/")}): how to use the Activity tab, which shows when each app kept the CPU or GPU busy
 - [v1.12.0 release](${url("/releases/windows-sensor-service/")}): sensor service, 1-year Insights, and more sensors
 - [Cooling Insight](${url("/cooling-insight/")}): how Cooling Insight compares CPU temperature with load and past readings
 - [Compatibility notes](${url("/specs/")}): supported OS, which sensors are available on each platform, and optional components such as PawnIO

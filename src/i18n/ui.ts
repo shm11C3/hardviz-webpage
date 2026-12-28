@@ -121,101 +121,82 @@ export const ui = {
     "release.related.specs": "System requirements",
     "release.v1_14_0.status": "HardwareVisualizer v1.14.0",
     "release.v1_14_0.announcement":
-      "HardwareVisualizer v1.14.0: activity history, GPU clocks, and before/after cooling comparison",
+      "HardwareVisualizer v1.14.0 adds an activity history for each app",
     "release.v1_14_0.meta.title":
-      "Activity History and GPU Clocks | HardwareVisualizer",
+      "CPU and GPU Activity History by App | HardwareVisualizer",
     "release.v1_14_0.meta.description":
-      "HardwareVisualizer v1.14.0 shows when each app kept the CPU or GPU busy, records GPU core and memory clocks, and compares cooling before and after hardware changes.",
-    "release.v1_14_0.hero.title": "Activity history and GPU clocks",
+      "See which app kept the CPU or GPU busy, when, and how hot the PC got. How to use the Activity tab added to HardwareVisualizer's Insights in v1.14.0.",
+    "release.v1_14_0.hero.title": "CPU and GPU activity history by app",
     "release.v1_14_0.hero.body":
-      "Insights now lists the times when an app kept the CPU or GPU busy, with the PC's temperature and power at that time. GPU clocks are shown live and kept in history, and Cooling Insight compares the days before and after a hardware change.",
-    "release.v1_14_0.activity.title": "Activity in Insights",
-    "release.v1_14_0.activity.body":
-      "The Activity tab finds games, renders, builds, and other heavy work in the recorded history. The History view lists each time by day, with the app's CPU and GPU usage and the PC's temperature and power. The Compare apps view lists the same period per app, so you can see which one ran the hottest or drew the most power.",
-    "release.v1_14_0.activity.snapshot":
-      "See graphs for this time opens the same period in Snapshot, which can now chart CPU temperature, power, and each GPU's readings as well as CPU and memory usage.",
-    "release.v1_14_0.activity.note":
-      "This is not a record of when an app was started or closed. Only the processes that used the most in each minute are recorded, so real usage can be higher than shown. Temperature and power are readings of the whole PC, not of one app.",
-    "release.v1_14_0.activity.load.name": "Listed when an app used",
-    "release.v1_14_0.activity.load.value":
-      "25% of the CPU or 20% of the GPU, for 5 minutes in total",
-    "release.v1_14_0.activity.range.name": "Range",
-    "release.v1_14_0.activity.range.value": "1, 7, 14, or 30 days",
-    "release.v1_14_0.activity.database.name": "Database",
-    "release.v1_14_0.activity.database.value": "DuckDB",
-    "release.v1_14_0.clocks.title": "GPU clocks",
-    "release.v1_14_0.clocks.body":
-      "The GPU card on the Performance screen shows the current core and memory clocks, and a new GPU clocks panel charts the last 60 seconds. Insights keeps the average, maximum, and minimum of each minute, from the day v1.14.0 started recording them.",
-    "release.v1_14_0.clocks.limit":
-      "On NVIDIA GPUs, the card also names what is holding the clocks down: the power limit, the temperature limit, or a hardware slowdown. This is a live reading and is not recorded.",
-    "release.v1_14_0.clocks.note":
-      "On an existing layout the panel starts hidden. Show it from Hidden panels while editing the layout.",
-    "release.v1_14_0.clocks.table.caption": "GPU clock support",
-    "release.v1_14_0.clocks.table.gpu": "GPU",
-    "release.v1_14_0.clocks.table.none": "Not available",
-    "release.v1_14_0.clocks.table.nvidia":
-      "Available, with the limiting reason",
-    "release.v1_14_0.clocks.table.amd": "Available",
-    "release.v1_14_0.clocks.table.note":
-      "AMD clocks have not been verified on a discrete graphics card yet. On macOS, clocks are not available.",
-    "release.v1_14_0.cooling.title":
-      "Comparison before and after hardware changes",
-    "release.v1_14_0.cooling.body":
-      "Record the day you changed a cooler, thermal paste, fans, or another part, and Cooling Insight compares up to 7 recorded days on each side of it. The days are compared within the same CPU load band, so a busier week does not look like worse cooling.",
-    "release.v1_14_0.cooling.baseline":
-      "A recorded change also starts a new baseline from the next day, so recent temperatures are no longer compared with the earlier configuration. The new baseline needs 7 days with idle readings. Recorded history is kept.",
-    "release.v1_14_0.cooling.note":
-      "Cooling Insight is a Windows feature. Recording hardware changes needs the DuckDB database.",
-    "release.v1_14_0.cooling.link": "How Cooling Insight compares temperatures",
-    "release.v1_14_0.cooling.temperature.name": "CPU temperature",
-    "release.v1_14_0.cooling.temperature.value": "Always compared",
-    "release.v1_14_0.cooling.recorded.name": "CPU package power, fan speed",
-    "release.v1_14_0.cooling.recorded.value": "When recorded on both sides",
-    "release.v1_14_0.cooling.ambient.name":
-      "Temperature above ambient, rise per watt",
-    "release.v1_14_0.cooling.ambient.value": "With a SwitchBot Meter",
-    "release.v1_14_0.more.title": "Linux package and supported hardware",
-    "release.v1_14_0.more.arch.title": "Arch Linux and Manjaro",
-    "release.v1_14_0.more.arch.body":
-      "Releases include a PKGBUILD, and the install script uses it instead of the AppImage. The app does not update itself when installed this way, so run the script again to update.",
-    "release.v1_14_0.more.kraken.title": "NZXT Kraken 2023 Elite on Windows",
-    "release.v1_14_0.more.kraken.body":
-      "Coolant temperature, fan speed, and pump speed are shown as experimental readings. They appear only while another program, such as NZXT CAM, is polling the cooler, and are not recorded.",
-    "release.v1_14_0.more.radeon.title": "Integrated Radeon GPUs",
-    "release.v1_14_0.more.radeon.body":
-      "On Windows, an integrated Radeon GPU that drives no display now reports its temperature and clocks. If you had selected this GPU, select it once more.",
-    "release.v1_14_0.more.help.title": "Help in Insights",
-    "release.v1_14_0.more.help.body":
-      "Every tab of the Insights screen has a Help button that explains what the tab is for, how to use it, and what the values mean.",
-    "release.v1_14_0.update.title": "Before you update",
-    "release.v1_14_0.update.downgrade.title": "Returning to v1.13.x",
-    "release.v1_14_0.update.downgrade.body":
-      "v1.14.0 upgrades the history database the first time it starts, and v1.13.x cannot open it afterwards. If you might go back, quit the app and copy its data folder before updating.",
-    "release.v1_14_0.update.downgrade.link":
-      "Steps for going back without losing history",
-    "release.v1_14_0.update.database.title": "History in SQLite",
-    "release.v1_14_0.update.database.body":
-      "Support for SQLite is ending. If your history is still in SQLite, a notice asks you to convert it to DuckDB and shows the free space it needs, about three times the size of the database. You can choose Later in v1.14.0. An upcoming version will require the conversion.",
-    "release.v1_14_0.update.analytics.title": "Product analytics",
-    "release.v1_14_0.update.analytics.body":
-      "If you agreed to share usage counts, the app asks again, because the data now includes which database is in use and why a Windows sensor provider did not answer. Nothing is sent until you agree. If you declined, you are not asked.",
-    "release.v1_14_0.faq.past.q":
-      "Does the Activity tab cover history from before the update?",
-    "release.v1_14_0.faq.past.a":
-      "Yes, process history from the last 30 days is included. App icons appear only on Windows, and only for activity recorded from v1.14.0.",
-    "release.v1_14_0.faq.missing.q":
-      "Why is an app missing from the Activity tab?",
-    "release.v1_14_0.faq.missing.a":
-      "It may not have used enough of the CPU or GPU for 5 minutes in total. Recording also has to be on, and the app has to be running at the time. If your history is still in SQLite, convert it under Settings → Insights first.",
-    "release.v1_14_0.faq.changes.q":
-      "What happens to hardware changes I already recorded?",
-    "release.v1_14_0.faq.changes.a":
-      "They also start a new baseline, and you can open the before/after comparison for them. Daily records are kept for about 400 days, so older changes cannot be compared.",
-    "release.v1_14_0.faq.guide":
-      "Activity and database conversion in the setup guide",
+      "Your PC ran hot last night. Which app was putting load on it? The Activity tab, new in Insights in v1.14.0, lets you look back at the apps that kept the CPU or GPU busy, and when.",
+    "release.v1_14_0.history.title": "Timeline of the day",
+    "release.v1_14_0.history.body":
+      "Open Activity in Insights to see, day by day, the apps that put load on the CPU or GPU. Times when you were away from the PC are included, as long as HardwareVisualizer was recording.",
+    "release.v1_14_0.history.example":
+      "In the screen below, game.exe used the GPU from 8:04 PM to 10:11 PM, and recorder.exe joined in partway through. The rise in CPU usage earlier in the evening matches compiler.exe.",
+    "release.v1_14_0.history.alt":
+      "The Activity tab in Insights: a timeline of December 27 with the PC's CPU and GPU usage and a bar for each app, and cards for recorder.exe and game.exe below it",
+    "release.v1_14_0.history.caption":
+      "The History view. The app names and values are sample data.",
+    "release.v1_14_0.history.usage.title": "PC usage",
+    "release.v1_14_0.history.usage.body":
+      "The two graphs at the top show the CPU and GPU usage of the whole PC.",
+    "release.v1_14_0.history.bar.title": "App bars",
+    "release.v1_14_0.history.bar.body":
+      "Each bar covers the time when that app kept the CPU or GPU busy.",
+    "release.v1_14_0.history.color.title": "Bar colors",
+    "release.v1_14_0.history.color.body":
+      "Teal means the app mainly used the CPU, and yellow means it mainly used the GPU.",
+    "release.v1_14_0.card.title": "Usage and temperature of each activity",
+    "release.v1_14_0.card.body":
+      "Below the timeline there is a card for each activity. It shows the app's average and maximum CPU and GPU usage, along with the highest temperature and power of the PC during that time.",
+    "release.v1_14_0.card.overlap":
+      "If another app was putting load on the PC at the same time, the card names it. Temperature and power are readings of the whole PC, so they are not always the result of one app.",
+    "release.v1_14_0.card.alt":
+      "Card for game.exe, 8:04 PM to 10:11 PM: average GPU usage 84.1%, maximum GPU temperature 75.8 °C, active at the same time as recorder.exe",
+    "release.v1_14_0.card.caption": "The card for game.exe (sample data).",
+    "release.v1_14_0.graphs.title": "Graphs for the same time",
+    "release.v1_14_0.graphs.body":
+      "See graphs for this time on a card opens the same period in Snapshot. Choose a reading such as usage, temperature, or power under Data Type to see when it rose and when it fell. The processes recorded in that period are listed below the graph.",
+    "release.v1_14_0.graphs.example":
+      "In this example, the GPU went from 38 °C to about 70 °C in the first 25 minutes of the game, then stayed between 70 and 75 °C.",
+    "release.v1_14_0.graphs.alt":
+      "GPU temperature graph from 8:04 PM to 10:11 PM in Snapshot, rising from 38 °C and staying between 70 and 75 °C",
+    "release.v1_14_0.graphs.caption":
+      "Snapshot with GPU temperature selected (sample data).",
+    "release.v1_14_0.compare.title": "Comparison by app",
+    "release.v1_14_0.compare.body":
+      "To find out which app tends to come with high temperatures, switch to Compare apps. It sums up the selected range in one row per app, with the total time under load and the average and maximum usage.",
+    "release.v1_14_0.compare.example":
+      "The columns on the right show a PC reading of your choice, such as CPU temperature or GPU power. Select a column header to sort by it. Sorted by maximum CPU temperature, this example has render.exe at the top with 92.9 °C.",
+    "release.v1_14_0.compare.alt":
+      "Compare apps table sorted by maximum CPU temperature: render.exe 92.9 °C, compiler.exe 84.3 °C, game.exe 78.7 °C, recorder.exe 78.7 °C",
+    "release.v1_14_0.compare.caption":
+      "The Compare apps view over 7 days (sample data).",
+    "release.v1_14_0.conditions.title": "What is listed",
+    "release.v1_14_0.conditions.body":
+      "Activity is built from the history that HardwareVisualizer records while it is running. Process history from before the update to v1.14.0 is included too.",
+    "release.v1_14_0.conditions.database":
+      "If your history is still in the earlier SQLite database, convert it to DuckDB under Settings → Insights first.",
+    "release.v1_14_0.conditions.guide": "Activity in the setup guide",
+    "release.v1_14_0.conditions.apps.name": "Apps",
+    "release.v1_14_0.conditions.apps.value":
+      "Used at least 25% of the CPU or 20% of the GPU for 5 minutes in total",
+    "release.v1_14_0.conditions.range.name": "Range",
+    "release.v1_14_0.conditions.range.value": "1, 7, 14, or 30 days",
+    "release.v1_14_0.conditions.database.name": "Database",
+    "release.v1_14_0.conditions.database.value": "DuckDB",
+    "release.v1_14_0.conditions.detail.title":
+      "How activity and usage are counted",
+    "release.v1_14_0.conditions.detail.activity":
+      "Pauses of up to 5 minutes count as the same activity. It is not a record of when an app was started or closed.",
+    "release.v1_14_0.conditions.detail.usage":
+      "Processes with the same name are added together. Only the processes that used the most in each minute are recorded, so real usage can be higher than shown. GPU usage adds up all GPUs and engines, so it can exceed 100%.",
+    "release.v1_14_0.conditions.detail.icons":
+      "App icons appear only on Windows, for activity recorded from v1.14.0.",
     "release.v1_14_0.final.title": "HardwareVisualizer v1.14.0",
     "release.v1_14_0.final.body":
-      "Available for Windows, macOS, and Linux. See the release notes for every user-facing change.",
+      "Available for Windows, macOS, and Linux. The release notes list the other changes, such as GPU clocks, and what to check before you update.",
     "release.v1_12_0.status": "HardwareVisualizer v1.12.0",
     "release.v1_12_0.announcement":
       "HardwareVisualizer v1.12.0: Windows sensor service, 1-year Insights and more sensors",
@@ -1022,97 +1003,81 @@ export const ui = {
     "release.related.specs": "システム要件",
     "release.v1_14_0.status": "HardwareVisualizer v1.14.0",
     "release.v1_14_0.announcement":
-      "HardwareVisualizer v1.14.0：アクティビティ履歴、GPUクロック、冷却の前後比較",
+      "HardwareVisualizer v1.14.0：アプリごとのアクティビティ履歴を追加",
     "release.v1_14_0.meta.title":
-      "アプリごとのアクティビティ履歴とGPUクロック | HardwareVisualizer",
+      "アプリごとのCPU・GPUアクティビティ履歴 | HardwareVisualizer",
     "release.v1_14_0.meta.description":
-      "HardwareVisualizer v1.14.0の更新内容を紹介。アプリがCPUやGPUを使い続けた時間帯の表示、GPUのコア・メモリクロックの記録、ハードウェア変更の前後での冷却の比較を追加しました。",
-    "release.v1_14_0.hero.title": "アプリごとのアクティビティ履歴とGPUクロック",
+      "どのアプリが、いつCPUやGPUに負荷をかけ、PCの温度がどこまで上がったのか。HardwareVisualizer v1.14.0でインサイトに加わった「アクティビティ」タブの見方と使い方を紹介します。",
+    "release.v1_14_0.hero.title": "アプリごとのアクティビティ履歴",
     "release.v1_14_0.hero.body":
-      "インサイトに、アプリがCPUやGPUを使い続けた時間帯を、そのときのPCの温度や電力とあわせて表示するタブが加わりました。GPUクロックは現在値と履歴の両方で確認でき、Cooling Insightではハードウェア変更の前後の日を比べられます。",
-    "release.v1_14_0.activity.title": "インサイトのアクティビティ",
-    "release.v1_14_0.activity.body":
-      "アクティビティタブは、記録した履歴から、ゲーム、レンダリング、ビルドなどの負荷の高い作業を見つけます。「履歴」では時間帯ごとに、アプリのCPU・GPU使用率とPCの温度・電力を日ごとに表示します。「アプリ別に比較」では同じ期間をアプリごとにまとめ、温度や電力が最も高かったアプリを確認できます。",
-    "release.v1_14_0.activity.snapshot":
-      "「この時間帯のグラフを見る」を選ぶと、同じ期間をスナップショットで開きます。スナップショットのグラフでは、CPU・メモリ使用率に加えて、CPU温度、電力、GPUごとの値も選べるようになりました。",
-    "release.v1_14_0.activity.note":
-      "アプリの起動と終了の記録ではありません。記録するのは1分ごとに使用率が上位のプロセスだけなので、実際の使用率は表示より高い場合があります。温度と電力は、アプリ単体ではなくPC全体の値です。",
-    "release.v1_14_0.activity.load.name": "表示の対象",
-    "release.v1_14_0.activity.load.value":
-      "CPUの25%以上、またはGPUの20%以上を合計5分以上",
-    "release.v1_14_0.activity.range.name": "表示期間",
-    "release.v1_14_0.activity.range.value": "1日、7日、14日、30日",
-    "release.v1_14_0.activity.database.name": "データベース",
-    "release.v1_14_0.activity.database.value": "DuckDB",
-    "release.v1_14_0.clocks.title": "GPUクロック",
-    "release.v1_14_0.clocks.body":
-      "パフォーマンス画面のGPUカードに、コアとメモリの現在のクロックを表示します。新しい「GPU クロック」パネルでは、直近60秒をグラフで確認できます。インサイトには1分ごとの平均・最大・最小を記録します。値があるのは、v1.14.0で記録を始めた日からです。",
-    "release.v1_14_0.clocks.limit":
-      "NVIDIAのGPUでは、クロックを抑えている理由（電力上限、温度上限、ハードウェアによる減速）もカードに表示します。現在の状態のみで、履歴には記録しません。",
-    "release.v1_14_0.clocks.note":
-      "保存済みのレイアウトでは、パネルは非表示です。レイアウトの編集中に「非表示のパネル」から表示してください。",
-    "release.v1_14_0.clocks.table.caption": "GPUクロックの対応状況",
-    "release.v1_14_0.clocks.table.gpu": "GPU",
-    "release.v1_14_0.clocks.table.none": "非対応",
-    "release.v1_14_0.clocks.table.nvidia": "対応（抑えている理由も表示）",
-    "release.v1_14_0.clocks.table.amd": "対応",
-    "release.v1_14_0.clocks.table.note":
-      "AMDのクロックは、単体のグラフィックボードではまだ動作を確認していません。macOSではクロックを取得できません。",
-    "release.v1_14_0.cooling.title": "ハードウェア変更の前後比較",
-    "release.v1_14_0.cooling.body":
-      "クーラー、グリス、ファンなどを変更した日を記録すると、Cooling Insightがその前後それぞれ最大7日分の記録を比べます。同じCPU負荷帯どうしで比べるので、負荷の高かった週が冷却の悪化に見えることはありません。",
-    "release.v1_14_0.cooling.baseline":
-      "変更を記録すると、翌日から新しいベースラインも取り直すため、最近の温度を変更前の構成と比べることはなくなります。新しいベースラインには、アイドル時の記録がある日が7日分必要です。これまでの履歴は残ります。",
-    "release.v1_14_0.cooling.note":
-      "Cooling InsightはWindows版の機能です。ハードウェア変更の記録にはDuckDBのデータベースが必要です。",
-    "release.v1_14_0.cooling.link": "Cooling Insightのしくみ",
-    "release.v1_14_0.cooling.temperature.name": "CPU温度",
-    "release.v1_14_0.cooling.temperature.value": "常に比較",
-    "release.v1_14_0.cooling.recorded.name": "CPUパッケージ電力、ファン回転数",
-    "release.v1_14_0.cooling.recorded.value": "前後の両方に記録がある場合",
-    "release.v1_14_0.cooling.ambient.name": "室温との差、1 Wあたりの室温との差",
-    "release.v1_14_0.cooling.ambient.value": "SwitchBot 温湿度計がある場合",
-    "release.v1_14_0.more.title": "Linux向けパッケージと対応ハードウェア",
-    "release.v1_14_0.more.arch.title": "Arch LinuxとManjaro",
-    "release.v1_14_0.more.arch.body":
-      "リリースにPKGBUILDが加わり、インストールスクリプトはAppImageの代わりにこれを使います。この方法で導入したアプリは自動では更新されないため、更新するときはスクリプトをもう一度実行してください。",
-    "release.v1_14_0.more.kraken.title": "WindowsでのNZXT Kraken 2023 Elite",
-    "release.v1_14_0.more.kraken.body":
-      "冷却液の温度、ファンとポンプの回転数を実験的に表示します。値が表示されるのは、NZXT CAMなど別のプログラムがクーラーの値を取得している間だけで、履歴には記録しません。",
-    "release.v1_14_0.more.radeon.title": "内蔵Radeon",
-    "release.v1_14_0.more.radeon.body":
-      "Windowsで、ディスプレイを接続していない内蔵Radeonの温度とクロックも取得できるようになりました。このGPUを選択していた場合は、もう一度選択してください。",
-    "release.v1_14_0.more.help.title": "インサイトのヘルプ",
-    "release.v1_14_0.more.help.body":
-      "インサイト画面のすべてのタブに、用途、使い方、値の意味を説明するヘルプボタンを追加しました。",
-    "release.v1_14_0.update.title": "更新前の確認事項",
-    "release.v1_14_0.update.downgrade.title": "v1.13.xへの差し戻し",
-    "release.v1_14_0.update.downgrade.body":
-      "v1.14.0は初回起動時に履歴のデータベースを更新し、更新後のデータベースはv1.13.xでは開けません。戻す可能性がある場合は、更新前にアプリを終了し、データフォルダーをコピーしてください。",
-    "release.v1_14_0.update.downgrade.link": "履歴を失わずに戻す手順",
-    "release.v1_14_0.update.database.title": "SQLiteの履歴",
-    "release.v1_14_0.update.database.body":
-      "SQLiteへの対応は終了する予定です。履歴をSQLiteで保存している場合は、DuckDBへの変換の案内と、必要な空き容量（データベースの約3倍）を表示します。v1.14.0では「後で」を選べます。今後のバージョンでは変換が必須になります。",
-    "release.v1_14_0.update.analytics.title": "プロダクトアナリティクス",
-    "release.v1_14_0.update.analytics.body":
-      "利用回数の共有に同意していた場合は、改めて確認します。送信内容に、使用中のデータベースの種類と、Windowsのセンサープロバイダーが応答しなかった理由が加わったためです。同意するまで何も送信しません。「共有しない」を選んでいた環境には確認しません。",
-    "release.v1_14_0.faq.past.q":
-      "更新前の履歴もアクティビティに表示されますか？",
-    "release.v1_14_0.faq.past.a":
-      "はい。過去30日以内のプロセス履歴が対象です。アプリのアイコンは、Windowsでv1.14.0以降に記録したアクティビティにだけ表示します。",
-    "release.v1_14_0.faq.missing.q":
-      "アクティビティに表示されないアプリがあるのはなぜですか？",
-    "release.v1_14_0.faq.missing.a":
-      "CPUやGPUの使用率が、条件を満たす状態で合計5分に達していない可能性があります。また、その時間にHardwareVisualizerが起動していて、記録がオンになっている必要があります。履歴をSQLiteで保存している場合は、先に「設定 → インサイト」で変換してください。",
-    "release.v1_14_0.faq.changes.q":
-      "すでに記録したハードウェア変更はどうなりますか？",
-    "release.v1_14_0.faq.changes.a":
-      "記録済みの変更でもベースラインを取り直し、前後比較を開けます。日ごとの記録の保存期間は約400日のため、それより古い変更は比較できません。",
-    "release.v1_14_0.faq.guide":
-      "導入ガイドのアクティビティとデータベースの変換",
+      "昨日の夜、PCが熱くなっていたとき、どのアプリが負荷をかけていたのか。v1.14.0でインサイトに加わった「アクティビティ」タブでは、CPUやGPUを使い続けたアプリとその時間帯を、あとから確認できます。",
+    "release.v1_14_0.history.title": "1日のタイムライン",
+    "release.v1_14_0.history.body":
+      "インサイトの「アクティビティ」を開くと、CPUやGPUに負荷をかけたアプリが日ごとに並びます。PCの前にいなかった時間も、HardwareVisualizerが記録していれば確認できます。",
+    "release.v1_14_0.history.example":
+      "下の画面では、20:04から22:11までgame.exeがGPUを使い、途中からrecorder.exeも動いていたことがわかります。18時台にCPU使用率が上がった時間は、compiler.exeの時間帯と重なっています。",
+    "release.v1_14_0.history.alt":
+      "インサイトのアクティビティタブ。12月27日のタイムラインにPC全体のCPU・GPU使用率とアプリごとの帯、その下にrecorder.exeとgame.exeのカードを表示",
+    "release.v1_14_0.history.caption":
+      "「履歴」の画面。アプリ名と数値はサンプルデータです。",
+    "release.v1_14_0.history.usage.title": "PC全体の使用率",
+    "release.v1_14_0.history.usage.body":
+      "上の2本のグラフは、PC全体のCPU使用率とGPU使用率です。",
+    "release.v1_14_0.history.bar.title": "アプリの帯",
+    "release.v1_14_0.history.bar.body":
+      "帯の範囲が、そのアプリがCPUやGPUを使い続けた時間帯です。",
+    "release.v1_14_0.history.color.title": "帯の色",
+    "release.v1_14_0.history.color.body":
+      "青緑は主にCPUを、黄色は主にGPUを使っていたことを示します。",
+    "release.v1_14_0.card.title": "時間帯ごとの使用率と温度",
+    "release.v1_14_0.card.body":
+      "タイムラインの下には、時間帯ごとのカードが並びます。アプリのCPU・GPU使用率の平均と最大に加えて、その間にPCの温度と電力がどこまで上がったかを確認できます。",
+    "release.v1_14_0.card.overlap":
+      "同じ時間帯に別のアプリも負荷をかけていた場合は、その名前も表示します。温度と電力はPC全体の値なので、1つのアプリだけが原因とは限りません。",
+    "release.v1_14_0.card.alt":
+      "game.exeのカード。20:04から22:11まで、GPU使用率は平均84.1%、GPU温度は最大75.8℃、同じ時間帯にrecorder.exeを使用",
+    "release.v1_14_0.card.caption": "game.exeのカード（サンプルデータ）。",
+    "release.v1_14_0.graphs.title": "その時間帯のグラフ",
+    "release.v1_14_0.graphs.body":
+      "カードの「この時間帯のグラフを見る」を選ぶと、同じ時間帯がスナップショットで開きます。「データタイプ」で使用率、温度、電力などを選ぶと、値が上がり始めた時刻や下がった時刻を確認できます。グラフの下には、その時間帯に記録したプロセスも表示します。",
+    "release.v1_14_0.graphs.example":
+      "この例では、ゲームを始めてから約25分でGPU温度が38℃から70℃前後まで上がり、その後は70〜75℃で推移しています。",
+    "release.v1_14_0.graphs.alt":
+      "スナップショットで表示した20:04から22:11までのGPU温度のグラフ。38℃から上がり、70〜75℃で推移",
+    "release.v1_14_0.graphs.caption":
+      "スナップショットでGPU温度を選んだ画面（サンプルデータ）。",
+    "release.v1_14_0.compare.title": "アプリ別の比較",
+    "release.v1_14_0.compare.body":
+      "どのアプリを使うと温度が高くなりやすいかを調べるときは、「アプリ別に比較」に切り替えます。選んだ期間の記録をアプリごとに1行でまとめ、負荷の合計時間と、使用率の平均・最大を表示します。",
+    "release.v1_14_0.compare.example":
+      "右端の列には、CPU温度やGPU電力など、選んだPCの値を表示します。列の見出しを選ぶと並べ替えられます。CPU温度の最大で並べ替えたこの例では、92.9℃のrender.exeが一番上に来ています。",
+    "release.v1_14_0.compare.alt":
+      "CPU温度の最大で並べ替えた「アプリ別に比較」の表。render.exeが92.9℃、compiler.exeが84.3℃、game.exeとrecorder.exeが78.7℃",
+    "release.v1_14_0.compare.caption":
+      "7日間の記録を「アプリ別に比較」で表示した画面（サンプルデータ）。",
+    "release.v1_14_0.conditions.title": "表示の条件",
+    "release.v1_14_0.conditions.body":
+      "アクティビティは、HardwareVisualizerが起動中に記録した履歴から表示します。v1.14.0に更新する前のプロセス履歴も対象です。",
+    "release.v1_14_0.conditions.database":
+      "履歴を以前のSQLiteデータベースに保存している場合は、先に「設定 → インサイト」でDuckDBに変換してください。",
+    "release.v1_14_0.conditions.guide": "導入ガイドのアクティビティの説明",
+    "release.v1_14_0.conditions.apps.name": "表示するアプリ",
+    "release.v1_14_0.conditions.apps.value":
+      "CPUの25%以上、またはGPUの20%以上を合計5分以上使ったアプリ",
+    "release.v1_14_0.conditions.range.name": "期間",
+    "release.v1_14_0.conditions.range.value": "1日、7日、14日、30日",
+    "release.v1_14_0.conditions.database.name": "データベース",
+    "release.v1_14_0.conditions.database.value": "DuckDB",
+    "release.v1_14_0.conditions.detail.title": "時間帯と使用率の数え方",
+    "release.v1_14_0.conditions.detail.activity":
+      "5分以内の中断は、同じ時間帯にまとめます。アプリの起動と終了の記録ではありません。",
+    "release.v1_14_0.conditions.detail.usage":
+      "同じ名前のプロセスは合算します。記録するのは1分ごとに使用率が上位のプロセスだけなので、実際の使用率は表示より高い場合があります。GPU使用率はすべてのGPUとエンジンの合計のため、100%を超えることがあります。",
+    "release.v1_14_0.conditions.detail.icons":
+      "アプリのアイコンは、Windowsでv1.14.0以降に記録したアクティビティにだけ表示します。",
     "release.v1_14_0.final.title": "HardwareVisualizer v1.14.0",
     "release.v1_14_0.final.body":
-      "Windows、macOS、Linuxで利用できます。変更点の一覧は更新履歴に掲載しています。",
+      "Windows、macOS、Linuxで利用できます。GPUクロックの表示などのほかの変更と、更新前の確認事項は更新履歴に掲載しています。",
     "release.v1_12_0.status": "HardwareVisualizer v1.12.0",
     "release.v1_12_0.announcement":
       "HardwareVisualizer v1.12.0：Windowsセンサーサービス、インサイトの1年表示、対応センサーの追加",

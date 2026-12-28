@@ -33,14 +33,9 @@ for (const lang of ["en", "ja"] as const) {
     await expect(
       page.locator(`main a[href="${prefix}/guide/#history"]`),
     ).toHaveCount(1);
-    await expect(
-      page.locator(`main a[href="${prefix}/guide/#downgrade"]`),
-    ).toHaveCount(1);
-    await expect(
-      page.locator(
-        `main a[href="${prefix}/cooling-insight/#hardware-changes"]`,
-      ),
-    ).toHaveCount(1);
+    // One screenshot per step, each with its light and dark version.
+    await expect(page.locator("main .release-screenshot")).toHaveCount(4);
+    await expect(page.locator("main .release-screenshot img")).toHaveCount(8);
 
     await page.goto(`${prefix}/changelog/${article.version}/`);
     await expect(
