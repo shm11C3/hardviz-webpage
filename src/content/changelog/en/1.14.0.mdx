@@ -32,6 +32,7 @@ The [v1.14.0 article](https://hardviz.com/releases/activity-history/) describes 
 - **If your history is still in SQLite, a notice asks you to convert it.** Support for SQLite is ending, and an upcoming version will require the conversion. In v1.14.0 you can still choose "Later". The notice shows the free space the conversion needs, and returns after each update and a week after your last answer.
 - **If you share product analytics, the app asks again.** The data now includes which database is in use and why a Windows sensor provider did not answer. Nothing is sent until you agree. If you declined before, you are not asked. See [Security and data](/security/#product-analytics).
 - **Recorded hardware changes now restart the cooling baseline.** This also applies to changes you recorded in v1.13.x. Recorded history is not deleted.
+- **If you pinned the app to the Windows taskbar, pin it again after updating.** This applies to MSI and Winget installs. An MSI upgrade could leave an existing pin with a blank icon. Unpin the app and pin it once more; pins made from v1.14.0 on use an icon that upgrades do not remove ([#3293](https://github.com/shm11C3/HardwareVisualizer/pull/3293)).
 
 ## Activity in Insights
 
