@@ -5,6 +5,7 @@
 // then replace NEW with the release-specific namespace.
 // Add a "<slug>" entry with version and publishedAt to src/data/releases.ts.
 // Add the same "<slug>" with its title and summary keys to src/data/blogPosts.ts.
+// Write about one feature; other changes go in the changelog (docs/release-blog.md).
 // Japanese Hero/H1/H2 copy: omit sentence-final punctuation and avoid unnecessary commas.
 // Once a real 1200×630 share image exists in public/, add these props to ReleaseLayout:
 // ogImage="/releases/NEW-og.png" ogImageAlt={t("release.NEW.ogImageAlt")}
@@ -33,7 +34,7 @@ const article = releaseArticles["<slug>"];
   contentsLabel={t("release.NEW.contents")}
   sections={[
     { id: "main-feature", label: t("release.NEW.main.label") },
-    { id: "other-changes", label: t("release.NEW.other.title") },
+    { id: "reading", label: t("release.NEW.reading.title") },
   ]}
   closing={{
     title: t("release.NEW.closing.title"),
@@ -44,14 +45,16 @@ const article = releaseArticles["<slug>"];
     <p class="section-name">{t("release.NEW.main.label")}</p>
     <h2 id="main-feature-heading">{t("release.NEW.main.title")}</h2>
     <p class="section-intro">{t("release.NEW.main.body")}</p>
-    <!-- Optional: ReleaseScreenshot, after adding a real image and localized caption. -->
+    <!-- ReleaseScreenshot with a real image and localized alt/caption. Required if the feature has a screen. -->
     <details>
       <summary>{t("release.NEW.main.details.title")}</summary>
       <p>{t("release.NEW.main.details.body")}</p>
     </details>
   </section>
-  <section id="other-changes" class="supporting-section" aria-labelledby="other-heading">
-    <h2 id="other-heading">{t("release.NEW.other.title")}</h2>
-    <p class="section-intro">{t("release.NEW.other.body")}</p>
+  <section id="reading" class="release-section" aria-labelledby="reading-heading">
+    <h2 id="reading-heading">{t("release.NEW.reading.title")}</h2>
+    <p class="section-intro">{t("release.NEW.reading.body")}</p>
+    <!-- How to read the same feature's screen, with its image. Add or remove steps as needed. -->
   </section>
+  <p class="small-note">{t("release.NEW.otherChanges")} <a class="text-link" href={translatePath(`/changelog/${article.version}`)}>{t("release.NEW.changelog")}</a></p>
 </ReleaseLayout>
