@@ -133,11 +133,11 @@ export const ui = {
     "release.v1_14_0.history.body":
       "Open Activity in Insights to see, day by day, the apps that put load on the CPU or GPU. Times when you were away from the PC are included, as long as HardwareVisualizer was recording.",
     "release.v1_14_0.history.example":
-      "In the screen below, game.exe used the GPU from 8:04 PM to 10:11 PM, and recorder.exe joined in partway through. The rise in CPU usage earlier in the evening matches compiler.exe.",
+      "In the screen below, Cities2.exe (Cities: Skylines II) used the GPU from 3:23 to 3:52, and Cinebench.exe, rustc.exe, and cl.exe overlapped with it. The PC's CPU usage is close to 100% at that time. Cinebench.exe ran again from 4:30, this time mainly on the GPU.",
     "release.v1_14_0.history.alt":
-      "The Activity tab in Insights: a timeline of December 27 with the PC's CPU and GPU usage and a bar for each app, and cards for recorder.exe and game.exe below it",
+      "The Activity tab in Insights: a timeline of December 29 with the PC's CPU and GPU usage and a bar for each of cl.exe, Cinebench.exe, rustc.exe, and Cities2.exe, and cards for cl.exe and Cinebench.exe below it",
     "release.v1_14_0.history.caption":
-      "The History view. The app names and values are sample data.",
+      "The History view in v1.14.0 on Windows. The date follows the language of the system, Japanese in this case.",
     "release.v1_14_0.history.usage.title": "PC usage",
     "release.v1_14_0.history.usage.body":
       "The two graphs at the top show the CPU and GPU usage of the whole PC.",
@@ -154,42 +154,40 @@ export const ui = {
       "If another app was putting load on the PC at the same time, the card names it. Temperature and power are readings of the whole PC, so they are not always the result of one app.",
     "release.v1_14_0.card.alt":
       "Card for game.exe, 8:04 PM to 10:11 PM: average GPU usage 84.1%, maximum GPU temperature 75.8 °C, active at the same time as recorder.exe",
-    "release.v1_14_0.card.caption": "The card for game.exe (sample data).",
+    "release.v1_14_0.card.caption": "A card in the History view (sample data).",
     "release.v1_14_0.graphs.title": "Graphs for the same time",
     "release.v1_14_0.graphs.body":
       "See graphs for this time on a card opens the same period in Snapshot. If the activity is shorter than 5 minutes, the 5 minutes before and after it are included. Choose a reading such as usage, temperature, or power under Data Type to see when it rose and when it fell. The processes recorded in that period are listed below the graph.",
     "release.v1_14_0.graphs.example":
-      "In this example, the GPU went from 38 °C to about 70 °C in the first 25 minutes of the game, then stayed between 70 and 75 °C.",
+      "This example shows the GPU temperature while Cities2.exe was in use. It rose from about 42 °C soon after the start, then stayed between about 48 and 61 °C.",
     "release.v1_14_0.graphs.alt":
-      "GPU temperature graph from 8:04 PM to 10:11 PM in Snapshot, rising from 38 °C and staying between 70 and 75 °C",
-    "release.v1_14_0.graphs.caption":
-      "Snapshot with GPU temperature selected (sample data).",
+      "GPU temperature graph from 3:23 to 3:52 in Snapshot, with NVIDIA GeForce RTX 5080 Temperature selected as the data type, rising from about 42 °C and staying between about 48 and 61 °C",
+    "release.v1_14_0.graphs.caption": "Snapshot with GPU temperature selected.",
     "release.v1_14_0.compare.title": "Comparison by app",
     "release.v1_14_0.compare.body":
       "To find out which app tends to come with high temperatures, switch to Compare apps. It sums up the selected range in one row per app, with the total time under load and the average and maximum usage.",
     "release.v1_14_0.compare.example":
-      "The columns on the right show a PC reading of your choice, such as CPU temperature or GPU power. Select a column header to sort by it. Sorted by maximum CPU temperature, this example has render.exe at the top with 92.9 °C.",
+      "The columns on the right show a PC reading of your choice, such as CPU temperature or GPU power. Select a column header to sort by it. Sorted by maximum CPU temperature, this example has Cities2.exe and Cinebench.exe at the top with 87.0 °C.",
     "release.v1_14_0.compare.alt":
-      "Compare apps table sorted by maximum CPU temperature: render.exe 92.9 °C, compiler.exe 84.3 °C, game.exe 78.7 °C, recorder.exe 78.7 °C",
+      "Compare apps table sorted by maximum CPU temperature: Cities2.exe 87.0 °C, Cinebench.exe 87.0 °C, rustc.exe 85.0 °C, cl.exe 85.0 °C, FlightSimulator2024.exe 83.0 °C",
     "release.v1_14_0.compare.caption":
-      "The Compare apps view over 7 days (sample data).",
+      "The top five rows of Compare apps over 7 days.",
     "release.v1_14_0.conditions.title": "What is listed",
     "release.v1_14_0.conditions.body":
-      "Activity is built from the history that HardwareVisualizer records while it is running. Process history from before the update to v1.14.0 is included too.",
+      "An app is listed when it reaches the CPU or the GPU usage in the table for the time shown. The CPU limit depends on the number of CPU threads, and is about one thread's worth for 5 minutes in total.",
+    "release.v1_14_0.conditions.records":
+      "Activity is built from the history that HardwareVisualizer records while it is running, for the last 1, 7, 14, or 30 days. Process history from before the update to v1.14.0 is included too.",
     "release.v1_14_0.conditions.database":
-      "If your history is still in the earlier SQLite database, convert it to DuckDB under Settings → Insights first.",
+      "The DuckDB database is required. If your history is still in the earlier SQLite database, convert it under Settings → Insights first.",
     "release.v1_14_0.conditions.guide": "Activity in the setup guide",
-    "release.v1_14_0.conditions.apps.name": "Apps",
-    "release.v1_14_0.conditions.apps.value":
-      "Used about one CPU thread or more, or at least 20% of the GPU, for 5 minutes in total. For a heavy load, 1 minute is enough.",
-    "release.v1_14_0.conditions.range.name": "Range",
-    "release.v1_14_0.conditions.range.value": "1, 7, 14, or 30 days",
-    "release.v1_14_0.conditions.database.name": "Database",
-    "release.v1_14_0.conditions.database.value": "DuckDB",
+    "release.v1_14_0.conditions.table.caption": "App usage needed to be listed",
+    "release.v1_14_0.conditions.table.target": "Used",
+    "release.v1_14_0.conditions.table.total": "5 minutes in total",
+    "release.v1_14_0.conditions.table.heavy": "1 minute",
+    "release.v1_14_0.conditions.table.cpu": "CPU ({threads} threads)",
+    "release.v1_14_0.conditions.table.atLeast": "{percent}% or more",
     "release.v1_14_0.conditions.detail.title":
       "How activity and usage are counted",
-    "release.v1_14_0.conditions.detail.rule":
-      "One CPU thread is a small share of a CPU with many threads: about 6% with 16. A heavy load is at least 50% of the GPU, or, on a CPU with 15 or more threads, at least 25% of the CPU. With fewer threads, the CPU limit is higher.",
     "release.v1_14_0.conditions.detail.activity":
       "Pauses of up to 5 minutes count as the same activity. It is not a record of when an app was started or closed.",
     "release.v1_14_0.conditions.detail.usage":
@@ -1017,11 +1015,10 @@ export const ui = {
     "release.v1_14_0.history.body":
       "インサイトの「アクティビティ」を開くと、CPUやGPUに負荷をかけたアプリが日ごとに並びます。PCの前にいなかった時間も、HardwareVisualizerが記録していれば確認できます。",
     "release.v1_14_0.history.example":
-      "下の画面では、20:04から22:11までgame.exeがGPUを使い、途中からrecorder.exeも動いていたことがわかります。18時台にCPU使用率が上がった時間は、compiler.exeの時間帯と重なっています。",
+      "下の画面では、3:23から3:52までCities2.exe（Cities: Skylines II）がGPUを使い、Cinebench.exe、rustc.exe、cl.exeの時間帯も重なっています。PC全体のCPU使用率も、この間は100%近くまで上がりました。4:30からは再びCinebench.exeが動き、今度は主にGPUを使っています。",
     "release.v1_14_0.history.alt":
-      "インサイトのアクティビティタブ。12月27日のタイムラインにPC全体のCPU・GPU使用率とアプリごとの帯、その下にrecorder.exeとgame.exeのカードを表示",
-    "release.v1_14_0.history.caption":
-      "「履歴」の画面。アプリ名と数値はサンプルデータです。",
+      "インサイトのアクティビティタブ。12月29日のタイムラインにPC全体のCPU・GPU使用率と、cl.exe、Cinebench.exe、rustc.exe、Cities2.exeの帯、その下にcl.exeとCinebench.exeのカードを表示",
+    "release.v1_14_0.history.caption": "「履歴」の画面（Windows版のv1.14.0）。",
     "release.v1_14_0.history.usage.title": "PC全体の使用率",
     "release.v1_14_0.history.usage.body":
       "上の2本のグラフは、PC全体のCPU使用率とGPU使用率です。",
@@ -1038,41 +1035,39 @@ export const ui = {
       "同じ時間帯に別のアプリも負荷をかけていた場合は、その名前も表示します。温度と電力はPC全体の値なので、1つのアプリだけが原因とは限りません。",
     "release.v1_14_0.card.alt":
       "game.exeのカード。20:04から22:11まで、GPU使用率は平均84.1%、GPU温度は最大75.8℃、同じ時間帯にrecorder.exeを使用",
-    "release.v1_14_0.card.caption": "game.exeのカード（サンプルデータ）。",
+    "release.v1_14_0.card.caption": "「履歴」のカード（サンプルデータ）。",
     "release.v1_14_0.graphs.title": "その時間帯のグラフ",
     "release.v1_14_0.graphs.body":
       "カードの「この時間帯のグラフを見る」を選ぶと、同じ時間帯がスナップショットで開きます。5分未満の時間帯は、前後5分を含めて開きます。「データタイプ」で使用率、温度、電力などを選ぶと、値が上がり始めた時刻や下がった時刻を確認できます。グラフの下には、その時間帯に記録したプロセスも表示します。",
     "release.v1_14_0.graphs.example":
-      "この例では、ゲームを始めてから約25分でGPU温度が38℃から70℃前後まで上がり、その後は70〜75℃で推移しています。",
+      "この例は、Cities2.exeを使っていた間のGPU温度です。始めの約42℃からすぐに上がり、その後は約48〜61℃で推移しています。",
     "release.v1_14_0.graphs.alt":
-      "スナップショットで表示した20:04から22:11までのGPU温度のグラフ。38℃から上がり、70〜75℃で推移",
-    "release.v1_14_0.graphs.caption":
-      "スナップショットでGPU温度を選んだ画面（サンプルデータ）。",
+      "スナップショットで表示した3:23から3:52までのGPU温度のグラフ。データタイプはNVIDIA GeForce RTX 5080の温度で、約42℃から上がり、約48〜61℃で推移",
+    "release.v1_14_0.graphs.caption": "スナップショットでGPU温度を選んだ画面。",
     "release.v1_14_0.compare.title": "アプリ別の比較",
     "release.v1_14_0.compare.body":
       "どのアプリを使うと温度が高くなりやすいかを調べるときは、「アプリ別に比較」に切り替えます。選んだ期間の記録をアプリごとに1行でまとめ、負荷の合計時間と、使用率の平均・最大を表示します。",
     "release.v1_14_0.compare.example":
-      "右端の列には、CPU温度やGPU電力など、選んだPCの値を表示します。列の見出しを選ぶと並べ替えられます。CPU温度の最大で並べ替えたこの例では、92.9℃のrender.exeが一番上に来ています。",
+      "右端の列には、CPU温度やGPU電力など、選んだPCの値を表示します。列の見出しを選ぶと並べ替えられます。CPU温度の最大で並べ替えたこの例では、87.0℃のCities2.exeとCinebench.exeが上位に来ています。",
     "release.v1_14_0.compare.alt":
-      "CPU温度の最大で並べ替えた「アプリ別に比較」の表。render.exeが92.9℃、compiler.exeが84.3℃、game.exeとrecorder.exeが78.7℃",
+      "CPU温度の最大で並べ替えた「アプリ別に比較」の表。Cities2.exeとCinebench.exeが87.0℃、rustc.exeとcl.exeが85.0℃、FlightSimulator2024.exeが83.0℃",
     "release.v1_14_0.compare.caption":
-      "7日間の記録を「アプリ別に比較」で表示した画面（サンプルデータ）。",
+      "7日間の記録を「アプリ別に比較」で表示した画面の上位5件。",
     "release.v1_14_0.conditions.title": "表示の条件",
     "release.v1_14_0.conditions.body":
-      "アクティビティは、HardwareVisualizerが起動中に記録した履歴から表示します。v1.14.0に更新する前のプロセス履歴も対象です。",
+      "CPUとGPUのどちらかの使用率が、表の値に達した時間で判定します。CPUの条件はスレッド数によって変わり、合計5分以上の場合は約1スレッド分が目安です。",
+    "release.v1_14_0.conditions.records":
+      "アクティビティは、HardwareVisualizerが起動中に記録した履歴から、直近の1日、7日、14日、30日のいずれかの期間で表示します。v1.14.0に更新する前のプロセス履歴も対象です。",
     "release.v1_14_0.conditions.database":
-      "履歴を以前のSQLiteデータベースに保存している場合は、先に「設定 → インサイト」でDuckDBに変換してください。",
+      "DuckDBのデータベースが必要です。履歴を以前のSQLiteデータベースに保存している場合は、先に「設定 → インサイト」で変換してください。",
     "release.v1_14_0.conditions.guide": "導入ガイドのアクティビティの説明",
-    "release.v1_14_0.conditions.apps.name": "表示するアプリ",
-    "release.v1_14_0.conditions.apps.value":
-      "CPUを約1スレッド分以上、またはGPUを20%以上使った時間が、合計5分以上あるアプリ。重い負荷は1分だけでも表示します。",
-    "release.v1_14_0.conditions.range.name": "期間",
-    "release.v1_14_0.conditions.range.value": "1日、7日、14日、30日",
-    "release.v1_14_0.conditions.database.name": "データベース",
-    "release.v1_14_0.conditions.database.value": "DuckDB",
+    "release.v1_14_0.conditions.table.caption": "表示に必要なアプリの使用率",
+    "release.v1_14_0.conditions.table.target": "使用対象",
+    "release.v1_14_0.conditions.table.total": "合計5分以上",
+    "release.v1_14_0.conditions.table.heavy": "1分だけでも",
+    "release.v1_14_0.conditions.table.cpu": "CPU（{threads}スレッド）",
+    "release.v1_14_0.conditions.table.atLeast": "{percent}%以上",
     "release.v1_14_0.conditions.detail.title": "時間帯と使用率の数え方",
-    "release.v1_14_0.conditions.detail.rule":
-      "スレッド数の多いCPUでは、1スレッド分は小さな割合です（16スレッドで約6%）。重い負荷とは、GPUを50%以上、または15スレッド以上のCPUを25%以上使った場合です。スレッド数がこれより少ないCPUでは、CPUの条件が高くなります。",
     "release.v1_14_0.conditions.detail.activity":
       "5分以内の中断は、同じ時間帯にまとめます。アプリの起動と終了の記録ではありません。",
     "release.v1_14_0.conditions.detail.usage":

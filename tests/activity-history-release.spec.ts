@@ -36,6 +36,11 @@ for (const lang of ["en", "ja"] as const) {
     // One screenshot per step, each with its light and dark version.
     await expect(page.locator("main .release-screenshot")).toHaveCount(4);
     await expect(page.locator("main .release-screenshot img")).toHaveCount(8);
+    // The listing limits: four CPU thread counts and the GPU.
+    const limits = page.locator("#conditions table tbody tr");
+    await expect(limits).toHaveCount(5);
+    await expect(limits.nth(2).locator("td")).toContainText(["5.6%", "25%"]);
+    await expect(limits.nth(4).locator("td")).toContainText(["20%", "50%"]);
 
     await page.goto(`${prefix}/changelog/${article.version}/`);
     await expect(
