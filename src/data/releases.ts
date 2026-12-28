@@ -16,6 +16,10 @@ export const releaseArticles = {
     version: "1.12.0",
     publishedAt: "2026-11-22",
   },
+  "activity-history": {
+    version: "1.14.0",
+    publishedAt: "2026-12-28",
+  },
 } as const satisfies Record<
   string,
   { version: string; publishedAt: string | null }

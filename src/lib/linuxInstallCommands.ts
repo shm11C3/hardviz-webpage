@@ -31,6 +31,8 @@ export interface LinuxInstallCommands {
   deb: LinuxPackageCommands;
   rpm: LinuxPackageCommands;
   appImage: LinuxPackageCommands;
+  /** The Arch Linux package recipe, built with `makepkg`. */
+  pkgbuild: LinuxPackageCommands;
 }
 
 /**
@@ -43,7 +45,7 @@ function downloadCommand(url: string): string {
 }
 
 function packageCommands(
-  asset: { name: string; browser_download_url: string } | undefined,
+  asset: { name: string; browser_download_url: string } | null | undefined,
   fallbackFile: string,
 ): LinuxPackageCommands {
   if (!asset) {
@@ -94,5 +96,6 @@ export function createLinuxInstallCommands(
       release.platforms.linuxAppImage,
       "HardwareVisualizer_*_amd64.AppImage",
     ),
+    pkgbuild: packageCommands(release.pkgbuild, "PKGBUILD"),
   };
 }

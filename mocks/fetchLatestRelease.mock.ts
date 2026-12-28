@@ -93,6 +93,10 @@ export const mockReleaseData: ReleaseData = {
     name: "install.sh",
     browser_download_url: linuxAssetUrl("install.sh"),
   },
+  pkgbuild: {
+    name: "PKGBUILD",
+    browser_download_url: linuxAssetUrl("PKGBUILD"),
+  },
 };
 
 export function fetchLatestReleaseMock(): Promise<ReleaseData> {

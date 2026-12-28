@@ -5,8 +5,8 @@ title: "Cooling Insight"
 metaTitle: "Cooling Insight: Compare CPU Temperature by Load Over Months | HardwareVisualizer"
 metaDescription: "Cooling Insight compares CPU temperature with your PC's own baseline under similar load, with power, fan speed, and room temperature on one timeline, for up to a year. Windows only."
 lead: "A CPU that is hotter today may simply be working harder, or the room may be warmer. Cooling Insight compares CPU temperature with your PC's own baseline under similar load, over periods of up to a year."
-basedOn: "1.13.0"
-updated: 2026-12-06
+basedOn: "1.14.0"
+updated: 2026-12-28
 ---
 
 ## What it answers
@@ -19,9 +19,9 @@ Cooling Insight is part of the **Insights** screen in the Windows version of Har
 
 ## How the comparison works
 
-**1. A baseline is fixed from your own PC.** The baseline is taken from the first 7 days that each contain at least 30 minutes of idle readings. Until then, the app shows "Establishing baseline" with the number of days collected so far.
+**1. A baseline is fixed from your own PC.** The baseline is taken from the first 7 days that each contain at least 30 minutes of idle readings. After a [hardware change](#hardware-changes) you record, a new one is taken from the days that follow. Until then, the app shows "Establishing baseline" with the number of days collected so far.
 
-**2. Recent days are compared with it.** The recent window is the latest 7 recorded days within the past 30 days. Days when the PC was off do not count.
+**2. Recent days are compared with it.** The recent window is the latest 7 recorded days within the past 30 days. Days when the PC was off do not count, and neither do days up to and including the latest recorded hardware change.
 
 **3. Each load band is compared separately.**
 
@@ -50,6 +50,7 @@ When a band does not have enough readings, it is shown as "Not enough samples to
 - **Thermal Timeline.** CPU temperature as an average with its minimum–maximum range and the baseline, above lanes for CPU load, CPU package power, fan speed, and ambient temperature. Choose 24 hours, 7 days, 30 days, 90 days, or 1 year. The 90-day and 1-year views are built from daily summaries.
 - **Load-Band Comparison.** Baseline and recent temperature side by side for each load band, both as CPU temperature and as temperature above ambient.
 - **What moved with it.** For one load band, whether package power, fan speed, the share of time in that band, and ambient temperature moved along with the temperature.
+- **Before and After a Hardware Change.** For a change you recorded, the days before and after it side by side in each load band. See [Hardware changes](#hardware-changes).
 - **Load × Temperature Explorer.** Each dot is one recorded hour: its average CPU load against its average CPU temperature, with a median for each band.
 - **Data State.** How many minutes of readings each band holds for the baseline and recent windows, and which temperature and ambient sources were used.
 
@@ -58,11 +59,27 @@ When a band does not have enough readings, it is shown as "Not enough samples to
 From v1.13.0 you can record the day you changed hardware: a new CPU cooler, fresh thermal paste, added fans, a different case, or a new CPU or motherboard.
 
 - Choose **Record hardware change**, then set the date, the parts you changed, and an optional note.
-- Each change is marked with a line across every lane of the Thermal Timeline, so you can compare the days before and after it.
+- Each change is marked with a line across every lane of the Thermal Timeline, and each period between changes is drawn with its own baseline.
 - A day holds one record. You can edit or delete a record later, and your recorded history is kept as it is.
 - Recording needs the native DuckDB database. If your history is still in SQLite, convert it under **Settings → Insights**.
 
-Recording a hardware change does not restart the baseline. The comparison described above keeps using the first baseline, whether its days fall before or after the change.
+### A new baseline after a change
+
+From v1.14.0, a recorded change starts a new baseline from the next day. Until 7 days with enough idle readings have been collected, the app shows "Establishing baseline" again, and recent readings are not compared with the earlier configuration.
+
+- This also applies to changes you recorded in v1.13.x.
+- Recorded history is not deleted. If you delete the record of a change, the earlier baseline is used again.
+- Adding another part to a record of the same day does not start the baseline over.
+
+### Before and after
+
+The comparison uses up to 7 recorded days on each side of the change and leaves out the day of the change. If another change is closer than that, the period stops there. While the days after the change are still being collected, the app shows how many it has.
+
+- For each load band, it compares CPU temperature, CPU package power, and the speed of a fan you select.
+- With a SwitchBot Meter recorded on both sides, it also compares temperature above ambient and the temperature rise per watt.
+- A band needs 30 minutes of readings on each side.
+- After a CPU change, the same load band is not the same amount of work. After a motherboard change, fans are not paired. The app says so in both cases.
+- Daily records are kept for about 400 days, so an older change can no longer be compared.
 
 ## Room temperature
 

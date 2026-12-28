@@ -17,8 +17,8 @@ export interface ReleasePlatformAsset {
   signature_url?: string;
 }
 
-/** The Linux install script attached to a release (`install.sh`). */
-export interface ReleaseInstallScript {
+/** A file of a release that the Linux installation guide names. */
+export interface ReleaseFile {
   name: string;
   browser_download_url: string;
 }
@@ -33,10 +33,13 @@ export interface ReleaseData {
    * Present only when the release ships `install.sh`. Optional so that a
    * cache written before this field existed still parses.
    */
-  install_script?: ReleaseInstallScript | null;
+  install_script?: ReleaseFile | null;
+  /** Present only when the release ships an Arch Linux `PKGBUILD`. */
+  pkgbuild?: ReleaseFile | null;
 }
 
 const INSTALL_SCRIPT_ASSET_NAME = "install.sh";
+const PKGBUILD_ASSET_NAME = "PKGBUILD";
 
 const CACHE_DIR = join(process.cwd(), ".cache");
 const CACHE_FILE = join(CACHE_DIR, "github-release.json");
@@ -147,6 +150,17 @@ function toReleasePlatformAsset(
   };
 }
 
+function findReleaseFile(
+  assets: GitHubReleaseAsset[],
+  name: string,
+): ReleaseFile | null {
+  const asset = assets.find((candidate) => candidate.name === name);
+
+  return asset
+    ? { name: asset.name, browser_download_url: asset.browser_download_url }
+    : null;
+}
+
 function parseRelease(data: GitHubRelease): ReleaseData {
   const signatureAssets = new Map<string, GitHubReleaseAsset>();
 
@@ -174,26 +188,21 @@ function parseRelease(data: GitHubRelease): ReleaseData {
     {},
   );
 
-  const installScript = (data.assets || []).find(
-    (asset) => asset.name === INSTALL_SCRIPT_ASSET_NAME,
-  );
-
   return {
     version: data.tag_name?.replace(/^v/, "") || data.name,
     published_at: data.published_at ?? null,
     platforms,
-    install_script: installScript
-      ? {
-          name: installScript.name,
-          browser_download_url: installScript.browser_download_url,
-        }
-      : null,
+    install_script: findReleaseFile(
+      data.assets || [],
+      INSTALL_SCRIPT_ASSET_NAME,
+    ),
+    pkgbuild: findReleaseFile(data.assets || [], PKGBUILD_ASSET_NAME),
   };
 }
 
 /**
  * Release data for a production build that reached neither GitHub nor the
- * cache. It leaves out the mock's Linux assets and install.sh: the Linux
+ * cache. It leaves out the mock's Linux assets, install.sh and PKGBUILD: the Linux
  * installation guide builds commands from those, and commands for the mock's
  * files would download an old release, or a file the next command does not
  * name. Without them, the guide links to the latest release and uses file-name
@@ -207,7 +216,7 @@ async function productionFallbackRelease(): Promise<ReleaseData> {
     ),
   ) as ReleaseData["platforms"];
 
-  return { ...mock, platforms, install_script: null };
+  return { ...mock, platforms, install_script: null, pkgbuild: null };
 }
 
 export async function fetchLatestRelease(): Promise<ReleaseData> {

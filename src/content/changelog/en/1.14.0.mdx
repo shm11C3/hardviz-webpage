@@ -1,0 +1,95 @@
+---
+lang: en
+version: 1.14.0
+date: 2026-12-28
+title: "v1.14.0"
+summary: "Adds an Activity tab to Insights that shows when each app kept the CPU or GPU busy, GPU core and memory clocks live and in history, and a before/after comparison for recorded hardware changes in Cooling Insight."
+highlights:
+  - "An Activity tab in Insights: when each app kept the CPU or GPU busy, and the PC's temperature and power at the time"
+  - "Core and memory clocks of NVIDIA and AMD GPUs, live and in history"
+  - "A before/after comparison for each hardware change, and a new cooling baseline after it"
+  - "An Arch Linux package, and NZXT Kraken 2023 Elite readings on Windows"
+tags:
+  - Release
+  - Insights
+  - GPU
+  - Cooling Insight
+  - Linux
+links:
+  - label: "Read the v1.14.0 article"
+    url: "https://hardviz.com/releases/activity-history/"
+---
+
+## What's New
+
+v1.14.0 adds an **Activity tab** to Insights. It finds the times when one app kept the CPU or GPU busy, such as a game, a render, or a build, and shows the PC's temperature and power at that time. GPU core and memory clocks are now shown live and kept in history, and Cooling Insight compares the days before and after a hardware change.
+
+The [v1.14.0 article](https://hardviz.com/releases/activity-history/) describes the main changes.
+
+## Before you update
+
+- **Back up before you may go back to v1.13.x.** v1.14.0 upgrades the history database the first time it starts, and v1.13.x cannot open it afterwards. If you might return, quit the app and copy the app's [data folder](/guide/#history) before updating. See [Returning to v1.13.x](/guide/#downgrade).
+- **If your history is still in SQLite, a notice asks you to convert it.** Support for SQLite is ending, and an upcoming version will require the conversion. In v1.14.0 you can still choose "Later". The notice shows the free space the conversion needs, and returns after each update and a week after your last answer.
+- **If you share product analytics, the app asks again.** The data now includes which database is in use and why a Windows sensor provider did not answer. Nothing is sent until you agree. If you declined before, you are not asked. See [Security and data](/security/#product-analytics).
+- **Recorded hardware changes now restart the cooling baseline.** This also applies to changes you recorded in v1.13.x. Recorded history is not deleted.
+
+## Activity in Insights
+
+- Added the Activity tab. An app is listed once it used at least 25% of the CPU or 20% of the GPU for 5 minutes in total. Pauses of up to 5 minutes count as the same activity.
+- **History** groups activity by day, with a timeline and a card for each time an app was active. A card shows the app's CPU and GPU usage and the PC's readings at the time.
+- **Compare apps** lists one row per app, with the time under load and the average and maximum of a reading you choose, such as CPU temperature, GPU temperature, or power.
+- **See graphs for this time** opens the same period in Snapshot.
+- Ranges run from 1 to 30 days. The tab also covers process history recorded before the update. It needs the DuckDB database.
+- On Windows, each app is shown with its own icon where one is available. Icons appear for activity recorded from v1.14.0.
+
+## GPU clocks
+
+- Added live core and memory clocks to the GPU card on the Performance screen, and a **GPU clocks** panel that charts the last 60 seconds. On an existing layout the panel starts hidden; show it from **Hidden panels** while editing the layout.
+- Added core and memory clock history to the GPU tabs in Insights, as an average, maximum, and minimum per minute. Values exist from the day v1.14.0 started recording them.
+- Clocks are read on NVIDIA and AMD GPUs on Windows and Linux. Intel and Apple GPUs do not report them.
+- On NVIDIA GPUs, the GPU card names a power limit, a temperature limit, or a hardware slowdown while it holds the clocks down.
+
+## Cooling Insight
+
+- Added a before/after comparison for each recorded hardware change. It compares up to 7 recorded days on each side in every load band: CPU temperature, and, where recorded, temperature above ambient, CPU package power, fan speed, and temperature rise per watt.
+- A recorded hardware change now starts a new baseline from the next day, and recent readings are no longer compared with the earlier configuration. Deleting the record brings the earlier baseline back.
+- The Thermal Timeline draws each period with its own baseline, and the labels of nearby changes no longer overlap.
+
+## Insights
+
+- Added a **Help** button to every tab. It explains what the tab is for, how to use it, and what the values mean.
+- Snapshot can now chart CPU temperature, power, and each GPU's usage, temperature, dedicated memory, and clocks, in addition to CPU and memory usage.
+- The tab list scrolls in a narrow window, so the last tabs are no longer cut off.
+
+## Database
+
+- Added **Old Database Copy** under Settings → Insights. After a conversion, the app keeps the earlier SQLite file, and you can now check its size and delete it.
+- Fixed history recording staying off after an update when an earlier conversion had been interrupted ([#3286](https://github.com/shm11C3/HardwareVisualizer/pull/3286)).
+
+## Sensors and hardware
+
+- Added coolant temperature, fan speed, and pump speed on the NZXT Kraken 2023 Elite on Windows, as an experimental reading. Values appear only while another program, such as NZXT CAM, is polling the cooler.
+- New Performance layouts show the **Cooling and power devices** panel on every OS.
+- An integrated Radeon GPU that drives no display now reports its temperature and clocks on Windows. If you had selected this GPU, select it once more.
+- DIMM temperature on the ODROID-H4 and Protectli VP2430 works with dmidecode 3.7.
+- The notice about missing sensor information now offers the Hardware Compatibility Report, and no longer appears for interruptions shorter than 90 seconds.
+- Settings → Advanced → Windows sensor service says when a motherboard chip was detected but not recognized. The Hardware Compatibility Report names why a sensor did not answer.
+
+## Linux
+
+- Added a package for Arch Linux and Manjaro. The [install script](/download/#installation) uses it instead of the AppImage. The app does not update itself when installed this way; run the script again to update.
+- Fixed the same GPU appearing twice in Insights after updating to v1.13.2 ([#3061](https://github.com/shm11C3/HardwareVisualizer/pull/3061)).
+
+## Reliability and fixes
+
+- Fixed gaps in history and failed sensor reads while the CPU was fully loaded on Windows ([#3131](https://github.com/shm11C3/HardwareVisualizer/pull/3131)).
+- The app restarts itself when the WebView2 browser process exits, instead of leaving a blank window ([#3158](https://github.com/shm11C3/HardwareVisualizer/pull/3158)).
+- A Windows management (WMI) query that does not answer no longer keeps the whole hardware list from loading ([#3241](https://github.com/shm11C3/HardwareVisualizer/pull/3241)).
+- GPU readings that fail are shown as missing instead of as 0 or the previous value ([#3085](https://github.com/shm11C3/HardwareVisualizer/pull/3085)).
+- Fixed Fahrenheit temperatures being converted twice in the Compact view ([#3081](https://github.com/shm11C3/HardwareVisualizer/pull/3081)).
+- Fixed settings that could return to an earlier value after a restart when two were saved at the same time ([#3101](https://github.com/shm11C3/HardwareVisualizer/pull/3101)).
+- Fixed the background image picker not opening with Transparent UI on ([#3108](https://github.com/shm11C3/HardwareVisualizer/pull/3108)).
+- Fixed the selected storage device being forgotten after a restart ([#3082](https://github.com/shm11C3/HardwareVisualizer/pull/3082)).
+- The NVIDIA library is loaded only from the Windows system folder ([#3204](https://github.com/shm11C3/HardwareVisualizer/pull/3204)), and the bundled SQLite is updated to 3.54.1, which includes a security fix ([#3124](https://github.com/shm11C3/HardwareVisualizer/pull/3124)).
+
+**Full Changelog**: [v1.13.2...v1.14.0](https://github.com/shm11C3/HardwareVisualizer/compare/v1.13.2...v1.14.0)
