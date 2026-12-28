@@ -104,11 +104,17 @@ hardware-visualizer
 
 From v1.14.0, each release includes a `PKGBUILD`. Run these commands as a normal user, in an empty folder.
 
-1. Download the `PKGBUILD`.
+1. Install the `base-devel` group, which has the tools for building packages.
+
+```bash
+sudo pacman -S --needed base-devel
+```
+
+2. Download the `PKGBUILD`.
 
 <ShellCommand code={props.linux.pkgbuild.download} />
 
-2. Build and install the package. `makepkg` is part of the `base-devel` group.
+3. Build and install the package. Do not run `makepkg` with `sudo`.
 
 ```bash
 makepkg -si

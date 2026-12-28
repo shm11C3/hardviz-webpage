@@ -104,11 +104,17 @@ hardware-visualizer
 
 v1.14.0以降のリリースには `PKGBUILD` が含まれます。空のフォルダーで、一般ユーザーとして次のコマンドを実行してください。
 
-1. `PKGBUILD` をダウンロードします。
+1. パッケージのビルドに使うツールをまとめた `base-devel` グループをインストールします。
+
+```bash
+sudo pacman -S --needed base-devel
+```
+
+2. `PKGBUILD` をダウンロードします。
 
 <ShellCommand code={props.linux.pkgbuild.download} />
 
-2. パッケージをビルドしてインストールします。`makepkg` は `base-devel` グループに含まれます。
+3. パッケージをビルドしてインストールします。`makepkg` に `sudo` は付けないでください。
 
 ```bash
 makepkg -si
