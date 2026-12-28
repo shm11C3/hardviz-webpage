@@ -144,7 +144,8 @@ CPU, memory, and GPU history can be charted for up to 1 year, and process histor
 
 The **Activity** tab in Insights shows when one app kept the CPU or GPU busy. It needs the native DuckDB database.
 
-- **What is listed.** An app that used at least 25% of the CPU, or 20% of the GPU, for 5 minutes in total. Pauses of up to 5 minutes count as the same activity, and processes with the same name are added together.
+- **What is listed.** An app that used about one CPU thread or more, or at least 20% of the GPU, for 5 minutes in total. The share of the CPU that counts as one thread depends on the PC: about 5.6% with 16 threads, and about 11% with 8. The tab shows the value for your PC. Pauses of up to 5 minutes count as the same activity, and processes with the same name are added together.
+- **Heavy loads.** 1 minute is enough if the app used at least 50% of the GPU, or a large share of the CPU: 25% with 15 or more threads, 45% with 8, and 90% with 4 or fewer. A short load on a few CPU threads is not listed, because updates and virus scans look the same.
 - **Views.** **History** lists each time by day, with the PC's readings at the time. **Compare apps** lists one row per app. Choose 1, 7, 14, or 30 days.
 - **What it is not.** It is not a record of when an app was started or closed. Only the processes that used the most in each minute are recorded, so real usage can be higher than shown. GPU usage adds up all GPUs and engines, so it can exceed 100%.
 

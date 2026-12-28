@@ -36,10 +36,10 @@ The [v1.14.0 article](https://hardviz.com/releases/activity-history/) shows the 
 
 ## Activity in Insights
 
-- Added the Activity tab. An app is listed once it used at least 25% of the CPU or 20% of the GPU for 5 minutes in total. Pauses of up to 5 minutes count as the same activity.
-- **History** groups activity by day, with a timeline and a card for each time an app was active. A card shows the app's CPU and GPU usage and the PC's readings at the time.
+- Added the Activity tab. An app is listed once it used about one CPU thread or more, or at least 20% of the GPU, for 5 minutes in total. A heavy load is listed after 1 minute. Pauses of up to 5 minutes count as the same activity. The [setup guide](/guide/#history) gives the exact limits.
+- **History** groups activity by day, with a timeline and a card for each time an app was active. A card shows the app's CPU and GPU usage and the PC's readings at the time. If the app mainly used the CPU, the card also shows its average as a number of CPU threads.
 - **Compare apps** lists one row per app, with the time under load and the average and maximum of a reading you choose, such as CPU temperature, GPU temperature, or power.
-- **See graphs for this time** opens the same period in Snapshot.
+- **See graphs for this time** opens the same period in Snapshot. If the activity is shorter than 5 minutes, Snapshot also covers the 5 minutes before and after it.
 - Ranges run from 1 to 30 days. The tab also covers process history recorded before the update. It needs the DuckDB database.
 - On Windows, each app is shown with its own icon where one is available. Icons appear for activity recorded from v1.14.0.
 

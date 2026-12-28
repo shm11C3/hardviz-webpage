@@ -157,7 +157,7 @@ export const ui = {
     "release.v1_14_0.card.caption": "The card for game.exe (sample data).",
     "release.v1_14_0.graphs.title": "Graphs for the same time",
     "release.v1_14_0.graphs.body":
-      "See graphs for this time on a card opens the same period in Snapshot. Choose a reading such as usage, temperature, or power under Data Type to see when it rose and when it fell. The processes recorded in that period are listed below the graph.",
+      "See graphs for this time on a card opens the same period in Snapshot. If the activity is shorter than 5 minutes, the 5 minutes before and after it are included. Choose a reading such as usage, temperature, or power under Data Type to see when it rose and when it fell. The processes recorded in that period are listed below the graph.",
     "release.v1_14_0.graphs.example":
       "In this example, the GPU went from 38 °C to about 70 °C in the first 25 minutes of the game, then stayed between 70 and 75 °C.",
     "release.v1_14_0.graphs.alt":
@@ -181,13 +181,15 @@ export const ui = {
     "release.v1_14_0.conditions.guide": "Activity in the setup guide",
     "release.v1_14_0.conditions.apps.name": "Apps",
     "release.v1_14_0.conditions.apps.value":
-      "Used at least 25% of the CPU or 20% of the GPU for 5 minutes in total",
+      "Used about one CPU thread or more, or at least 20% of the GPU, for 5 minutes in total. For a heavy load, 1 minute is enough.",
     "release.v1_14_0.conditions.range.name": "Range",
     "release.v1_14_0.conditions.range.value": "1, 7, 14, or 30 days",
     "release.v1_14_0.conditions.database.name": "Database",
     "release.v1_14_0.conditions.database.value": "DuckDB",
     "release.v1_14_0.conditions.detail.title":
       "How activity and usage are counted",
+    "release.v1_14_0.conditions.detail.rule":
+      "One CPU thread is a small share of a CPU with many threads: about 6% with 16. A heavy load is at least 50% of the GPU, or, on a CPU with 15 or more threads, at least 25% of the CPU. With fewer threads, the CPU limit is higher.",
     "release.v1_14_0.conditions.detail.activity":
       "Pauses of up to 5 minutes count as the same activity. It is not a record of when an app was started or closed.",
     "release.v1_14_0.conditions.detail.usage":
@@ -1039,7 +1041,7 @@ export const ui = {
     "release.v1_14_0.card.caption": "game.exeのカード（サンプルデータ）。",
     "release.v1_14_0.graphs.title": "その時間帯のグラフ",
     "release.v1_14_0.graphs.body":
-      "カードの「この時間帯のグラフを見る」を選ぶと、同じ時間帯がスナップショットで開きます。「データタイプ」で使用率、温度、電力などを選ぶと、値が上がり始めた時刻や下がった時刻を確認できます。グラフの下には、その時間帯に記録したプロセスも表示します。",
+      "カードの「この時間帯のグラフを見る」を選ぶと、同じ時間帯がスナップショットで開きます。5分未満の時間帯は、前後5分を含めて開きます。「データタイプ」で使用率、温度、電力などを選ぶと、値が上がり始めた時刻や下がった時刻を確認できます。グラフの下には、その時間帯に記録したプロセスも表示します。",
     "release.v1_14_0.graphs.example":
       "この例では、ゲームを始めてから約25分でGPU温度が38℃から70℃前後まで上がり、その後は70〜75℃で推移しています。",
     "release.v1_14_0.graphs.alt":
@@ -1063,12 +1065,14 @@ export const ui = {
     "release.v1_14_0.conditions.guide": "導入ガイドのアクティビティの説明",
     "release.v1_14_0.conditions.apps.name": "表示するアプリ",
     "release.v1_14_0.conditions.apps.value":
-      "CPUの25%以上、またはGPUの20%以上を合計5分以上使ったアプリ",
+      "CPUを約1スレッド分以上、またはGPUを20%以上使った時間が、合計5分以上あるアプリ。重い負荷は1分だけでも表示します。",
     "release.v1_14_0.conditions.range.name": "期間",
     "release.v1_14_0.conditions.range.value": "1日、7日、14日、30日",
     "release.v1_14_0.conditions.database.name": "データベース",
     "release.v1_14_0.conditions.database.value": "DuckDB",
     "release.v1_14_0.conditions.detail.title": "時間帯と使用率の数え方",
+    "release.v1_14_0.conditions.detail.rule":
+      "スレッド数の多いCPUでは、1スレッド分は小さな割合です（16スレッドで約6%）。重い負荷とは、GPUを50%以上、または15スレッド以上のCPUを25%以上使った場合です。スレッド数がこれより少ないCPUでは、CPUの条件が高くなります。",
     "release.v1_14_0.conditions.detail.activity":
       "5分以内の中断は、同じ時間帯にまとめます。アプリの起動と終了の記録ではありません。",
     "release.v1_14_0.conditions.detail.usage":
