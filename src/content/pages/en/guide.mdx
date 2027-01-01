@@ -5,8 +5,8 @@ title: "Setup guide"
 metaTitle: "Setup Guide: Install, Sensors, and History | HardwareVisualizer"
 metaDescription: "How to install HardwareVisualizer, enable CPU temperature and motherboard sensors with PawnIO on Windows, set up smartctl, and choose how long history is kept."
 lead: "From installation to sensors and history: what you need to start using HardwareVisualizer, and what each optional component adds."
-basedOn: "1.14.0"
-updated: 2026-12-28
+basedOn: "1.15.0"
+updated: 2027-01-01
 ---
 
 ## Install
@@ -115,7 +115,7 @@ The PawnIO runtime is published at [github.com/namazso/PawnIO](https://github.co
 
 `smartctl` is part of [smartmontools](https://www.smartmontools.org/). On macOS and Linux, Storage Health is collected through it. On Windows the app reads storage health natively and can use `smartctl` as an additional source.
 
-To use it, install smartmontools for your operating system and make sure the `smartctl` executable is on `PATH`. Then run **Re-detect storage devices**, or restart HardwareVisualizer.
+To use it, install smartmontools for your operating system and make sure the `smartctl` executable is on `PATH`. Then run **Re-detect storage devices**, or restart HardwareVisualizer. From v1.15.0, when the app runs as administrator on Windows, it uses only a `smartctl` under Program Files.
 
 Some drives and operating systems need elevated privileges to read SMART data. On Linux, `smartctl` and `intel_gpu_top` usually need root access, which the app does not request, so these readings are usually unavailable. Do not run the app itself as root.
 
@@ -147,15 +147,15 @@ The **Activity** tab in Insights shows when one app kept the CPU or GPU busy. It
 - **What is listed.** An app that used about one CPU thread or more, or at least 20% of the GPU, for 5 minutes in total. The share of the CPU that counts as one thread depends on the PC: about 5.6% with 16 threads, and about 11% with 8. The tab shows the value for your PC. Pauses of up to 5 minutes count as the same activity, and processes with the same name are added together.
 - **Heavy loads.** 1 minute is enough if the app used at least 50% of the GPU, or a large share of the CPU: 25% with 15 or more threads, 45% with 8, and 90% with 4 or fewer. A short load on a few CPU threads is not listed, because updates and virus scans look the same.
 - **Views.** **History** lists each time by day, with the PC's readings at the time. **Compare apps** lists one row per app. Choose 1, 7, 14, or 30 days.
-- **What it is not.** It is not a record of when an app was started or closed. Only the processes that used the most in each minute are recorded, so real usage can be higher than shown. GPU usage adds up all GPUs and engines, so it can exceed 100%.
+- **What it is not.** It is not a record of when an app was started or closed. Only the apps that used the most in each minute are recorded, so real usage can be higher than shown. GPU usage adds up all GPUs and engines, so it can exceed 100%.
 
 <a id="database-conversion"></a>
 
 ### Converting an earlier database
 
-Profiles created before v1.11.0 keep their earlier SQLite database, with a 30-day default, until you convert it to DuckDB under **Settings → Insights**. Existing data is converted, and retention settings are kept.
+Profiles created before v1.11.0 keep their earlier SQLite database, with a 30-day default, until you convert it to DuckDB. Existing data is converted, and retention settings are kept.
 
-From v1.14.0, the app shows a notice while history is still in SQLite. An upcoming version will require the conversion; in v1.14.0 you can choose "Later". The conversion needs free space of about three times the size of the database, and the notice shows the amount.
+From v1.15.0, the conversion is required. While history is still in SQLite, the app asks you to convert it when its window opens. The conversion needs free space of about three times the size of the database, and the dialog shows the amount. If it fails, the earlier file stays as it was, and **Continue for Now** opens the app until the next launch.
 
 After the conversion, the app keeps the earlier file. Once you have checked that your history is shown correctly, you can delete it from **Old Database Copy** under **Settings → Insights**. Deleting it cannot be undone.
 

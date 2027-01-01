@@ -5,8 +5,8 @@ title: "Cooling Insight"
 metaTitle: "Cooling Insight: Compare CPU Temperature by Load Over Months | HardwareVisualizer"
 metaDescription: "Cooling Insight compares CPU temperature with your PC's own baseline under similar load, with power, fan speed, and room temperature on one timeline, for up to a year. Windows only."
 lead: "A CPU that is hotter today may simply be working harder, or the room may be warmer. Cooling Insight compares CPU temperature with your PC's own baseline under similar load, over periods of up to a year."
-basedOn: "1.14.0"
-updated: 2026-12-28
+basedOn: "1.15.0"
+updated: 2027-01-01
 ---
 
 ## What it answers
@@ -61,7 +61,7 @@ From v1.13.0 you can record the day you changed hardware: a new CPU cooler, fres
 - Choose **Record hardware change**, then set the date, the parts you changed, and an optional note.
 - Each change is marked with a line across every lane of the Thermal Timeline, and each period between changes is drawn with its own baseline.
 - A day holds one record. You can edit or delete a record later, and your recorded history is kept as it is.
-- Recording needs the native DuckDB database. If your history is still in SQLite, convert it under **Settings → Insights**.
+- Recording needs the native DuckDB database. If your history is still in SQLite, convert it first. From v1.15.0, the app asks for this when its window opens.
 
 ### A new baseline after a change
 
