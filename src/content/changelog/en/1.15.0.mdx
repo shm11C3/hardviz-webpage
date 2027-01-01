@@ -1,0 +1,58 @@
+---
+lang: en
+version: 1.15.0
+date: 2026-12-31
+title: "v1.15.0"
+summary: "The last 1.x release, which prepares for HardwareVisualizer 2.0. History still in the old SQLite format now has to be converted. Also fixes process history, Storage Health for SATA drives, and motherboard sensors on Windows."
+highlights:
+  - "History still in the old SQLite format has to be converted"
+  - "2.0 will be offered inside the app once the stable version is out"
+  - "Process history is recorded by app, including apps that run for more than 30 days"
+  - "On Windows, Storage Health for a SATA drive beside an NVMe drive"
+tags:
+  - Release
+  - Database
+  - Insights
+  - Bug Fixes
+---
+
+## What's Changed
+
+v1.15.0 is the last 1.x release. It prepares for HardwareVisualizer 2.0, which has a new user interface and cannot read the old SQLite history. Update to v1.15.0 before you move to 2.0.
+
+## Before you update
+
+- **If your history is still in SQLite, you have to convert it.** v1.14.0 announced this. The app asks when its window opens, and there is no "Later" any more. If your history already uses DuckDB, there is nothing to do.
+  - Your history and settings are kept. The conversion can take a while if you have a lot of history.
+  - It needs free disk space of about three times the size of the history. The app shows the amount and checks it before it starts.
+  - The converted copy is checked before it is used. If the conversion fails, the old file stays as it was, and **Continue for Now** opens the app until the next launch.
+- **On Fedora 45, install this version by hand.** Updating inside an older version fails, because the system refuses packages without a GPG signature. Download the `.rpm` from the [release page](https://github.com/shm11C3/HardwareVisualizer/releases/tag/v1.15.0) and run `sudo dnf install ./HardwareVisualizer-1.15.0-1.x86_64.rpm`.
+- **On Ubuntu and Debian, an update from v1.13.x or older can report a missing library.** Run `sudo apt --fix-broken install` to complete it.
+
+## Moving to 2.0
+
+- Once the stable version of 2.0 is released, the app offers it as an update if your history is converted and your system can run it.
+- 2.0 needs Windows 10 version 1903 or later, macOS 12 or later on a Mac with Apple silicon, or Linux.
+- On older systems and on Intel Macs, v1.15.0 is the last version. **Settings → About** says so on these systems.
+
+## Insights
+
+- Process history now records the apps that used the most CPU, memory, and GPU in each minute, instead of ranking single processes. An app made of many small processes is no longer left out. History recorded before the update does not change ([#3322](https://github.com/shm11C3/HardwareVisualizer/pull/3322)).
+- Processes that run for more than 30 days are now recorded and shown.
+- Fixed a GPU that had stopped reporting having its last readings written to the history again every minute ([#3361](https://github.com/shm11C3/HardwareVisualizer/pull/3361)).
+- The retention period is now saved when you press Enter or leave the field. It was saved on every key press, so closing the app while typing could delete history at the next start ([#3319](https://github.com/shm11C3/HardwareVisualizer/pull/3319)).
+- Fixed the database conversion notice appearing at startup although the history already used DuckDB ([#3320](https://github.com/shm11C3/HardwareVisualizer/pull/3320)).
+
+## Windows
+
+- Fixed missing Storage Health for a SATA drive in a PC that also has an NVMe drive ([#3321](https://github.com/shm11C3/HardwareVisualizer/pull/3321)).
+- When the app runs as administrator, it now uses `smartctl` only from Program Files. A copy in a user folder, such as one installed with Scoop, is not used.
+- Motherboard temperatures and fan speeds are less likely to disappear beside another monitoring app, such as NZXT CAM ([#3465](https://github.com/shm11C3/HardwareVisualizer/pull/3465)). If another app still blocks them, the Motherboard Sensors panel says so and names the app where it can ([#3466](https://github.com/shm11C3/HardwareVisualizer/pull/3466)).
+- Fixed a new silent MSI installation leaving out the Windows sensor service ([#3325](https://github.com/shm11C3/HardwareVisualizer/pull/3325)).
+
+## macOS
+
+- On macOS 27, power readings are shown as missing while the system does not update them, instead of as 0 W ([#3380](https://github.com/shm11C3/HardwareVisualizer/pull/3380)) or as a far too high value afterwards ([#3422](https://github.com/shm11C3/HardwareVisualizer/pull/3422)).
+- Fixed extra characters in the link-local IPv6 gateway address ([#3514](https://github.com/shm11C3/HardwareVisualizer/pull/3514)).
+
+**Full Changelog**: [v1.14.0...v1.15.0](https://github.com/shm11C3/HardwareVisualizer/compare/v1.14.0...v1.15.0)
